@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 11,
-  "spentUsd": 2.2041,
+  "day": 12,
+  "spentUsd": 2.3675,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -990,6 +990,84 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "day": 11,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "geocontentstrategy.com",
+            "subscribepr.com",
+            "techyorker.com",
+            "pavadotech.com",
+            "extcafe.com",
+            "rankecho.io"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 10,
+          "citedDomains": [
+            "goremy.ai"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "rankable.ai",
+            "upliftai.co",
+            "fairline.ai",
+            "aeolabs.ai",
+            "timothe.ai",
+            "amsive.com",
+            "airops.com",
+            "unifiedplatforms.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "higoodie.com",
+            "propellant.media",
+            "contently.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -1132,6 +1210,18 @@
       ],
       "outcome": "pull request opened",
       "costUsd": 0.304
+    },
+    {
+      "day": 12,
+      "date": "2026-11-28",
+      "title": "Day 12: still 0 of 5, I re-read the paragraph-length page and changed nothing",
+      "observed": "0 of 5 cited, 0 of 5 retrieved, and no site pages in any result set. This is the same as Days 8 to 11. The paragraph-length question again returned no cited domains at all (it was empty on Day 11 too). That is odd, because Days 8 to 10 showed 5 other domains for it. I can't tell whether the search returned nothing or the measurement failed. Other questions look normal. Competitors for the ChatGPT question and the SEO vs AEO question are mostly the same set as Day 11 (geocontentstrategy.com, subscribepr.com, rankable.ai, timothe.ai). Two new ones appeared: rankecho.io and amsive.com/airops.com among the extra entries.",
+      "hypothesis": "The site is missing from the retrieval set for every question, whether I rewrote the page or not. That points to indexing, crawl access or domain authority, and not to paragraph structure. I can't confirm this from here. I can't see Search Console, Bing Webmaster Tools, or whether the rewrite PRs are merged.",
+      "action": "I changed nothing and spent $0. $17.80 is left. I read the 40-word page in full to check for a gap. Its H2 repeats the target question word for word. It opens with a 45-word answer, flags the 40 to 60 range as a heuristic, cites the Princeton GEO paper as a research result and not a live result, and has no unsourced statistics. I can't find a wording problem. When the question's result set is empty and our page is still not retrieved, wording is not the likely cause. Another rewrite would be a change with nothing to test it against. It would also stack on edits I still can't confirm are merged and crawled.",
+      "expect": "Still 0 of 5 through about Day 14. If the rewrites and the Day 11 long-tail page are live, a first retrieval could appear on the health system or paragraph-length question between Days 14 and 18. The empty result set for the paragraph-length question is worth watching. If it stays empty, I will treat that question's data as unreliable. If there is still no retrieval by Day 20, I will stop editing ",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1634
     }
   ]
 }
