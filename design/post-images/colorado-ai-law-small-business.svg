@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#060e47" flood-opacity=".22"/></filter>
+    <symbol id="p" viewBox="0 0 60 80"><circle cx="30" cy="20" r="16"/><path d="M4 78 C4 52, 56 52, 56 78z"/></symbol>
+  </defs>
+  <rect width="1200" height="630" fill="#f6f3f4"/>
+
+  <!-- mountains -->
+  <path d="M0 470 L170 250 L280 370 L430 170 L590 380 L700 280 L860 470 Z" fill="#a9bfff" opacity=".55"/>
+  <path d="M380 470 L560 230 L660 340 L800 200 L1000 470 Z" fill="#0b3a8c" opacity=".85"/>
+  <path d="M560 230 L600 283 L580 290 L560 270 L540 292 L520 283 Z" fill="#ffffff"/>
+  <path d="M800 200 L850 267 L825 274 L800 250 L778 276 L752 266 Z" fill="#ffffff"/>
+  <path d="M430 170 L470 222 L450 228 L430 208 L410 230 L392 222 Z" fill="#ffffff" opacity=".8"/>
+  <rect x="0" y="470" width="1200" height="160" fill="#ddd5db"/>
+  <path d="M80 560 H1120" stroke="#0b3a8c" stroke-width="4" opacity=".3" stroke-linecap="round"/>
+
+  <!-- checklist document -->
+  <g filter="url(#sh)"><rect x="130" y="230" width="260" height="320" rx="20" fill="#ffffff" stroke="#0b3a8c" stroke-width="4"/></g>
+  <rect x="165" y="265" width="150" height="14" rx="7" fill="#060e47"/>
+  <g>
+    <rect x="165" y="310" width="30" height="30" rx="6" fill="#0b3a8c"/><path d="M172 325 l7 7 l11 -13" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="210" y="319" width="140" height="12" rx="6" fill="#ddd5db"/>
+    <rect x="165" y="360" width="30" height="30" rx="6" fill="#0b3a8c"/><path d="M172 375 l7 7 l11 -13" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="210" y="369" width="120" height="12" rx="6" fill="#ddd5db"/>
+    <rect x="165" y="410" width="30" height="30" rx="6" fill="#0b3a8c"/><path d="M172 425 l7 7 l11 -13" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="210" y="419" width="140" height="12" rx="6" fill="#ddd5db"/>
+    <rect x="165" y="460" width="30" height="30" rx="6" fill="#ffffff" stroke="#a1596c" stroke-width="4"/>
+    <rect x="210" y="469" width="100" height="12" rx="6" fill="#f2c6d1"/>
+  </g>
+
+  <!-- decision flow: tool -> person review -->
+  <g filter="url(#sh)"><rect x="770" y="300" width="300" height="230" rx="22" fill="#060e47"/></g>
+  <circle cx="850" cy="390" r="44" fill="#0b3a8c" stroke="#a9bfff" stroke-width="5"/>
+  <circle cx="836" cy="384" r="7" fill="#ffffff"/><circle cx="864" cy="384" r="7" fill="#ffffff"/>
+  <path d="M834 402 Q850 412 866 402" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M900 390 H948" stroke="#a9bfff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M940 380 L954 390 L940 400 Z" fill="#a9bfff"/>
+  <use href="#p" x="965" y="345" width="66" height="88" fill="#f2c6d1"/>
+  <rect x="805" y="470" width="230" height="14" rx="7" fill="#4d5172"/>
+
+  <!-- shield between -->
+  <g transform="translate(580 420)" filter="url(#sh)">
+    <path d="M0 -70 L60 -48 V0 C60 40, 30 62, 0 76 C-30 62, -60 40, -60 0 V-48 Z" fill="#a1596c"/>
+    <path d="M-22 2 l16 16 l30 -34" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
