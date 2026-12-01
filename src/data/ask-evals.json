@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-11-24T13:11:37.264Z",
-  "commit": "6dd95fb",
+  "ranAt": "2026-12-01T19:24:46.069Z",
+  "commit": "fc6d328",
   "retrieval": {
     "questions": 60,
-    "passages": 893,
-    "first": 49,
-    "top3": 55,
+    "passages": 958,
+    "first": 48,
+    "top3": 54,
     "reachedModel": 59,
-    "mrr": 0.869,
+    "mrr": 0.856,
     "wronglyTurnedAway": 0,
     "offTopic": 8,
     "offTopicStopped": 4
@@ -15,12 +15,12 @@
   "answers": {
     "model": "claude-haiku-5-5",
     "answered": 60,
-    "passedAll": 51,
+    "passedAll": 49,
     "checks": [
       {
         "id": "cites",
         "label": "Cites a source",
-        "passed": 59
+        "passed": 58
       },
       {
         "id": "citesInRange",
@@ -30,12 +30,12 @@
       {
         "id": "citesExpected",
         "label": "Cites a page that holds the answer",
-        "passed": 55
+        "passed": 54
       },
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 56
+        "passed": 55
       },
       {
         "id": "short",
@@ -44,11 +44,11 @@
       }
     ],
     "offTopicReachedModel": 4,
-    "offTopicDeclined": 3,
-    "avgTokensIn": 2330,
-    "avgTokensOut": 333,
-    "ranAt": "2026-11-24T13:11:37.263Z",
-    "commit": "6dd95fb"
+    "offTopicDeclined": 2,
+    "avgTokensIn": 2319,
+    "avgTokensOut": 325,
+    "ranAt": "2026-12-01T19:24:46.068Z",
+    "commit": "fc6d328"
   },
   "questions": [
     {
@@ -72,8 +72,11 @@
     {
       "q": "How long until SEO shows results?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "For established businesses with existing domain authority and content libraries, the site says to expect 3-6 months for significant improvements [1]. The site also notes that technical optimizations tend to show quick results and that existing authority speeds up new content performance [1]. The site does not give a single timeline for every business, so results will depend on your starting point. For a conversation about your situation, see [the contact page](/contact/)."
     },
     {
       "q": "Why isn't my content appearing in ChatGPT?",
@@ -156,15 +159,12 @@
     {
       "q": "What is the difference between an AI agent and an AI workflow?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "An AI workflow runs a model and tools through a fixed path that a developer defines, while an AI agent lets the model decide its own next steps and which tools to use until the task is done [1][2]. Workflows are more predictable and easier to test, which suits well-defined, repeatable tasks, whereas agents suit open-ended tasks where the steps can't be known in advance [1][2]. Agents usually make more model calls and take longer, so they tend to cost more [1][2]. Joe starts projects by scoping which one the job needs, and many end up as a workflow [6][8]. For a project, see [AI agent development](/services/ai-agent-development/) or reach out via the [contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "When should I use a workflow instead of an agent?",
-      "rank": 1,
+      "rank": 3,
       "pass": true,
       "failed": []
     },
@@ -189,17 +189,21 @@
     {
       "q": "What should I look for when hiring an AEO consultant?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a source",
+        "Cites a page that holds the answer"
+      ],
+      "answer": "This site doesn't give a complete checklist, but its guide on [hiring an AEO consultant](/blog/hiring-an-aeo-consultant-work"
     },
     {
       "q": "What am I actually paying for with AEO services?",
       "rank": 0,
       "pass": false,
       "failed": [
+        "Cites a source",
         "Cites a page that holds the answer"
-      ],
-      "answer": "AEO services are about making your content citable by AI assistants like ChatGPT, Perplexity, Gemini, and Google's AI Overviews. Joe's service covers five areas [3]:\n\n- **Visibility baseline:** Picking the questions your buyers or patients ask, and checking which brands each AI assistant cites today [3].\n- **Content structure:** Rebuilding pages around direct, self-contained answers and question-based headings [3].\n- **"
+      ]
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -222,8 +226,11 @@
     {
       "q": "How do I do keyword research now?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "Keyword research now centers on user intent and conversational queries rather than search volume alone [1][4]. Start by identifying the specific problems your audience wants to solve, and use tools with intent classification to analyze search volume patterns, SERP features, related keyword clusters, and seasonal shifts [3][4]. You can also identify intent by studying the \"People Also Ask\" section and current search results for your target keywords [5]. Finally, group content around topics and related subtopics, since AI engines understand context and related concepts well [7]. For help applying this to your own site, you can visit [the contact page](/contact/)."
     },
     {
       "q": "What does a site audit cover?",
@@ -256,7 +263,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [8]. His service pages also name the south metro area, including Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, and the Denver metro area [6][7]."
+      "answer": "Joe Unhammer is based in Colorado's south metro and works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US [6]. He is also described as based in Denver, Colorado, and works with teams anywhere in the US [8]. For working with him, the contact page at /contact/ has details."
     },
     {
       "q": "What AI tools has Joe built?",
@@ -291,21 +298,21 @@
     {
       "q": "Does Joe have ecommerce SEO experience?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "Yes. Joe has worked on e-commerce SEO, including a B2B e-commerce client where he increased organic traffic more than 200% [3]. He also grew one client's e-commerce sales 115% across B2B and B2C channels [3][5]. His e-commerce work includes an industrial manufacturer, where the case study covers SEO and conversion work on a site with both direct purchase and \"request more information\" paths [1][2]. For details on working with Joe, see [the contact page](/contact/)."
-    },
-    {
-      "q": "Can Joe build an MCP server for Claude?",
-      "rank": 2,
       "pass": true,
       "failed": []
     },
     {
+      "q": "Can Joe build an MCP server for Claude?",
+      "rank": 2,
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Yes, the site indicates Joe works with MCP for Claude. He builds mostly with Claude and the Model Context Protocol [5], and his consulting work includes \"Claude and MCP setup\" [7]. His resume lists MCP connectors among his AI and automation work [8]. To discuss a specific project, visit the contact page at /contact/."
+    },
+    {
       "q": "What does an AI agent project involve?",
-      "rank": 0,
+      "rank": 1,
       "pass": true,
       "failed": []
     },
@@ -316,7 +323,7 @@
       "failed": [
         "Uses only links found in the sources"
       ],
-      "answer": "Yes, Joe automates reporting. He pulls CRM, GA4 and Search Console data, then summarizes and formats it into the report your team or clients expect [1][2]. Joe already builds these for an agency [1]. For marketing specifically, reporting from GA4 and Search Console is a standard workflow, with a person handling final edits and fact checks [5]. To discuss your setup, see the [contact page](/contact/)."
+      "answer": "Yes. Joe automates reporting from your CRM, GA4 and Search Console, turning that data into the report your team or clients expect [2]. He recommends a fixed workflow for pulling the data each month, with an AI step that drafts commentary for a person to edit [5]. To discuss your setup, use the [contact page](/contact/)."
     },
     {
       "q": "Do you offer AI strategy consulting?",
@@ -333,8 +340,11 @@
     {
       "q": "How do I get in touch about a project?",
       "rank": 4,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "You can reach Joe at brubeckunhammer@gmail.com or through his [LinkedIn profile](https://www.linkedin.com/in/junhammer/) [5]. He replies within two business days and works with teams anywhere in the US [5]. To start a project, send what you need, your timeline, and your site or product URL [5]. The [contact page](/contact/) has the same details [5]."
     },
     {
       "q": "Does Joe work with companies in Denver?",
@@ -367,7 +377,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe's FAQ says SEO is a long-term investment, and timing depends on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically appears between three and six months, and substantial compounding results are often visible at six to twelve months [1]. For AEO and GEO, visibility in AI systems can shift faster [1]. For a project-specific estimate, see the contact page at /contact/."
+      "answer": "SEO is a long-term investment, and timelines depend on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically appears between three and six months, and substantial, compounding results are often visible at six to twelve months [1]. AI search visibility can shift faster, since those platforms update their knowledge bases at different rates [1]. Joe sets realistic expectations based on each situation and reports progress at every stage [1]."
     },
     {
       "q": "aeo vs geo",
@@ -414,12 +424,8 @@
     {
       "q": "ai overviews for hospitals",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Cites a source",
-        "Cites a page that holds the answer"
-      ],
-      "answer": "This site covers AI Overviews for healthcare in a few places. Joe notes that healthcare marketers face the urgent question of how to get their organization's content featured in A"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "what do you charge",
@@ -428,7 +434,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site doesn't list Joe's own rates. For pricing on working with him, see the contact page at /contact/.\n\nFor context, published 2026 rate cards put independent AI consultants at $150 to $350 an hour, and boutique firms at $250 to $500 [1]. Typical AEO engagement costs vary by scope, such as $3,000 to $15,000 per month for a fractional consultant retainer [7]. These are market figures, not Joe's prices."
+      "answer": "This site doesn't list Joe's own rates. For context, a 2026 article on this site puts independent AI consultants at $150 to $350 an hour, boutique firms at $250 to $500, and large strategy firms at $350 to $500 or more [1]. For a quote on working with Joe, use the contact page at /contact/."
     },
     {
       "q": "keyword research",
@@ -437,7 +443,7 @@
       "failed": [
         "Uses only links found in the sources"
       ],
-      "answer": "Joe's site covers keyword research as a shift away from exact-match targeting toward user intent and conversational queries. Instead of targeting generic keywords, focus on the specific problems your audience wants to solve, and consider how they search on different platforms, not only Google [4]. Joe recommends identifying intent with tools that offer intent classification, looking at search volume patterns, SERP features, related keyword clusters and seasonal intent shifts [3]. He also suggests measuring results with frameworks that go beyond traditional ranking tracking [2]. For a deeper look, see [Keyword Research in 2025: Beyond Traditional SEO](/blog/keyword-research-in-2025-beyond-tra"
+      "answer": "This site covers keyword research mainly as a shift away from exact-match keywords toward user intent and conversational queries. Traditional keyword tools still matter but need to be supplemented with newer approaches [1][4]. Intent can be identified by studying the \"People Also Ask\" section, checking current search results, and using tools with intent classification [5]. For the fuller picture, see [Keyword Research in 2025](/blog/keyword-research-in-2025-beyond-traditional-seo/) [1]. Keyword, intent and competitor research is part of Joe's [SEO service](/services/seo/) [8]. For a project, use the [contact page](/contact/)."
     }
   ],
   "semantic": {
