@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#060e47" flood-opacity=".22"/></filter>
+    <symbol id="p" viewBox="0 0 60 80"><circle cx="30" cy="20" r="16"/><path d="M4 78 C4 52, 56 52, 56 78z"/></symbol>
+  </defs>
+  <rect width="1200" height="630" fill="#f6f3f4"/>
+  <path d="M80 575 H1120" stroke="#0b3a8c" stroke-width="4" opacity=".3" stroke-linecap="round"/>
+
+  <!-- connectors from hub to task cards -->
+  <g stroke="#0b3a8c" stroke-width="4" stroke-linecap="round" opacity=".55">
+    <path d="M600 300 L230 140"/><path d="M600 300 L230 300"/><path d="M600 300 L230 460"/>
+    <path d="M600 300 L600 110"/>
+    <path d="M600 300 L970 140"/><path d="M600 300 L970 300"/><path d="M600 300 L970 460"/>
+  </g>
+
+  <!-- hub -->
+  <g filter="url(#sh)"><circle cx="600" cy="300" r="96" fill="#060e47"/></g>
+  <circle cx="600" cy="300" r="62" fill="#0b3a8c" stroke="#a9bfff" stroke-width="5"/>
+  <circle cx="580" cy="290" r="10" fill="#ffffff"/><circle cx="620" cy="290" r="10" fill="#ffffff"/>
+  <path d="M576 318 Q600 334 624 318" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- task cards: left column -->
+  <g filter="url(#sh)"><rect x="120" y="95" width="200" height="90" rx="16" fill="#ffffff" stroke="#0b3a8c" stroke-width="3"/></g>
+  <circle cx="165" cy="140" r="20" fill="none" stroke="#0b3a8c" stroke-width="5"/><path d="M180 155 L196 171" stroke="#0b3a8c" stroke-width="6" stroke-linecap="round"/>
+  <rect x="215" y="125" width="80" height="10" rx="5" fill="#ddd5db"/><rect x="215" y="145" width="60" height="10" rx="5" fill="#ddd5db"/>
+
+  <g filter="url(#sh)"><rect x="120" y="255" width="200" height="90" rx="16" fill="#ffffff" stroke="#0b3a8c" stroke-width="3"/></g>
+  <rect x="148" y="275" width="40" height="50" rx="6" fill="#f2c6d1" stroke="#a1596c" stroke-width="3"/>
+  <path d="M156 300 l8 8 l14 -16" stroke="#45094b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="215" y="285" width="80" height="10" rx="5" fill="#ddd5db"/><rect x="215" y="305" width="60" height="10" rx="5" fill="#ddd5db"/>
+
+  <g filter="url(#sh)"><rect x="120" y="415" width="200" height="90" rx="16" fill="#ffffff" stroke="#0b3a8c" stroke-width="3"/></g>
+  <rect x="148" y="470" width="12" height="20" fill="#a9bfff"/><rect x="166" y="455" width="12" height="35" fill="#0b3a8c"/><rect x="184" y="440" width="12" height="50" fill="#a1596c"/>
+  <rect x="215" y="445" width="80" height="10" rx="5" fill="#ddd5db"/><rect x="215" y="465" width="60" height="10" rx="5" fill="#ddd5db"/>
+
+  <!-- top card -->
+  <g filter="url(#sh)"><rect x="500" y="40" width="200" height="90" rx="16" fill="#0b3a8c"/></g>
+  <rect x="525" y="62" width="46" height="46" rx="8" fill="#a9bfff"/><path d="M535 75 H561 M535 85 H561 M535 95 H553" stroke="#060e47" stroke-width="4" stroke-linecap="round"/>
+  <rect x="590" y="70" width="85" height="10" rx="5" fill="#4d5172"/><rect x="590" y="90" width="60" height="10" rx="5" fill="#4d5172"/>
+
+  <!-- task cards: right column -->
+  <g filter="url(#sh)"><rect x="880" y="95" width="200" height="90" rx="16" fill="#ffffff" stroke="#0b3a8c" stroke-width="3"/></g>
+  <circle cx="925" cy="140" r="22" fill="#f2c6d1" stroke="#a1596c" stroke-width="3"/><path d="M915 132 Q925 122 935 132 M925 140 V150" stroke="#45094b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="975" y="125" width="80" height="10" rx="5" fill="#ddd5db"/><rect x="975" y="145" width="60" height="10" rx="5" fill="#ddd5db"/>
+
+  <g filter="url(#sh)"><rect x="880" y="255" width="200" height="90" rx="16" fill="#ffffff" stroke="#0b3a8c" stroke-width="3"/></g>
+  <g transform="translate(925 300)"><circle r="20" fill="none" stroke="#0b3a8c" stroke-width="5"/><circle r="6" fill="#a1596c"/><path d="M0 -28 V-20 M0 20 V28 M-28 0 H-20 M20 0 H28" stroke="#0b3a8c" stroke-width="5" stroke-linecap="round"/></g>
+  <rect x="975" y="285" width="80" height="10" rx="5" fill="#ddd5db"/><rect x="975" y="305" width="60" height="10" rx="5" fill="#ddd5db"/>
+
+  <g filter="url(#sh)"><rect x="880" y="415" width="200" height="90" rx="16" fill="#ffffff" stroke="#0b3a8c" stroke-width="3"/></g>
+  <rect x="905" y="440" width="22" height="40" rx="4" fill="#0b3a8c"/><rect x="931" y="440" width="22" height="40" rx="4" fill="#a9bfff"/>
+  <rect x="975" y="445" width="80" height="10" rx="5" fill="#ddd5db"/><rect x="975" y="465" width="60" height="10" rx="5" fill="#ddd5db"/>
+
+  <!-- person reviewing below hub -->
+  <path d="M600 396 V455" stroke="#0b3a8c" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/>
+  <g filter="url(#sh)"><rect x="525" y="455" width="150" height="110" rx="18" fill="#ffffff" stroke="#a1596c" stroke-width="3"/></g>
+  <use href="#p" x="545" y="472" width="60" height="80" fill="#a1596c"/>
+  <circle cx="636" cy="510" r="20" fill="#0b3a8c"/>
+  <path d="M627 510 l7 7 l12 -14" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
