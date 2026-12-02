@@ -1,154 +1,169 @@
 ---
-title: "What Is AEO and GEO? The Business Owner's Guide to Getting Found in AI Search"
-seoTitle: "What is AEO/GEO | Getting Found in AI Search | SEO Strategy"
-description: "Learn how to get found in AI search by understanding what AEO/GEO is. Click here for an in-depth explanation on answer engine optimization and generative…"
+title: "AEO vs GEO: What Is Actually Different in the Work"
+seoTitle: "AEO vs GEO: What Is Actually Different in the Work"
+description: "AEO vs GEO explained for business owners: where the terms came from, why experts disagree, and the three things that actually change in the work."
 slug: "what-is-aeo-and-geo-business-owners-guide-ai-search"
 date: "2026-03-24"
+updated: "2026-12-02"
 topic: "AEO"
 pillar: false
 draft: false
-image: "/images/wp/2026/01/aeo-geo-seo-generative-engine-optimization-answer-engine.webp"
+image: "/images/posts/what-is-aeo-and-geo-business-owners-guide-ai-search.webp"
+faqs:
+  - q: "What is the difference between AEO and GEO?"
+    a: "AEO (answer engine optimization) aims to get a specific passage pulled out as the answer to a specific question. GEO (generative engine optimization) aims to get your brand and content included and cited when an AI system writes a longer answer from several sources. Most of the tactics overlap."
+  - q: "Are AEO and GEO the same thing?"
+    a: "Practitioners disagree. Profound argues they are two names for one strategy. Adobe describes them as distinct approaches with different success metrics. Both recommend most of the same work: clear answers, credible evidence, crawlable pages and consistent brand information."
+  - q: "Which came first, AEO or GEO?"
+    a: "AEO is the older term, tied to featured snippets and voice answers. GEO was named in a Princeton University and IIT Delhi research paper first posted in November 2023 and accepted to KDD 2024. Andreessen Horowitz brought it to a wider business audience in May 2025."
+  - q: "Does Google require special optimization for AI Overviews?"
+    a: "No. Google's Search Central documentation says there are no additional requirements to appear in AI Overviews or AI Mode, and no special optimizations are necessary. A page must be indexed and eligible to be shown in Google Search with a snippet."
+  - q: "Do I need separate AEO and GEO strategies?"
+    a: "Usually one program is enough. Build one list of buyer questions. Use AEO tactics for questions with a short, factual answer, and GEO tactics for comparison and recommendation questions where AI tools blend several sources."
+  - q: "How do you measure AEO and GEO?"
+    a: "Measure AEO by whether a specific page is quoted or cited for a specific question. Measure GEO by how often, and how accurately, AI assistants mention your brand across a fixed set of questions, tracked over time next to Search Console and referral traffic."
 ---
-Something changed in [how people find businesses online](https://thegratzi.com/how-do-people-find-businesses-on-the-internet), and most business owners haven't caught up yet.
+**Key takeaways**
 
-For the past two decades, getting found meant ranking on Google. Someone typed a query, a list of blue links appeared, and the businesses near the top got the clicks. The rules were familiar: publish content, build links, keep your website healthy.
+- AEO (answer engine optimization) targets answers that lift one passage from one page. GEO (generative engine optimization) targets answers that an AI model writes from several sources.
+- GEO was named in a [research paper first posted in November 2023](https://arxiv.org/abs/2311.09735) by researchers at Princeton University and IIT Delhi and accepted to KDD 2024. AEO is the older term from the featured snippet era.
+- Experts disagree on whether the two are different. [Profound](https://www.tryprofound.com/blog/aeo-vs-geo) calls them the same strategy. [Adobe](https://business.adobe.com/blog/aeo-vs-geo) lists different structures, goals and metrics for each.
+- Google says there are [no additional requirements or special optimizations](https://developers.google.com/search/docs/appearance/ai-features) needed to appear in AI Overviews or AI Mode.
+- Ranking is no longer enough by itself. In a March 2026 study of 4M AI Overview URLs, [Ahrefs found 38% of cited pages](https://ahrefs.com/blog/ai-overview-citations-top-10/) also ranked in the top 10 for the same query.
+- Three things change between AEO and GEO work: the unit you optimize, where the evidence lives, and what you measure.
 
-That model still exists. But a new layer has been added on top of it, and it is growing fast.
+AEO vs GEO is a naming debate with a practical question underneath it: what should you pay someone to do? This guide gives business owners a working answer. It covers where each term came from, why smart people disagree, and the three places where the work actually differs.
 
-Today, a large and growing share of searches never produces a list of links at all. Instead, the user types a question into ChatGPT, Perplexity, or Google's AI Overview, and gets a single synthesized answer back. No list. No competing results. Just a response, sometimes with a source citation at the bottom.
+For the full GEO playbook, see my [generative engine optimization guide](/blog/generative-engine-optimization/). For how reporting changes when you add AI answers to an SEO program, see [SEO vs AEO](/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/). This post stays on the comparison.
 
-If your business is not part of that answer, you are not in the running.
+## What is the difference between AEO and GEO?
 
-That is what Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) address. This guide explains what they are, how they differ, and what business owners need to understand before investing time and resources in either.
+AEO gets a specific passage from your page used as the answer to a specific question. GEO gets your brand and content included and cited when an AI system writes a longer answer from many sources. The tactics overlap. The target, the evidence and the measurement differ.
 
----
+| | AEO | GEO |
+| --- | --- | --- |
+| Answer type | One passage lifted from one page | A new answer written from several sources |
+| Typical surfaces | Featured snippets, People Also Ask, voice answers, short AI answers | ChatGPT, Perplexity, Gemini, AI Mode and longer AI Overviews |
+| Unit of work | A page section | Your whole body of evidence, on and off your site |
+| Main levers | Question headings, direct answers, clean structure | Sourced claims, original detail, third-party mentions, consistent entity data |
+| Success looks like | Your passage is quoted or cited | Your brand is named, cited and described accurately |
 
-## The Shift That Created AEO and GEO
+The left column is what Google's own documentation describes for [featured snippets](https://developers.google.com/search/docs/appearance/featured-snippets): Google systems pick a page section and show it first, and you cannot mark a page as a featured snippet yourself. The right column matches how the [GEO researchers](https://arxiv.org/abs/2311.09735) describe generative engines: they answer by synthesizing information from multiple sources and summarizing it with a large language model.
 
-Traditional search was built around documents. Google crawled pages, ranked them by relevance and authority, and served a list. The user decided which result to click.
+## Where did the terms AEO and GEO come from?
 
-Answer engines work differently. Tools like ChatGPT, Perplexity, and Google's AI Overview do not serve a list of options. They read across many sources, synthesize the information, and generate a direct response. The user gets an answer, not a menu.
+AEO came first. Profound's team traces it to the period when Google [began displaying featured snippets and knowledge panels](https://www.tryprofound.com/blog/aeo-vs-geo), when the goal was getting a search engine to answer a query directly with your information.
 
-This changes the competitive landscape in a concrete way. With traditional search, a dozen businesses might appear on page one. With an AI-generated answer, one or two sources get cited, and everything else disappears.
+GEO has a specific birth date. Pranjal Aggarwal, Vishvak Murahari and four co-authors introduced it in [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735), submitted to arXiv on November 16, 2023 and accepted to KDD 2024. They defined generative engines as search tools that use large language models to gather and summarize information. They reported that GEO methods could boost visibility by up to 40% in generative engine responses.
 
-The businesses showing up in those answers are not there by accident. They have structured their content in a way that AI systems can read, trust, and use.
+The term reached a business audience in May 2025. Andreessen Horowitz published [How Generative Engine Optimization (GEO) Rewrites the Rules of Search](https://a16z.com/geo-over-seo/), which framed the shift as moving from click-through rates to "reference rates," meaning how often a model cites or uses your brand.
 
-The data behind this shift is worth paying attention to. Webflow, the website-building platform, [found that AI search now accounts for 10% of all its new signups](https://www.news.aakashg.com/p/guide-aeo-geo). More striking is the quality of that traffic: visitors from ChatGPT convert at roughly six times the rate of visitors from traditional Google search. Two-thirds of those AI-referred visitors convert within seven days.
+## Why do experts disagree about AEO and GEO?
 
-This is a channel that is already producing results for businesses that prepared for it.
+Experts disagree because both terms describe the same goal and the vendors who use them sell different things.
 
----
+Profound, which sells answer optimization software, published [AEO vs. GEO: Why they're the same thing](https://www.tryprofound.com/blog/aeo-vs-geo) in June 2025. Its argument is that both aim to put your content in front of users as a trusted answer, so one strategy covers both. It prefers the AEO label partly because "GEO" collides with geography and geo-targeting.
 
-## What Is AEO (Answer Engine Optimization)?
+Adobe's July 2026 guide, [AEO vs. GEO: Differences and examples](https://business.adobe.com/blog/aeo-vs-geo), takes the other view. It describes AEO as extraction and GEO as synthesis. It assigns AEO short, answer-first formatting and snippet capture as the metric. It assigns GEO long-form, original content and citation frequency as the metric.
 
-AEO refers to the practice of structuring content so it can be pulled directly into answer-format results. This includes voice search responses from Siri and Alexa, featured snippets at the top of Google search results, and direct answers in tools like Perplexity.
+Google sits outside the debate. Its guide to [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) says SEO best practices remain relevant for AI Overviews and AI Mode, with no additional requirements and no special schema needed. To be eligible as a supporting link, a page must be indexed and eligible to be shown in Search with a snippet.
 
-The core idea is simple. When someone asks a specific question, AEO-optimized content is formatted to be the cleanest, most direct answer available.
+My read: the labels matter less than the mechanism. Some answers quote you. Some answers summarize you alongside others. Those two mechanisms reward different work.
 
-Content is written in question-and-answer format, using the same language a real customer would use when searching. Instead of a page titled "Our Services," an AEO-optimized page might include a section that directly answers "What does a healthcare marketing agency do?" in two to three sentences.
+## What actually changes in the work?
 
-FAQ sections are a key AEO tool. When a page includes a well-structured FAQ with clear, concise answers, AI systems can pull those answers directly into results. Schema markup, which is code added to a page that labels its content for search engines and AI systems, helps those answers get recognized and used correctly.
+Three things change: what you optimize, where the evidence lives, and how you measure it. Everything else, from crawlability to clear writing, stays the same for both.
 
-AEO tends to benefit businesses whose customers ask specific questions before making a decision. A medical practice, a law firm, a home services contractor, a financial advisor. Any business where the path to purchase runs through questions gets the most from AEO investment.
+### 1. The unit you optimize
 
-For a deeper look at the mechanics, [this breakdown of how AI search engines decide what to cite](/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/) explains the selection process in plain terms.
+AEO work happens at the section level. You find the question, then write a self-contained answer under a heading that matches it. I use a [40-word rule](/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/) so the answer stands on its own when lifted out.
 
----
+GEO work happens at the level of the whole topic. AI Mode and AI Overviews may use what Google calls a ["query fan-out" technique](https://developers.google.com/search/docs/appearance/ai-features), running several related searches across subtopics to build one response. A single strong paragraph helps. Coverage of the related questions helps more.
 
-## What Is GEO (Generative Engine Optimization)?
+### 2. Where the evidence lives
 
-GEO is related to AEO but addresses a different type of AI result.
+AEO evidence is mostly on your page. If the passage is clear, accurate and indexed, it can be used.
 
-AEO targets direct, one-question-one-answer moments. GEO targets the longer, summary-style responses that generative AI tools produce when someone asks a broader question.
+GEO evidence is spread across the web. AI tools read your site, but they also read reviews, directories, list articles, forums and videos. Ahrefs' March 2026 update found that [37.9% of URLs cited in AI Overviews](https://ahrefs.com/blog/ai-overview-citations-top-10/) also appeared in the first 10 results for the same query, down from about 76% in its July 2025 study. Among cited pages that did not rank in the top 100, 18.2% were YouTube URLs. Ahrefs suggests fan-out queries now play a bigger role in which pages get picked.
 
-A user asking "What should I look for in a healthcare marketing agency?" is not looking for a single factual answer. They are looking for a synthesized overview. ChatGPT or Perplexity will generate several paragraphs covering different considerations, drawing on multiple sources. GEO is the work of making sure your brand is one of those sources.
+In practice, GEO adds off-site work: correcting how directories describe you, earning mentions on the pages AI tools cite for your questions, and keeping your entity data consistent everywhere. My post on [how AI search engines decide what to cite](/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/) goes deeper on those signals.
 
-Where AEO is about formatting, GEO is about credibility. AI systems are more likely to cite and summarize sources they consider authoritative. That authority is built through several signals.
+### 3. What you measure
 
-Topical depth matters. A site that has published extensively on a subject, with content that goes beyond surface-level explanations, signals expertise to AI systems. A single blog post does not establish authority. A body of work does.
+AEO is measured question by question and page by page. Did this page get quoted or cited for this question?
 
-Entity recognition matters. AI systems build a model of the web based on entities: people, businesses, locations, topics. A business that is mentioned consistently and accurately across credible sites, directories, and publications becomes a recognized entity. That recognition increases the likelihood of being included in generated responses.
+GEO is measured at the brand level. Across a fixed set of buyer questions, how often do assistants name you, link you, and describe you correctly? Accuracy matters because a synthesized answer can mention you and still get your services or location wrong. My [step-by-step method for checking AI citations](/blog/how-to-check-ai-citations/) covers both, and the free [AI visibility checker](/ai-visibility-checker/) gives you a quick first read.
 
-Third-party mentions matter. When reputable publications, industry sites, or news outlets reference a business, those signals carry weight. This is why digital PR and link-building are not just SEO tactics; they feed directly into GEO performance.
+## What stays the same for AEO and GEO?
 
-GEO is a longer-term investment than AEO. It is less about fixing individual pages and more about building the kind of presence that AI systems treat as a trusted source over time.
+The foundation is identical. Google's [list of SEO fundamentals for AI features](https://developers.google.com/search/docs/appearance/ai-features) includes:
 
----
+- Allowing crawling in robots.txt and at the CDN or host
+- Making content findable through internal links
+- Making important content available as text
+- Keeping structured data consistent with the visible text
+- Keeping Merchant Center and Business Profile information current
 
-## AEO vs. GEO vs. SEO: How They Fit Together
+If AI crawlers cannot reach your pages, neither AEO nor GEO will work. That is why I start every engagement with the [technical SEO foundation](/blog/the-technical-seo-foundation-every-geo-strategy-needs-to-succeed/).
 
-These three approaches are not competing strategies. They operate on different layers of the same problem: getting found by people who are looking for what you offer.
+## Which questions need AEO and which need GEO?
 
-Traditional SEO focuses on ranking in the list of links that appears in a standard Google search. It is still relevant and still drives significant traffic. Abandoning it in favor of AEO or GEO would be a mistake.
+Sort your buyer questions by the kind of answer they produce. That tells you which set of tactics to lean on.
 
-AEO targets the featured snippet or direct answer that sometimes appears above those links, and the spoken responses that voice assistants provide. It extends the reach of good SEO content into answer formats.
+| Question type | Example | Answer usually | Lean on |
+| --- | --- | --- | --- |
+| Definition or fact | "What is a roof underlayment?" | One short passage | AEO |
+| How-to or process | "How long does a kitchen remodel take?" | A passage or a short list | AEO |
+| Cost range | "How much does a dental implant cost?" | A sourced range, often blended | Both |
+| Comparison | "Metal roof vs shingles for Colorado hail" | Several sources blended | GEO |
+| Recommendation | "Best physical therapist in Parker, CO" | A shortlist of named businesses | GEO |
 
-GEO targets the AI-generated summaries that appear when users go directly to ChatGPT, Perplexity, or Google's AI Overview for research. It reaches users who may never see a traditional search results page at all.
+Recommendation questions are where GEO matters most for local and service businesses. The answer is a list of names, and the sources behind it are often directories, reviews and articles you do not control.
 
-A simple way to think about the relationship: SEO gets your business onto the map. AEO gets you into the answer box. GEO gets you into the conversation.
+## How should you read an AEO or GEO proposal?
 
-The good news is that these approaches share a foundation. Well-structured content with clear answers, proper schema markup, and genuine subject-matter depth performs better across all three. The work is not entirely separate; it builds on itself.
+Judge a proposal by its deliverables. Ask these questions:
 
-What does not transfer from traditional SEO is keyword stuffing, thin content written purely for ranking, and pages that talk about a business without actually informing the reader. Those tactics were losing value in Google already. They have no place in AEO or GEO.
+1. **Which questions will you track, and how often?** A real program names the question set and the assistants.
+2. **What changes on my pages?** Look for named pages, specific rewrites, headings and structured data.
+3. **What changes off my site?** GEO work should name directories, profiles and publications, and say how you will be included accurately.
+4. **How will you show movement?** Expect a baseline and repeat checks, reported next to Search Console and analytics.
+5. **What stays the same in my SEO?** Technical SEO should stay in scope, because Google says AI features rely on the same fundamentals.
 
----
+If you are comparing people to hire, my guide to [what to look for when hiring an AEO consultant](/blog/hiring-an-aeo-consultant-work-evidence-look-for/) lists the evidence worth asking for.
 
-## What This Looks Like for a Real Business
+## How I run AEO and GEO together
 
-Consider a physical therapy practice. A prospective patient opens ChatGPT and types: "How long does it take to recover from a rotator cuff injury?"
+I run AEO and GEO as one [answer engine optimization program](/services/answer-engine-optimization/), built on technical SEO. It starts with an AI visibility audit and a fixed list of your buyer questions. From there I restructure the pages that should be quoted, fix schema and entity signals, review AI crawler access, and report citations next to your SEO numbers every month.
 
-ChatGPT generates a response covering typical recovery timelines, factors that affect healing, and what to expect from physical therapy. At the bottom, it cites two or three sources.
+I have led AEO and technical SEO for enterprise hospital systems, where the trust bar for content is high, and I work directly with clients as a consultant. If you want to see where you stand in AI answers today, [get in touch](/contact/) or start with [the AEO Playbook](/the-complete-aeo-playbook/).
 
-The practices that get cited are the ones that published clear, well-structured content answering exactly that question. They used schema markup to label the content properly. They built enough topical coverage around orthopedic recovery that AI systems treat them as a credible source on the subject.
+## Frequently asked questions
 
-The practices that do not show up published a general "About Our Services" page and a few blog posts about their staff.
+**What is the difference between AEO and GEO?**
+AEO (answer engine optimization) aims to get a specific passage pulled out as the answer to a specific question. GEO (generative engine optimization) aims to get your brand and content included and cited when an AI system writes a longer answer from several sources. Most of the tactics overlap.
 
-This pattern repeats across industries. A financial planner. A roofing contractor. A software company. Any business where customers research before they buy is affected by this shift.
+**Are AEO and GEO the same thing?**
+Practitioners disagree. Profound argues they are two names for one strategy. Adobe describes them as distinct approaches with different success metrics. Both recommend most of the same work: clear answers, credible evidence, crawlable pages and consistent brand information.
 
-For business owners wondering why their content is not surfacing in AI tools, [this post walks through the most common reasons](/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/) and what to do about each one.
+**Which came first, AEO or GEO?**
+AEO is the older term, tied to featured snippets and voice answers. GEO was named in a Princeton University and IIT Delhi research paper first posted in November 2023 and accepted to KDD 2024. Andreessen Horowitz brought it to a wider business audience in May 2025.
 
----
+**Does Google require special optimization for AI Overviews?**
+No. Google's Search Central documentation says there are no additional requirements to appear in AI Overviews or AI Mode, and no special optimizations are necessary. A page must be indexed and eligible to be shown in Google Search with a snippet.
 
-### Common Tactics That Apply to Both AEO and GEO
+**Do I need separate AEO and GEO strategies?**
+Usually one program is enough. Build one list of buyer questions. Use AEO tactics for questions with a short, factual answer, and GEO tactics for comparison and recommendation questions where AI tools blend several sources.
 
-While AEO and GEO target different result types, several practices improve performance across both.
+**How do you measure AEO and GEO?**
+Measure AEO by whether a specific page is quoted or cited for a specific question. Measure GEO by how often, and how accurately, AI assistants mention your brand across a fixed set of questions, tracked over time next to Search Console and referral traffic.
 
-**Structured content formatting.** Clear headings, numbered lists, and direct answers to questions make content easier for AI systems to parse. A wall of text with no structure is hard for both humans and AI to extract information from.
+## Sources
 
-**Schema markup.** This is code that labels what a piece of content is and what it contains. FAQ schema, Article schema, and Organization schema are three of the most useful for businesses getting started. Schema does not guarantee anything, but it gives AI systems more to work with.
-
-**Original expertise.** AI systems increasingly distinguish between content that summarizes what others have said and content that adds something new. Original data, practitioner insight, and specific examples are harder to replicate and more likely to be cited.
-
-**Consistent brand mentions.** Being referenced by name on credible third-party sites, whether through press coverage, directory listings, or industry publications, strengthens entity recognition and builds the trust signals GEO depends on.
-
-**Regular content updates.** AI systems favor content that is accurate and current. Pages that have not been updated in over a year are at a disadvantage, particularly on topics where information changes.
-
-[The technical SEO foundation that supports GEO](/blog/the-technical-seo-foundation-every-geo-strategy-needs-to-succeed/) covers the site-level requirements that make content accessible to AI crawlers in the first place.
-
----
-
-### How to Approach This If You Are Starting From Zero
-
-Most businesses are not starting from scratch. They have existing content, a website with some structure, and at least a basic SEO presence. The starting point is an honest assessment of that foundation.
-
-Go through your top five to ten pages and ask a direct question: does this page actually answer the questions my customers are asking before they buy, or does it mostly describe my business?
-
-If the answer is mostly the latter, that is the first thing to address. Rewriting existing pages to include clear, direct answers to common customer questions is one of the fastest ways to improve AEO performance. It does not require new content; it requires better content.
-
-From there, adding FAQ sections to product and service pages, implementing basic schema markup, and auditing whether your business is consistently and accurately represented across the web are the next logical steps.
-
-GEO takes longer. Building topical authority and earning third-party mentions is a sustained effort. But it starts with the same foundation: content that is genuinely useful, clearly structured, and accurate.
-
-[The definitive guide to AEO strategy](/blog/the-definitive-guide-to-answer-engine-optimization-aeo-strategies-for-2026-and-beyond/) covers prioritization in more depth for businesses ready to move past the basics.
-
----
-
-## The Bottom Line
-
-The way people find information online is changing faster than most businesses are adapting. Traditional search is not going away, but a growing share of discovery now happens through AI tools that do not show a list of links at all.
-
-AEO and GEO are the disciplines that determine whether a business shows up in those AI-generated answers. AEO handles the direct, specific question moments. GEO handles the broader research conversations. Both reward content that is clear, credible, and structured for machines as well as humans.
-
-Businesses that prepare now will hold an advantage over competitors who wait until the shift is undeniable. The ones seeing results today did not start with perfect websites. They started with honest assessments and consistent improvements.
-
-**Ready to get your content in front of AI search?** Download the [AEO Playbook](/the-complete-aeo-playbook/) for a step-by-step framework you can start applying this week.
+- Aggarwal, P., Murahari, V., et al. [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735). arXiv, November 16, 2023 (v3 June 28, 2024). Accepted to KDD 2024.
+- Google Search Central. [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features). Last updated December 10, 2025.
+- Google Search Central. [Featured snippets and your website](https://developers.google.com/search/docs/appearance/featured-snippets). Last updated December 10, 2025.
+- Lafferty, N. [AEO vs. GEO: Why they're the same thing (and why we prefer AEO)](https://www.tryprofound.com/blog/aeo-vs-geo). Profound, June 29, 2025.
+- Adobe for Business Team. [AEO vs. GEO: Differences and examples](https://business.adobe.com/blog/aeo-vs-geo). Adobe, July 10, 2026.
+- Cohen, Z. and Amble, S. [How Generative Engine Optimization (GEO) Rewrites the Rules of Search](https://a16z.com/geo-over-seo/). Andreessen Horowitz, May 28, 2025.
+- Linehan, L. [Update: 38% of AI Overview Citations Pull From The Top 10](https://ahrefs.com/blog/ai-overview-citations-top-10/). Ahrefs, March 2, 2026.
