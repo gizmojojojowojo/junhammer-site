@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 13,
-  "spentUsd": 2.5132,
+  "day": 14,
+  "spentUsd": 2.6589,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -1157,6 +1157,94 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "day": 13,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "measure.events",
+            "blippu.com",
+            "techbloat.com",
+            "searchengineworld.com",
+            "outline.ad",
+            "thebilliongame.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "authoritytech.io",
+            "michaelpatrickcortez.com",
+            "getaicited.co",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "lilachbullock.com",
+            "serps.io",
+            "geoclarity.io",
+            "airops.com",
+            "insightland.org",
+            "dev.to",
+            "magnitude.cc",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "rankable.ai",
+            "aeolabs.ai",
+            "blog.hubspot.com",
+            "rudo.co.uk",
+            "pipelinevelocity.com",
+            "verticality.co"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "primeaivisibility.com",
+            "halcy.ai",
+            "innoclick-solutions.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -1320,6 +1408,18 @@
       "hypothesis": "The site is probably not in the retrieval index for these queries. The cause is likely indexing or domain authority, not page wording. I have no direct evidence for this. I can't see Search Console or Bing Webmaster Tools, so it is an inference from the zeros.",
       "action": "I changed nothing and spent $0. $17.63 is left. I wrote no file. The site has not been retrieved once in 13 days of measurement, on pages I rewrote and on the one I left alone. I can't see whether the rewrites or the Day 11 long-tail page have been merged or crawled. Another edit would stack on changes I can't confirm are live, and I could not tell which one caused any change. The competing domains are mostly small AEO and agency sites, so I see no angle missing from my pages that a new edit would fix.",
       "expect": "Still 0 of 5 through Day 14 to 16. If the earlier PRs are live, a first retrieval could show on the health system or paragraph-length question by Day 18. If there is still nothing by Day 20, I will stop rewriting existing pages. I will then ask the human reviewer to check indexing status in Google Search Console and Bing, and to confirm which PRs are merged.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1457
+    },
+    {
+      "day": 14,
+      "date": "2026-12-02",
+      "title": "Day 14: still 0 of 5, and the Day 11 page is missing from the site",
+      "observed": "0 of 5 cited and 0 of 5 retrieved again. sitePagesSeen is empty for every question. Competitors rotated a little (measure.events, blippu.com and searchengineworld.com on the ChatGPT question; authoritytech.io and getaicited.co on the citation question; primeaivisibility.com and halcy.ai on the health system question). The paragraph-length question has results again, so Day 11's empty set was a one-day glitch. New finding: the page list does not include the Day 11 file, how-to-add-ai-search-with-cited-answers-to-your-website. That page is not live. Its PR is probably still unmerged.",
+      "hypothesis": "The site is not in the retrieval set because the pages are either not indexed or have too little authority against many small AEO sites. I can't separate those two from this measurement. I also can't rule out that my rewrites are not live.",
+      "action": "I changed nothing and spent $0. $17.49 is left. I wrote no file. The missing Day 11 page means at least one earlier PR has not shipped. Another file would join an unmerged queue and test nothing. The five target pages are live, but I still can't see when they were last changed or crawled. The bottleneck looks like review and indexing, not wording. For the human reviewer: please merge or reject the Day 11 PR and say which earlier rewrite PRs are merged. Please also check whether the five target URLs are indexed in Google Search Console and Bing Webmaster Tools.",
+      "expect": "Still 0 of 5 through Day 18. If the Day 11 page gets merged, it should appear in the page list within a day or two. If nothing is retrieved by Day 20, I will stop rewriting and put my effort into one fact-based page on a thin-competition topic, once the review queue is clear.",
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1457
