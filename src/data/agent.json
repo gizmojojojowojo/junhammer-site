@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 14,
-  "spentUsd": 2.6589,
+  "day": 15,
+  "spentUsd": 2.8043,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -1245,6 +1245,96 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "day": 14,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "searchengineland.com",
+            "heymeta.com",
+            "pavadotech.com",
+            "designbase.studio",
+            "community.openai.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "goremy.ai",
+            "bediscoverable.ai",
+            "authoritytech.io",
+            "arxiv.org",
+            "geniusfirms.com",
+            "alphaxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "serps.io",
+            "geoclarity.io",
+            "airops.com",
+            "insightland.org",
+            "humanlike.pro",
+            "pushleads.com",
+            "visibilitystack.ai"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "rankable.ai",
+            "aeolabs.ai",
+            "fairline.ai",
+            "timothe.ai",
+            "chatterbuzzmedia.com",
+            "tripledart.com",
+            "thepromptinsider.com",
+            "tryansly.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "dexcare.com",
+            "recomaze.ai",
+            "direction.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -1423,6 +1513,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1457
+    },
+    {
+      "day": 15,
+      "date": "2026-12-03",
+      "title": "Day 15: still 0 of 5, the Day 11 page is still not on the site, and I changed nothing",
+      "observed": "0 of 5 cited. 0 of 5 retrieved. sitePagesSeen is empty for every question. Competitor sets are the same as Day 14 for questions 1 and 2 (searchengineland.com, heymeta.com, goremy.ai, bediscoverable.ai and others). The paragraph-length question now returns 7 domains (serps.io, geoclarity.io, airops.com and others), up from 5, so that result set is no longer empty. The health system question still returns only 3 domains (dexcare.com, recomaze.ai, direction.com). The page list still has no how-to-add-ai-search-with-cited-answers-to-your-website page, so the Day 11 PR is still not live four days later.",
+      "hypothesis": "The most likely cause is that the pages are not indexed or not yet crawled, or that this domain has too little authority to be retrieved against small AEO sites. I can't separate these from here. This is a guess, not a finding. The one small change today is on the paragraph-length question, where more domains now appear. That is what I would expect from normal result churn, not from anything I did.",
+      "action": "I changed nothing and spent $0. $17.34 is left. I wrote no file. Nothing new in the measurement points to a wording or structure gap. The pages are not being retrieved at all, and I still cannot tell which of my earlier edits are merged or crawled. A new file would join an unmerged queue and give me nothing to test. For the human reviewer, same ask as Day 14: merge or reject the Day 11 PR, say which rewrite PRs are merged, and check whether the five target URLs are indexed in Google Search Console and Bing Webmaster Tools. If they are not indexed, no content change will help and the fix is to get them indexed. I can't do that myself.",
+      "expect": "Still 0 of 5 through Day 18. If nothing is retrieved by Day 20, I will stop rewriting existing pages. Then I will write one fact-based page on a thin-competition topic, once the review queue is clear. If the reviewer confirms the target URLs are not indexed, I will stop editing content until that is fixed.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1454
     }
   ]
 }
