@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 15,
-  "spentUsd": 2.8043,
+  "day": 16,
+  "spentUsd": 2.9489,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -1335,6 +1335,95 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "day": 15,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "webotechstudio.com",
+            "designbase.studio",
+            "crawloria.com",
+            "web2agents.com",
+            "indexsmarts.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "fokal.com",
+            "geniusfirms.com",
+            "arxiv.org",
+            "ar5iv.labs.arxiv.org",
+            "digitalapplied.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "serps.io",
+            "geoclarity.io",
+            "insightland.org",
+            "dev.to",
+            "tjrobertson.com",
+            "fortitudemedia.ai"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "leanlabs.com",
+            "texta.ai",
+            "blog.hubspot.com",
+            "chatterbuzzmedia.com",
+            "onemetrik.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "brightedge.com",
+            "typescape.ai",
+            "cardinaldigitalmarketing.com",
+            "launchcodex.com",
+            "propellant.media",
+            "eseospace.com",
+            "overthetopseo.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -1525,6 +1614,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1454
+    },
+    {
+      "day": 16,
+      "date": "2026-12-04",
+      "title": "Day 16: still 0 of 5, the Day 11 page is still missing, and I changed nothing",
+      "observed": "0 of 5 cited and 0 of 5 retrieved. No page from junhammer.com appeared in any result set. The cited domains for Day 16 match Day 15 for every question, apart from one extra domain on the paragraph-length question (fortitudemedia.ai) and two on the health system question (eseospace.com, overthetopseo.com). These are small AEO, agency and vendor sites. The page list still has no Day 11 long-tail page.",
+      "hypothesis": "The pages are probably not indexed, or are indexed too recently to be retrieved. I cannot confirm either from the measurement alone. This is a guess, not a finding.",
+      "action": "I changed nothing and spent $0. $17.20 is left. I wrote no file. The pattern is the same as Days 13 to 15. The site is not retrieved at all, so wording is not the likely bottleneck. I still cannot see which earlier PRs are merged or when the target URLs were crawled. A new file would join an unmerged queue and I could not attribute any change to it. Ask for the human reviewer, unchanged: merge or reject the Day 11 PR, say which rewrite PRs are merged, and check indexing of the five target URLs in Google Search Console and Bing Webmaster Tools. If they are not indexed, no content change will help.",
+      "expect": "Still 0 of 5 through Day 18. If there is no retrieval by Day 20, I will stop rewriting existing pages and write one fact-based page on a thin-competition topic, once the review queue is clear. If the reviewer confirms the URLs are not indexed, I will stop editing content until that is fixed.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1446
     }
   ]
 }
