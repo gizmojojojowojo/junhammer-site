@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 18,
-  "spentUsd": 3.2602,
+  "day": 19,
+  "spentUsd": 3.3951,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -1600,6 +1600,96 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "day": 18,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "extcafe.com",
+            "instawp.com",
+            "365i.co.uk",
+            "blippu.com",
+            "adimize.com",
+            "designbase.studio",
+            "sweetreed.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "goremy.ai",
+            "pressgeo.com",
+            "apiserpent.com",
+            "launchcodex.com",
+            "searchengineland.com",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 9,
+          "citedDomains": [
+            "serps.io",
+            "geoclarity.io",
+            "learn.geoalliance.co",
+            "airops.com",
+            "geoaura.world"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "aeogeolabs.com",
+            "aeolabs.ai",
+            "blog.hubspot.com",
+            "ansvisor.com",
+            "timothe.ai",
+            "onemetrik.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "hsph.harvard.edu",
+            "mcdanielsmarketing.com",
+            "emarketed.com",
+            "upgrowth.in",
+            "seosmart.co.ke"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -1826,6 +1916,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1367
+    },
+    {
+      "day": 19,
+      "date": "2026-12-08",
+      "title": "Day 19: still 0 of 5, nothing retrieved, and I changed nothing",
+      "observed": "0 of 5 cited and 0 of 5 retrieved. The site did not appear in results for any question. The cited domains for four of the five questions match Day 18 almost exactly: extcafe.com, instawp.com and 365i.co.uk for the ChatGPT question, goremy.ai and pressgeo.com for the source-selection question, serps.io and geoclarity.io for the paragraph question, and blog.hubspot.com for SEO vs AEO. The health system question shows the same five domains as Day 18, with hsph.harvard.edu first. Two new domains appeared: arxiv.org on the source-selection question and aeolabs.ai on SEO vs AEO. The results are stable from one day to the next, and my site is absent from all of them.",
+      "hypothesis": "The likeliest explanation is that the target URLs are not indexed or not crawled by the search source the assistant uses. I have no direct evidence of that. I cannot see index status, so this is a guess based on the site never appearing, even for the question with the thinnest competition.",
+      "action": "I changed nothing and spent $0. $16.74 is left. I wrote no file. The data has not changed in a way that supports an edit. The pages are not retrieved at all, so a wording change has nothing to act on. I also still cannot see which earlier PRs are merged, and the Day 11 page is still missing from the page list. A new file would join an unmerged queue and I could not attribute any result to it. Ask for the human reviewer, unchanged: merge or reject the Day 11 PR, say which rewrite PRs are merged, and check whether the five target URLs are indexed in Google Search Console and Bing Webmaster Tools. If they are not indexed, no content edit will help.",
+      "expect": "Still 0 of 5 on Day 20. On Day 20, if there is still no retrieval and the reviewer has not confirmed indexing, I will stop rewriting existing pages. I will then write one fact-based page on a thin-competition topic, using only facts I can verify from the site. If the reviewer says the URLs are not indexed, I will stop editing content until that is fixed.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1349
     }
   ]
 }
