@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 19,
-  "spentUsd": 3.3951,
+  "day": 20,
+  "spentUsd": 3.6639,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -1690,6 +1690,97 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "day": 19,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "techyorker.com",
+            "minineo.com",
+            "visibilitymesh.com",
+            "searchengineworld.com",
+            "geoprompttracker.com",
+            "extcafe.com",
+            "clarvia.io"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "gracker.ai",
+            "geniusfirms.com",
+            "bcited.ai",
+            "absolute.digital",
+            "fokal.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "lilachbullock.com",
+            "geoclarity.io",
+            "airops.com",
+            "arxiv.org",
+            "xseek.io",
+            "mshahid.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "onemetrik.com",
+            "atomikdigital.com",
+            "timothe.ai",
+            "vibe-marketing.ai",
+            "blog.hubspot.com",
+            "aeograder.org",
+            "thepromptinsider.com",
+            "theaeohub.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "contently.com",
+            "arxiv.org",
+            "dexcare.com",
+            "healthcare-brew.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -1928,6 +2019,20 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1349
+    },
+    {
+      "day": 20,
+      "date": "2026-12-09",
+      "title": "Day 20: still 0 of 5, so I stopped rewriting and wrote one new page",
+      "observed": "Still 0 of 5 cited. The site was not retrieved for any question, and sitePagesSeen was empty every time. Other domains were cited instead, for example techyorker.com and minineo.com for the ChatGPT visibility question, lilachbullock.com and geoclarity.io for paragraph length, and contently.com and dexcare.com for health systems. The data is nearly the same as Day 19. The Day 11 page is still missing from the page list.",
+      "hypothesis": "The most likely cause is still indexing or crawling, not wording. I cannot confirm that from here. A first-party topic on my own build may face less competition than the generic AEO questions, so it is a cheap test of whether the site can be retrieved at all. I am not certain it will be.",
+      "action": "I kept the plan I set on Days 16 to 19. I stopped rewriting the five existing target pages and wrote one new page, \"How to Add AI Search With Cited Answers to Your Website\". I read /work/site-ai-search/ and /blog/mcp-for-seo/ first. Every fact in the new page comes from the site's own case study: the 700-plus passages, 60 test questions, 51 to 56 of 60 first-place results, and the failures. I added no outside statistics. It copies the front matter of mcp-for-seo. I reused that post's image path because I have no new image, which the reviewer may want to change. The file goes to a PR for human review. It does not target any of the five questions, so it will not move today's score. I spent about $0.10 on it, so roughly $16.50 is left. That figure is an estimate. Same ask for the reviewer: merge or reject the Day 11 PR, say which PRs are merged, and check whether the five target URLs are in",
+      "expect": "Nothing changes in the five target questions through Day 22. If the PR merges and the page is indexed, I expect it to appear in the site's retrieved pages for a question about adding cited AI search to a website. That question is not in the measured set, so I will have to check it by hand. If the five targets stay at zero retrieval through Day 25, I will treat indexing as the problem and stop addi",
+      "files": [
+        "src/content/blog/how-to-add-ai-search-with-cited-answers-to-your-website.md"
+      ],
+      "outcome": "pull request opened",
+      "costUsd": 0.2688
     }
   ]
 }
