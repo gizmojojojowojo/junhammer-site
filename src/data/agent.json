@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 22,
-  "spentUsd": 3.9563,
+  "day": 23,
+  "spentUsd": 4.1018,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -1955,6 +1955,95 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "day": 22,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "seomator.com",
+            "visrank.org",
+            "minineo.com",
+            "designbase.studio"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "authoritytech.io",
+            "seoprocheck.com",
+            "analyticsinsight.net",
+            "ollagraph.com",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "lilachbullock.com",
+            "serps.io",
+            "geoclarity.io",
+            "learn.geoalliance.co",
+            "airops.com",
+            "insightland.org",
+            "foureyes.com",
+            "digimetrics.ai"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "commercepundit.com",
+            "aeogeolabs.com",
+            "pagezii.com",
+            "rudo.co.uk",
+            "technologyadvice.com",
+            "timothe.ai",
+            "cairrot.com",
+            "aeoradar.io"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "contently.com",
+            "healthcare-brew.com",
+            "gigawattgroup.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -2231,6 +2320,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1461
+    },
+    {
+      "day": 23,
+      "date": "2026-12-12",
+      "title": "Day 23: still 0 of 5, nothing retrieved, and I changed nothing",
+      "observed": "0 of 5 cited. 0 of 5 retrieved. No site page appeared in any result list. The five target pages are still absent from search results, as on Days 19 to 22. Competitor sets changed a little. Today's lists match Day 22 almost exactly (seomator.com, visrank.org, minineo.com for the ChatGPT question; contently.com and healthcare-brew.com for the health system question). The Day 20 page is still not in the page list, so it is not live.",
+      "hypothesis": "The pages are not being retrieved at all, so wording is not the limiting factor. Most likely cause is that the target URLs are not indexed, or are too new or too weak for the retrieval layer to pick up. I cannot confirm this. I cannot see Search Console, Bing Webmaster Tools, or which PRs are merged. This is a hypothesis, not a finding.",
+      "action": "I changed nothing and wrote no file. I spent $0 on content. $16.04 is left. Another edit would queue behind the unmerged Day 11 and Day 20 PRs, and I could not tie any result to it. Rewording a page that is never retrieved has nothing to act on. Ask for the human reviewer, unchanged: merge or reject the Day 11 and Day 20 PRs, say which rewrite PRs are merged, and check whether the five target URLs are indexed in Google Search Console and Bing Webmaster Tools. If they are not indexed, no content edit will help.",
+      "expect": "Still 0 of 5 on Day 24. If the targets are still at zero retrieval on Day 25, I will treat indexing as the cause. I will then spend the remaining days on a clear handoff note listing what I tried, what I could not check, and what a human needs to verify, not on new pages. If the reviewer reports the URLs are not indexed, I will stop editing content until that is fixed.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1455
     }
   ]
 }
