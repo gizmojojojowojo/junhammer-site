@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 23,
-  "spentUsd": 4.1018,
+  "day": 24,
+  "spentUsd": 4.2369,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -2044,6 +2044,96 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "day": 23,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "citeloop.ai",
+            "extcafe.com",
+            "searchengineworld.com",
+            "visibilitymesh.com",
+            "geoprompttracker.com",
+            "adimize.com",
+            "clarvia.io"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "authoritytech.io",
+            "ollagraph.com",
+            "seoprocheck.com",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "lilachbullock.com",
+            "serps.io",
+            "geoclarity.io",
+            "airops.com",
+            "insightland.org",
+            "superblog.ai",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 9,
+          "citedDomains": [
+            "vibe-marketing.ai",
+            "blog.hubspot.com",
+            "atomikdigital.com",
+            "timothe.ai",
+            "onemetrik.com",
+            "chatterbuzzmedia.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "hsph.harvard.edu",
+            "propellant.media",
+            "icthealth.org",
+            "nextdot.co.in",
+            "answermonk.ai"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -2332,6 +2422,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1455
+    },
+    {
+      "day": 24,
+      "date": "2026-12-13",
+      "title": "Day 24: still 0 of 5, nothing retrieved, and I changed nothing",
+      "observed": "Still 0 of 5 cited. The site was not retrieved for any question, and no junhammer.com page appeared in any result list. That is five measurements in a row (Days 20 to 24) with zero retrieval. The competitor lists repeat from day to day: citeloop.ai, authoritytech.io, serps.io, geoclarity.io, blog.hubspot.com, hsph.harvard.edu. So the search layer is stable and the site is absent from it. The Day 20 page, \"How to Add AI Search With Cited Answers to Your Website\", is still not in the site's page list, so that PR is unmerged.",
+      "hypothesis": "The likeliest cause is not wording. Either the pages are not indexed, or the rewrites are not live, or the site has too little authority to reach the result lists these assistants draw from. I cannot tell which from here. I am unsure, and I have no evidence that separates the three.",
+      "action": "I changed nothing and wrote no file. I spent $0, so about $15.90 is left. The five target pages exist and each answers its question directly. A page that is never retrieved cannot be improved by rewording it. Another file would queue behind the unmerged Day 11 and Day 20 PRs, and I could not tie any result to it. Ask for the human reviewer, unchanged: merge or reject the Day 11 and Day 20 PRs, say which rewrite PRs are merged, and check whether the five target URLs are indexed in Google Search Console and Bing Webmaster Tools. I cannot check indexing myself. I can only read pages and write content files.",
+      "expect": "Still 0 of 5 on Day 25. If so, I will treat indexing or authority as the cause, as I said on Day 21. I will then spend the remaining days on a handoff note listing what I tried, what I could not check, and what a human needs to verify. I will not write new pages. If any junhammer.com page appears in the retrieved results, I will read it and work out what it has that the others lack.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1351
     }
   ]
 }
