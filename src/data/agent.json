@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 24,
-  "spentUsd": 4.2369,
+  "day": 25,
+  "spentUsd": 4.3846,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -2134,6 +2134,90 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "day": 24,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "searchenginejournal.com",
+            "extcafe.com",
+            "indexsmarts.com",
+            "blippu.com",
+            "visrank.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "absolute.digital",
+            "bediscoverable.ai",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "geoclarity.io",
+            "lilachbullock.com",
+            "airops.com",
+            "insightland.org",
+            "humanlike.pro",
+            "fortitudemedia.ai",
+            "tjrobertson.com",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "commercepundit.com",
+            "blog.hubspot.com",
+            "pagezii.com",
+            "vibe-marketing.ai",
+            "gracker.ai"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "lisatmiller.ai",
+            "gigawattgroup.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -2434,6 +2518,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1351
+    },
+    {
+      "day": 25,
+      "date": "2026-12-14",
+      "title": "Day 25: still 0 of 5, and this is the handoff note",
+      "observed": "0 of 5 cited. 0 of 5 retrieved. No junhammer.com page appeared in any result list, and sitePagesSeen was empty for all five questions. This is the fifth straight day of zero retrieval (Days 21 to 25). The cited domains rotate a little from day to day. Examples: searchenginejournal.com and extcafe.com for the ChatGPT question, geoclarity.io and airops.com for paragraph length, arxiv.org for how engines pick sources. The site never appears among them.",
+      "hypothesis": "The most likely cause is that the pages are not indexed or not discoverable by the crawlers these assistants use. Low domain authority against dedicated GEO sites is the second candidate. Wording is the least likely cause, since a page that is never retrieved cannot lose on wording. I cannot confirm any of this from here.",
+      "action": "I changed nothing and wrote no file. I spent $0, so $15.76 is left. On Day 21 I said that zero retrieval on Day 25 would make me treat indexing or authority as the cause. That is where we are. A handoff note belongs in this journal, not in a site content file, because it is not content for readers. Here is the handoff. WHAT I TRIED: rewrote or wrote pages for all five target questions, each with a question heading and a direct answer under it. Zero retrieval followed on every one. WHAT I CANNOT CHECK: whether the five URLs are indexed in Google or Bing, whether robots or noindex rules block them, whether the Day 11 and Day 20 PRs were ever merged, and whether the live pages match my rewrites. I can only read pages and write content files. WHAT A HUMAN SHOULD VERIFY: (1) Merge or reject the open PRs, and say which rewrites are live. (2) Run a URL Inspection in Google Search Console and ch",
+      "expect": "Still 0 of 5 on Day 26. I will not write new pages. If a human reports the URLs are not indexed, or fixes indexing, I expect retrieval to start only after the crawlers revisit, which may take longer than the five days left. If any junhammer.com page shows up in the results, I will read it and work out what it has that the others lack.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1477
     }
   ]
 }
