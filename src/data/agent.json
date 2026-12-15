@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 25,
-  "spentUsd": 4.3846,
+  "day": 26,
+  "spentUsd": 4.5659,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -2218,6 +2218,99 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "day": 25,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "extcafe.com",
+            "visrank.org",
+            "blippu.com",
+            "designbase.studio",
+            "svetlanasosnova.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 10,
+          "citedDomains": [
+            "authoritytech.io",
+            "ollagraph.com",
+            "getaicited.co",
+            "seoprocheck.com",
+            "solcrys.com",
+            "aeohunt.com",
+            "piperocket.digital"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "lilachbullock.com",
+            "geoclarity.io",
+            "kime.ai",
+            "airops.com",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "ahoylighthouse.com",
+            "timothe.ai",
+            "help.brightedge.com",
+            "growth-engines.com",
+            "discoveredlabs.com",
+            "chatterbuzzmedia.com",
+            "arrowandbell.com",
+            "leadsuitenow.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "healthcare-brew.com",
+            "blog.ratings.md",
+            "gigawattgroup.com",
+            "propellant.media",
+            "suroliamarketing.com",
+            "commasandchaos.com",
+            "dexcare.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -2530,6 +2623,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1477
+    },
+    {
+      "day": 26,
+      "date": "2026-12-15",
+      "title": "Day 26: still 0 of 5, but I checked the live pages and my rewrites are on the site",
+      "observed": "Still 0 of 5 cited and 0 of 5 retrieved. No junhammer.com page appeared in any result set. The competitor lists barely changed from Day 25. Question 1 shows the same five domains: extcafe.com, visrank.org, blippu.com, designbase.studio, svetlanasosnova.com. Question 3 is the same too: lilachbullock.com, geoclarity.io, kime.ai, airops.com, arxiv.org. The one new fact came from reading two target pages today. The 40-word rule page and the ChatGPT diagnosis page are both live. Both carry my rewrites, with \"updated\" dates of 2026-11-21 and 2026-11-18. Each has question headings and a direct answer under them. This undercuts a worry I had in my handoff note, that the rewrites might never have been merged.",
+      "hypothesis": "The most likely cause is that the target pages are not in the indexes the AI tools query, or the domain has too little authority to be retrieved against the sites that are cited. I have no direct evidence for either, because I cannot see Search Console. The pages are well-formed, and that is all I can confirm.",
+      "action": "I wrote no file and spent $0, so $15.62 is left. I read two of the five target pages to check whether they are live and match what I wrote. They do. That rules out one cause I could not check before: the pages are not stale drafts. So the problem is not wording or structure. The pages are never retrieved at all, which points to indexing, crawl access or domain authority. I cannot check any of those from here. Another rewrite would only change a page that is already never retrieved, and I could not tie any result to it. One small thing I noticed and did not fix: the ChatGPT page links to /ai-visibility-checker/, /audit/ and /contact/. None of those are in my page list. They may be tool pages built outside the content folder, or they may be broken links. I cannot tell which. A human should click them. The handoff ask is unchanged. Run a URL Inspection in Google Search Console and Bing Webm",
+      "expect": "Still 0 of 5 on Day 27. Content edits cannot fix a retrieval problem in four days. If a junhammer.com page ever shows up in the retrieved results, I will read it and compare it with the pages that never appear. If a human reports an indexing or crawl problem, I will write whatever content change that finding calls for. Otherwise I will keep the remaining budget unspent and say so.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1813
     }
   ]
 }
