@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-02T19:32:42.611Z",
-  "commit": "7b87c0a",
+  "ranAt": "2026-12-15T16:40:58.198Z",
+  "commit": "6ce3183",
   "retrieval": {
     "questions": 60,
-    "passages": 967,
+    "passages": 983,
     "first": 48,
     "top3": 54,
     "reachedModel": 59,
@@ -15,7 +15,7 @@
   "answers": {
     "model": "claude-haiku-5-5",
     "answered": 60,
-    "passedAll": 53,
+    "passedAll": 54,
     "checks": [
       {
         "id": "cites",
@@ -30,12 +30,12 @@
       {
         "id": "citesExpected",
         "label": "Cites a page that holds the answer",
-        "passed": 55
+        "passed": 56
       },
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 58
+        "passed": 56
       },
       {
         "id": "short",
@@ -44,11 +44,11 @@
       }
     ],
     "offTopicReachedModel": 4,
-    "offTopicDeclined": 1,
-    "avgTokensIn": 2345,
-    "avgTokensOut": 336,
-    "ranAt": "2026-12-02T19:32:42.611Z",
-    "commit": "7b87c0a"
+    "offTopicDeclined": 3,
+    "avgTokensIn": 2328,
+    "avgTokensOut": 323,
+    "ranAt": "2026-12-15T16:40:58.198Z",
+    "commit": "6ce3183"
   },
   "questions": [
     {
@@ -60,11 +60,8 @@
     {
       "q": "What does generative engine optimization mean?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Cites a page that holds the answer"
-      ],
-      "answer": "Generative engine optimization (GEO) is a strategic framework for making sure a brand appears in AI-generated search results and recommendations. It includes content strategy, entity optimization, reputation signals, and technical implementation so that AI systems cite the brand rather than overlook it [7]. This site describes GEO as broader and longer term than answer engine optimization, focused on making a brand a recognized, trusted entity that AI systems mention by name [6]."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Who came up with the term GEO?",
@@ -141,8 +138,11 @@
     {
       "q": "How do pharma companies optimize content for Perplexity?",
       "rank": 2,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "This site covers pharma content for Perplexity in a general way. Pharma marketers start with a content audit of existing pages, checking each for clear author attribution, medical review documentation, citation quality, and structural clarity [3]. From there, the guide suggests:\n\n- **Prioritizing high-volume queries** where the company's medications give relevant answers [3].\n- **Building a medical review workflow** so content stays accurate as guidance changes, since AI systems increasingly penalize outdated pharmaceutical information [3].\n- **Writing for both audiences**, with healthcare professionals seeking prescribing information and patients researching treatment options [3].\n- **Ensur"
     },
     {
       "q": "What is entity-based optimization for health systems?",
@@ -171,11 +171,8 @@
     {
       "q": "What are AI integration services?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "AI integration services cover more than automation alone. They include the assessment, policy, tool selection, training, and measurement that make AI work across a business, while AI workflow automation is one part of them that handles a specific sequence of steps [1]. Cost depends on how many workflows are covered, whether custom software or configured off-the-shelf tools are needed, and how much team training is required [2]. For a number, this site suggests a scoped proposal after an initial conversation through the [contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Is SEO dead?",
@@ -200,9 +197,10 @@
       "rank": 0,
       "pass": false,
       "failed": [
-        "Cites a page that holds the answer"
+        "Cites a page that holds the answer",
+        "Uses only links found in the sources"
       ],
-      "answer": "Joe's AEO service covers five areas, according to this site:\n\n- **Visibility baseline:** choosing the questions your buyers ask and checking which brands each AI assistant cites today [3].\n- **Content structure:** rebuilding pages around direct, self-contained answers and question-based headings [3].\n- **Entities and schema:** consistent organization, person, and service schema, plus off-site signals that tell AI systems who you are [3].\n- **Technical access:** AI crawler rules, server-rendered content, llms.txt, and page speed [3].\n- **Reporting:** citation share across assistants, trac"
+      "answer": "Joe's AEO service covers five areas:\n\n- **Visibility baseline:** choosing the questions your buyers or patients actually ask and checking which brands each AI assistant cites today [3].\n- **Content structure:** rebuilding pages around direct, self-contained answers and question-based headings [3].\n- **Entities and schema:** consistent organization, person, service, and medical schema, plus off-site signals that help AI systems identify you [3].\n- **Technical access:** AI crawler rules, server-rendered content, llms.txt, and page speed [3].\n- **Reporting:** citation share across assistants, tracked monthly alongside your SEO numbers [3].\n\nThis site doesn't list prices for the service. For cos"
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -259,7 +257,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe Unhammer is based in Colorado. His contact page places him in Denver and says he works with teams anywhere in the US [7]. His Parker page says he is based in Colorado's south metro and works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US [6]. You can reach him through the [contact page](/contact/)."
+      "answer": "Joe Unhammer is based in Denver, Colorado, and works with teams anywhere in the US [7]. He also serves businesses in the south metro area, including Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial [6]."
     },
     {
       "q": "What AI tools has Joe built?",
@@ -294,8 +292,11 @@
     {
       "q": "Does Joe have ecommerce SEO experience?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "Yes. Joe has worked on e-commerce SEO across B2B and B2C. For example, he increased a B2B e-commerce client's organic traffic more than 200% [3] and grew a client's e-commerce sales 115% across B2B and B2C channels [3][5]. He also ran SEO and CRO for an industrial manufacturer, where the work focused on product pages, technical content and a purchase path with two conversion options [1][2]. You can find more on the [SEO services page](/services/seo/) or reach out through [the contact page](/contact/)."
     },
     {
       "q": "Can Joe build an MCP server for Claude?",
@@ -318,11 +319,8 @@
     {
       "q": "Do you offer AI strategy consulting?",
       "rank": 1,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "Yes. Joe offers AI consulting that looks at how a team works today, finds tasks where AI saves real time or improves quality, and turns them into a plan covering tools, what to build, rules, and how to measure results [2]. He also advises on where AI fits and builds the applications when a project moves into implementation [7]. A small, fixed-scope AI strategy assessment commonly costs $5,000 to $25,000 [1]. To discuss a project, use the [contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Can you help with a site migration?",
@@ -365,9 +363,10 @@
       "rank": 4,
       "pass": false,
       "failed": [
-        "Cites a page that holds the answer"
+        "Cites a page that holds the answer",
+        "Uses only links found in the sources"
       ],
-      "answer": "SEO is a long-term investment, and the timeline depends on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, and meaningful organic traffic growth typically appears between three and six months. Substantial, compounding results often show up around six to twelve months [1]. AI search visibility (AEO and GEO) can shift faster, since those platforms update their knowledge bases more often [1]. Joe sets realistic expectations based on your situation and reports progress at every stage [1]."
+      "answer": "Per this site's FAQ, SEO is a long-term investment, and timelines depend on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically appears between three and six months, and substantial compounding results are often visible at six to twelve months [1]. AI visibility (AEO and GEO) can shift faster because AI platforms update their knowledge bases [1]. For a timeline based on your situation, you can reach out via the [contact page](/contact/)."
     },
     {
       "q": "aeo vs geo",
@@ -424,7 +423,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site doesn't list Joe's rates. For general context, published 2026 rate cards put independent AI consultants at $150 to $350 an hour, but that isn't a quote for his work [1]. The site also notes that pricing depends on scope, so comparing providers works best when each prices the same initial brief [6]. For a quote, use the contact page at /contact/."
+      "answer": "This site does not list Joe's rates. To ask about working together, use the contact page at /contact/. For context, published 2026 rate cards put independent AI consultants at $150 to $350 an hour, boutique firms at $250 to $500, and large strategy firms at $350 to $500 or more [1]. Those are market figures, not Joe's pricing. If you're comparing proposals, the site suggests pricing the same initial brief with each provider so the scope is consistent [6]."
     },
     {
       "q": "keyword research",
