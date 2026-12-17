@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-15T16:40:58.198Z",
-  "commit": "6ce3183",
+  "ranAt": "2026-12-17T03:26:37.836Z",
+  "commit": "32a230f",
   "retrieval": {
     "questions": 60,
-    "passages": 983,
+    "passages": 1007,
     "first": 48,
     "top3": 54,
     "reachedModel": 59,
-    "mrr": 0.855,
+    "mrr": 0.854,
     "wronglyTurnedAway": 0,
     "offTopic": 8,
     "offTopicStopped": 4
@@ -15,12 +15,12 @@
   "answers": {
     "model": "claude-haiku-5-5",
     "answered": 60,
-    "passedAll": 54,
+    "passedAll": 53,
     "checks": [
       {
         "id": "cites",
         "label": "Cites a source",
-        "passed": 60
+        "passed": 58
       },
       {
         "id": "citesInRange",
@@ -30,12 +30,12 @@
       {
         "id": "citesExpected",
         "label": "Cites a page that holds the answer",
-        "passed": 56
+        "passed": 54
       },
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 56
+        "passed": 59
       },
       {
         "id": "short",
@@ -44,11 +44,11 @@
       }
     ],
     "offTopicReachedModel": 4,
-    "offTopicDeclined": 3,
-    "avgTokensIn": 2328,
-    "avgTokensOut": 323,
-    "ranAt": "2026-12-15T16:40:58.198Z",
-    "commit": "6ce3183"
+    "offTopicDeclined": 2,
+    "avgTokensIn": 2350,
+    "avgTokensOut": 340,
+    "ranAt": "2026-12-17T03:26:37.836Z",
+    "commit": "32a230f"
   },
   "questions": [
     {
@@ -138,11 +138,8 @@
     {
       "q": "How do pharma companies optimize content for Perplexity?",
       "rank": 2,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "This site covers pharma content for Perplexity in a general way. Pharma marketers start with a content audit of existing pages, checking each for clear author attribution, medical review documentation, citation quality, and structural clarity [3]. From there, the guide suggests:\n\n- **Prioritizing high-volume queries** where the company's medications give relevant answers [3].\n- **Building a medical review workflow** so content stays accurate as guidance changes, since AI systems increasingly penalize outdated pharmaceutical information [3].\n- **Writing for both audiences**, with healthcare professionals seeking prescribing information and patients researching treatment options [3].\n- **Ensur"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What is entity-based optimization for health systems?",
@@ -189,18 +186,22 @@
     {
       "q": "What should I look for when hiring an AEO consultant?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a source",
+        "Cites a page that holds the answer"
+      ],
+      "answer": "This site's guide to [what to look for when hiring an AEO consultant](/blog/hiring-an-aeo-consultant-work-"
     },
     {
       "q": "What am I actually paying for with AEO services?",
       "rank": 0,
       "pass": false,
       "failed": [
-        "Cites a page that holds the answer",
-        "Uses only links found in the sources"
+        "Cites a source",
+        "Cites a page that holds the answer"
       ],
-      "answer": "Joe's AEO service covers five areas:\n\n- **Visibility baseline:** choosing the questions your buyers or patients actually ask and checking which brands each AI assistant cites today [3].\n- **Content structure:** rebuilding pages around direct, self-contained answers and question-based headings [3].\n- **Entities and schema:** consistent organization, person, service, and medical schema, plus off-site signals that help AI systems identify you [3].\n- **Technical access:** AI crawler rules, server-rendered content, llms.txt, and page speed [3].\n- **Reporting:** citation share across assistants, tracked monthly alongside your SEO numbers [3].\n\nThis site doesn't list prices for the service. For cos"
+      "answer": "Jo"
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -257,13 +258,16 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe Unhammer is based in Denver, Colorado, and works with teams anywhere in the US [7]. He also serves businesses in the south metro area, including Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial [6]."
+      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His Parker page says he is based in Colorado's south metro and works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US [6]. To discuss a project, you can use the contact page at /contact/ [7]."
     },
     {
       "q": "What AI tools has Joe built?",
       "rank": 6,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Joe has built several kinds of AI tools. He founded LandmAIn, an AI-powered land intelligence platform for data center and energy site selection [4]. He also builds agentic AI tools, including chat functions, automations, plugins, browser extensions and Claude skills [4]. For clients, he builds AI agents scoped to one job, such as research, content QA, or answering questions from your data, and he tests them before they ship [5]. He has also built a map agent that passed all 65 test questions across three trials each [5]."
     },
     {
       "q": "What is LandmAIn?",
@@ -292,11 +296,8 @@
     {
       "q": "Does Joe have ecommerce SEO experience?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "Yes. Joe has worked on e-commerce SEO across B2B and B2C. For example, he increased a B2B e-commerce client's organic traffic more than 200% [3] and grew a client's e-commerce sales 115% across B2B and B2C channels [3][5]. He also ran SEO and CRO for an industrial manufacturer, where the work focused on product pages, technical content and a purchase path with two conversion options [1][2]. You can find more on the [SEO services page](/services/seo/) or reach out through [the contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Can Joe build an MCP server for Claude?",
@@ -319,8 +320,11 @@
     {
       "q": "Do you offer AI strategy consulting?",
       "rank": 1,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "Yes. Joe offers AI consulting that looks at how a team works today, finds the tasks where AI saves real time or improves quality, and turns that into a plan covering tools, what to build, rules, and how to measure results [2]. He also advises on where AI fits and designs and builds LLM applications, agents and data tools, often starting with a strategy engagement [7]. For a sense of typical fees, a small, fixed-scope AI strategy assessment commonly costs $5,000 to $25,000 [1]. To discuss working together, see the [contact page](/contact/)."
     },
     {
       "q": "Can you help with a site migration?",
@@ -330,7 +334,7 @@
     },
     {
       "q": "How do I get in touch about a project?",
-      "rank": 5,
+      "rank": 6,
       "pass": true,
       "failed": []
     },
@@ -363,10 +367,9 @@
       "rank": 4,
       "pass": false,
       "failed": [
-        "Cites a page that holds the answer",
-        "Uses only links found in the sources"
+        "Cites a page that holds the answer"
       ],
-      "answer": "Per this site's FAQ, SEO is a long-term investment, and timelines depend on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically appears between three and six months, and substantial compounding results are often visible at six to twelve months [1]. AI visibility (AEO and GEO) can shift faster because AI platforms update their knowledge bases [1]. For a timeline based on your situation, you can reach out via the [contact page](/contact/)."
+      "answer": "Joe's FAQ says SEO is a long-term investment, but timelines depend on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically emerges between three and six months, and compounding results are often visible at six to twelve months [1]. Visibility in AI systems (AEO and GEO) can shift faster, since those platforms update their knowledge bases [1]. For a timeline tailored to your situation, see the contact page at /contact/."
     },
     {
       "q": "aeo vs geo",
@@ -423,7 +426,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site does not list Joe's rates. To ask about working together, use the contact page at /contact/. For context, published 2026 rate cards put independent AI consultants at $150 to $350 an hour, boutique firms at $250 to $500, and large strategy firms at $350 to $500 or more [1]. Those are market figures, not Joe's pricing. If you're comparing proposals, the site suggests pricing the same initial brief with each provider so the scope is consistent [6]."
+      "answer": "This site doesn't publish Joe's own rates. As general context, an article here reports that independent AI consultants typically charge $150 to $350 an hour, boutique firms $250 to $500, and large strategy firms $350 to $500 or more [1]. These are market figures, not Joe's prices. For AEO work, a quote depends on the agreed scope, such as the number of priority pages, technical changes, and reporting frequency [6]. To ask about your project, use the contact page at /contact/."
     },
     {
       "q": "keyword research",
