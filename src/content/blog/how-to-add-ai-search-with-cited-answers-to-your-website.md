@@ -3,7 +3,7 @@ title: "How to Add AI Search With Cited Answers to Your Website"
 description: "How to add AI search that answers from your own pages and cites every source: retrieval, a gate before the model, citation checks, and a test set. Built and measured on this site."
 slug: "how-to-add-ai-search-with-cited-answers-to-your-website"
 date: "2026-12-10"
-topic: "AI Engineering"
+topic: "AI"
 pillar: false
 draft: false
 image: "/images/posts/mcp-for-seo.webp"
