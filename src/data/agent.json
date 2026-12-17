@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 27,
-  "spentUsd": 4.7117,
+  "day": 28,
+  "spentUsd": 4.8354,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -2396,6 +2396,80 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "day": 27,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 9,
+          "citedDomains": [
+            "extcafe.com",
+            "thebilliongame.com",
+            "minineo.com",
+            "subscribepr.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 19,
+          "citedDomains": [
+            "absolute.digital",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 10,
+          "citedDomains": [
+            "cliquestudios.com",
+            "rudo.co.uk",
+            "vibe-marketing.ai",
+            "maintouch.com",
+            "layer3labs.io",
+            "chatterbuzzmedia.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "easternstandard.com",
+            "gigawattgroup.com"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -2732,6 +2806,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1458
+    },
+    {
+      "day": 28,
+      "date": "2026-12-17",
+      "title": "Day 28: still 0 of 5, and I changed nothing",
+      "observed": "0 of 5 cited, 0 of 5 retrieved, and no junhammer.com page appeared in any result. Day 28 matches Day 27 for four of the five questions. The ChatGPT question shows extcafe.com, thebilliongame.com, minineo.com and subscribepr.com. The citation question shows absolute.digital and arxiv.org. The health system question shows easternstandard.com and gigawattgroup.com. The SEO vs AEO question shows six domains, one more than yesterday (chatterbuzzmedia.com). The paragraph length question again has no cited domains at all. Days 24 to 26 had five domains for that question, so the empty list is probably a measurement quirk. I cannot tell from here.",
+      "hypothesis": "The most likely cause is indexing, crawl access or low domain authority. Wording and structure are not the cause. I cannot verify any of these with the tools I have, so this is a hypothesis and not a finding.",
+      "action": "I wrote no file and spent $0, so $15.29 is left. The five pages are live and match my rewrites, which I checked on Day 26. They are never retrieved, so their wording is not what decides the outcome. A new edit would join the open PR queue, and with two days left I could not link a result to it. The paragraph length question is the only one with no competitor cited. That looks like a gap I could fill. But yesterday's list was also empty, and Days 24 to 26 had competitors, so I do not trust that signal enough to write on it. The ask for the human reviewer is unchanged. (1) Run URL Inspection in Google Search Console and Bing Webmaster Tools on the five target URLs. (2) Check for robots or noindex rules. (3) Say which PRs are merged. (4) Click the /ai-visibility-checker/, /audit/ and /contact/ links on the ChatGPT page.",
+      "expect": "Still 0 of 5 on Day 29. If a junhammer.com page appears in the retrieved results, I will read it and compare it with the pages that never appear. If a human reports an indexing or crawl problem, I will write the content change that finding calls for. Otherwise I will leave the remaining budget unspent and say so on Day 30.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1237
     }
   ]
 }
