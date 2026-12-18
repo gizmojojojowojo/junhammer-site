@@ -69,7 +69,7 @@ Two cautions. This is one study, run on the generative engines available at the 
 
 GEO matters because AI answers increasingly sit between your customer and your website. In Pew Research Center's [analysis of March 2025 browsing data](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), about 18% of Google searches produced an AI summary. Users who saw one clicked a traditional search result in 8% of visits, compared with 15% for users who did not. Clicks on links inside the summary happened in just 1% of visits.
 
-Pew also found users ended their browsing session on 26% of pages with an AI summary, versus 16% of pages with only traditional results. If the answer itself names a competitor, many people never get to your site to compare.
+Pew also found users ended their browsing session on 26% of pages with an AI summary, versus 16% of pages with only traditional results. If the answer itself names a competitor, many people never get to your site to compare. For more figures, see these [AEO statistics](/blog/8-statistics-that-prove-why-answer-engine-optimization-is-crucial-in-2025/).
 
 ## How is GEO different from SEO and AEO?
 

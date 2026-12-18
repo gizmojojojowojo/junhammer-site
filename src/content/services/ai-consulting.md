@@ -33,7 +33,7 @@ Most companies already pay for AI tools. Fewer have changed how work gets done. 
 
 I start with your real workflows: how content gets researched, how reports get built, how leads get qualified, where people copy and paste between systems. Then I rank the opportunities by time saved, risk and effort, and we pick the few that matter.
 
-If you want to know where your company stands today, the self-check in [AI-native vs AI-enabled vs AI-first](/blog/ai-native-vs-ai-enabled/) is a quick starting point. [What is an AI-native company?](/blog/what-is-an-ai-native-company/) describes where this work leads.
+If you want to know where your company stands today, the self-check in [AI-native vs AI-enabled vs AI-first](/blog/ai-native-vs-ai-enabled/) is a quick starting point. [What is an AI-native company?](/blog/what-is-an-ai-native-company/) describes where this work leads. For connecting AI to the systems you already use, see [AI integration services](/blog/ai-integration-services/).
 
 ## How an engagement runs
 
@@ -49,3 +49,5 @@ The full sequence, from usage rules to expanding in waves, is laid out in [How t
 I come from a decade of search and content work, so I know what marketing teams are measured on and where AI-written content fails. I also build AI tools myself, which keeps my recommendations grounded in what the technology can do today rather than what a vendor demo suggests.
 
 If a recommendation needs custom software, I can scope and build it under [AI engineering](/services/ai-engineering/).
+
+Based in Colorado? I work in person across [Parker and the south metro](/parker-ai-seo-consultant/) and [Denver](/denver-ai-consultant/).

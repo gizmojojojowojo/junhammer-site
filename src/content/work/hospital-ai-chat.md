@@ -35,4 +35,6 @@ I also developed agentic AI tools for healthcare and agency clients that automat
 
 The chat work sat inside a larger program. I led AEO and technical SEO for the same enterprise health systems, with technical audits, schema strategy and roadmaps built for AI answer engines as well as traditional search. I built a healthcare AEO/GEO practice from scratch, which secured a significant retainer expansion, and grew one account's scope 50% within six weeks.
 
+For the thinking behind that work, see [entity optimization for health systems](/blog/what-health-systems-need-to-know-about-entity-based-search-optimization/) and [AI Overviews for healthcare](/blog/healthcare-marketings-biggest-challenge-getting-featured-in-ai-overviews/).
+
 Read more about [healthcare AEO](/services/answer-engine-optimization/) and [AI engineering](/services/ai-engineering/).

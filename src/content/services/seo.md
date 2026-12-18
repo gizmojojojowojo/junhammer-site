@@ -35,7 +35,7 @@ That approach grew a Florida [spine clinic's search clicks more than 14 times in
 
 ## What I handle
 
-- **Research.** Keywords, intent, competitors and the gaps they leave open.
+- **Research.** [Keywords](/blog/keyword-research-in-2025-beyond-traditional-seo/), intent, competitors and the gaps they leave open.
 - **Content.** Topic clusters, briefs and pages that earn authority instead of chasing algorithm updates.
 - **On-page.** Titles, structure, internal linking and schema on every priority page.
 - **Local and international.** Google Business Profile, citations, hreflang and regional content.
@@ -44,3 +44,5 @@ That approach grew a Florida [spine clinic's search clicks more than 14 times in
 ## SEO that holds up in AI search
 
 Everything I build for classic SEO is also structured for [answer engines](/services/answer-engine-optimization/). The same habits that win citations in AI answers, such as direct answers, clear structure and credible sourcing, also tend to lift rankings.
+
+New to SEO? Start with [what SEO is](/blog/what-is-seo/) and [how long SEO takes to work](/blog/how-long-does-it-take-for-seo-to-work/).

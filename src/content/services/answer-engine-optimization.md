@@ -55,12 +55,12 @@ I have worked on AEO since before most agencies had a name for it, and I [write 
 
 They are three names for overlapping work. AEO focuses on getting your content pulled into answers for specific questions. GEO, [generative engine optimization](/blog/generative-engine-optimization/), focuses on how AI systems describe and recommend your brand overall. "AI SEO" is the umbrella term many buyers search for. I do all three as one program, built on technical SEO.
 
-I work as a consultant, not an agency. You work directly with me on strategy, audits and technical fixes, and I can direct your in-house team or your current agency on the content work. If you are comparing options, read [what to look for when hiring an AEO consultant](/blog/hiring-an-aeo-consultant-work-evidence-look-for/).
+I work as a consultant, not an agency. You work directly with me on strategy, audits and technical fixes, and I can direct your in-house team or your current agency on the content work. If you are comparing options, read [what to look for when hiring an AEO consultant](/blog/hiring-an-aeo-consultant-work-evidence-look-for/) and [which AEO services are worth paying for](/blog/answer-engine-optimization-services-paying-for/).
 
 Based in Colorado? See [AI consulting and AEO in Denver](/denver-ai-consultant/).
 
 ## Healthcare AEO
 
-Health content gets extra scrutiny from both Google and AI systems. My healthcare work focuses on clinician authorship, source citation, provider and condition schema, and content that answers patient questions without overstepping. See [why healthcare content needs different AEO tactics](/blog/why-healthcare-content-needs-different-aeo-tactics-than-other-industries/).
+Health content gets extra scrutiny from both Google and AI systems. My healthcare work focuses on clinician authorship, source citation, provider and condition schema, and content that answers patient questions without overstepping. See [why healthcare content needs different AEO tactics](/blog/why-healthcare-content-needs-different-aeo-tactics-than-other-industries/), [how healthcare brands get into AI Overviews](/blog/healthcare-marketings-biggest-challenge-getting-featured-in-ai-overviews/) and [how regional health systems can compete in AI search](/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/).
 
 Want the full framework first? Read [the AEO Playbook](/the-complete-aeo-playbook/).

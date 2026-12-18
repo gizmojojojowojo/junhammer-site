@@ -34,7 +34,7 @@ AI models pull information the way a researcher takes notes. They look for clear
 
 ### Credibility signals matter more than ever
 
-Named authors with verifiable expertise get cited more than anonymous content. Site age and consistency help because established sites have more cross-referencing and external validation. Third-party mentions — when other credible sources in your industry link to you or reference your work — show up in training data and influence how models weight your site. This is the AEO equivalent of link building, but the mechanism is reputation in the training corpus, not PageRank.
+Named authors with verifiable expertise get cited more than anonymous content. My guide to [E-E-A-T signals](/blog/how-to-build-e-e-a-t-signals-that-ai-search-engines-actually-recognize/) shows how to present them. Site age and consistency help because established sites have more cross-referencing and external validation. Third-party mentions — when other credible sources in your industry link to you or reference your work — show up in training data and influence how models weight your site. This is the AEO equivalent of link building, but the mechanism is reputation in the training corpus, not PageRank.
 
 ### Freshness is now a hard filter
 
@@ -54,7 +54,7 @@ with browsing works similarly to Perplexity, but without browsing it draws entir
 
 Google AI Overviews
 
-are the most SEO-adjacent. Google pulls from indexed content and applies existing quality signals alongside new generative reasoning. Strong traditional SEO fundamentals — E-E-A-T, structured content, schema markup — carry over here more directly. AI Overviews now appear on roughly 47–64% of all queries, and when they do, the #1 organic result loses about 58% of its clicks. Being cited inside the overview is the new visibility currency.
+are the most SEO-adjacent. Google pulls from indexed content and applies existing quality signals alongside new generative reasoning. Strong traditional SEO fundamentals — E-E-A-T, structured content, schema markup — carry over here more directly. AI Overviews now appear on roughly 47–64% of all queries, and when they do, the #1 organic result loses about 58% of its clicks. Being cited inside the overview is the new visibility currency. See [how to get featured in AI Overviews](/blog/ultimate-guide-getting-website-featured-in-ai-overviews/).
 
 Gemini
 

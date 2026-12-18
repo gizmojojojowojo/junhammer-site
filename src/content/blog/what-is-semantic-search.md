@@ -58,7 +58,7 @@ No. Semantic search is the broader practice of understanding meaning and intent.
 
 ### Are keywords still important?
 
-Yes. Keywords still show how people phrase demand. They become a problem only when they replace intent, evidence, and useful structure.
+Yes. Keywords still show how people phrase demand, so [keyword research](/blog/keyword-research-in-2025-beyond-traditional-seo/) still matters. They become a problem only when they replace intent, evidence, and useful structure.
 
 ### What is the best first step for semantic SEO?
 
