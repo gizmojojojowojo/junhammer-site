@@ -50,11 +50,7 @@ Consider a hypothetical service page for inventory software implementation. The 
 
 ## What first-party search data can tell you
 
-One healthcare SEO project in my portfolio reported 2.74K clicks and 339K impressions in January–March 2022. In January–March 2023, it reported 39.4K clicks and 2.25 million impressions. Those matching quarters give us a useful basis for comparison.
-
-The published healthcare SEO case study
-
-. We can express the results as clicks per 1,000 impressions:
+One healthcare SEO project in my portfolio reported 2.74K clicks and 339K impressions in January–March 2022. In January–March 2023, it reported 39.4K clicks and 2.25 million impressions. Those matching quarters give us a useful basis for comparison. The details are in [the published healthcare SEO case study](/work/spine-clinic-seo/). We can express the results as clicks per 1,000 impressions:
 
 | Period | Reported clicks | Reported impressions | Approximate clicks per 1,000 impressions |
 |---|---|---|---|

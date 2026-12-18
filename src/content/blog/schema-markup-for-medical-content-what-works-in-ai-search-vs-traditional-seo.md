@@ -34,11 +34,7 @@ AI systems evaluate whether content creators have appropriate expertise for topi
 
 ## Schema for Medical FAQs and Q&A
 
-FAQ content performs well in both traditional and AI search. Proper schema implementation helps AI systems extract medical Q&A information accurately. FAQPage schema with medical questions should ensure: Questions match actual patient search queries. Use
-
-user intent research
-
-to identify what patients actually ask. Answers provide complete, accurate responses that can stand alone when extracted. Avoid answers requiring context from surrounding content. Medical disclaimers appear within individual answers rather than only at page level. AI systems may extract individual Q&A pairs without surrounding context. QAPage schema works for single question formats: The mainEntity property identifies the specific question being answered. The acceptedAnswer property contains the authoritative response. Include author and organization connections to establish answer authority.
+FAQ content performs well in both traditional and AI search. Proper schema implementation helps AI systems extract medical Q&A information accurately. FAQPage schema with medical questions should ensure: Questions match actual patient search queries. Use [user intent research](/blog/user-intent-completet-guide-understanding-search-intent-seo-success/) to identify what patients actually ask. Answers provide complete, accurate responses that can stand alone when extracted. Avoid answers requiring context from surrounding content. Medical disclaimers appear within individual answers rather than only at page level. AI systems may extract individual Q&A pairs without surrounding context. QAPage schema works for single question formats: The mainEntity property identifies the specific question being answered. The acceptedAnswer property contains the authoritative response. Include author and organization connections to establish answer authority.
 
 ## Schema Implementation Best Practices
 

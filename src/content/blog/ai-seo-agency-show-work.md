@@ -13,11 +13,7 @@ An AI SEO agency can help a business improve its visibility in conventional sear
 
 ## Clarify what the agency means by AI SEO
 
-An agency might use AI to speed up research and production. It might optimize your information for AI search. It might offer both. Ask for a plain description of each service and its output. Then identify the business objective. Are you trying to improve a service page, support product comparisons, expand location coverage, or understand how buyers research your category? The answer determines the staffing and work required. A local service business needs different factual inputs from a manufacturer managing a large catalog. The proposal should reflect the company in front of the agency. My
-
-overview of AEO
-
-explains the core concepts. Use those definitions to keep the vendor discussion focused on the assignment.
+An agency might use AI to speed up research and production. It might optimize your information for AI search. It might offer both. Ask for a plain description of each service and its output. Then identify the business objective. Are you trying to improve a service page, support product comparisons, expand location coverage, or understand how buyers research your category? The answer determines the staffing and work required. A local service business needs different factual inputs from a manufacturer managing a large catalog. The proposal should reflect the company in front of the agency. My [overview of AEO](/the-complete-aeo-playbook/) explains the core concepts. Use those definitions to keep the vendor discussion focused on the assignment.
 
 ## Request a demonstration on one priority page
 
@@ -25,11 +21,7 @@ Choose a page connected to revenue. Ask the agency to identify the question it s
 
 ## Look for capacity across the whole assignment
 
-Identify the strategist, writer, developer, analyst, and account lead. Ask which people you will work with directly and where specialist support is available. My
-
-consultant evaluation guide
-
-offers further questions about experience, scope, and responsibility. For a complex service, the writer needs a route to a subject expert. For a technical issue, the developer needs access and time. For reporting, someone needs to understand how the observations were collected. Ask how the team handles factual review.
+Identify the strategist, writer, developer, analyst, and account lead. Ask which people you will work with directly and where specialist support is available. My [consultant evaluation guide](/blog/hiring-an-aeo-consultant-work-evidence-look-for/) offers further questions about experience, scope, and responsibility. For a complex service, the writer needs a route to a subject expert. For a technical issue, the developer needs access and time. For reporting, someone needs to understand how the observations were collected. Ask how the team handles factual review.
 
 Google's helpful-content guidance
 
@@ -49,11 +41,7 @@ Perplexity also publishes crawler and firewall guidance
 
 ## Give the agency a reporting test
 
-Ask it to show how one observation becomes a reported metric. Start with a saved answer, its date, the question, the platform, and any directly visible sources. Then inspect the calculation. What counts as a mention? What counts as a citation? Does the percentage represent recorded answers, distinct questions, or something else? Where are missing observations recorded? For an illustrative sample, an agency could collect forty answers and find your business named in eight. That is 20% of the recorded answers. If only two link to your site, preserve that distinction in the report. My
-
-article on SEO and AEO reporting
-
-expands on this approach. A manager should be able to reconstruct the important figures without needing a private explanation from the analyst.
+Ask it to show how one observation becomes a reported metric. Start with a saved answer, its date, the question, the platform, and any directly visible sources. Then inspect the calculation. What counts as a mention? What counts as a citation? Does the percentage represent recorded answers, distinct questions, or something else? Where are missing observations recorded? For an illustrative sample, an agency could collect forty answers and find your business named in eight. That is 20% of the recorded answers. If only two link to your site, preserve that distinction in the report. My [article on SEO and AEO reporting](/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/) expands on this approach. A manager should be able to reconstruct the important figures without needing a private explanation from the analyst.
 
 ## Ask how visibility connects to inquiries
 
@@ -61,11 +49,7 @@ Have the agency define the conversion actions it will monitor. These might inclu
 
 ## Read case studies with the scope in view
 
-Request the starting point, dates, work completed, and outcome measured. Ask whether several channels or major website changes occurred during the period. My
-
-SEO case-study collection
-
-illustrates the kind of project detail you can inspect. A conventional search case demonstrates the work and metrics documented in that case. Additional AI-answer claims need their own evidence. Ask the agency what it can reasonably conclude from its results. A team that can explain the limits of a case gives you a more useful basis for forecasting your own engagement.
+Request the starting point, dates, work completed, and outcome measured. Ask whether several channels or major website changes occurred during the period. My [SEO case-study collection](/work/) illustrates the kind of project detail you can inspect. A conventional search case demonstrates the work and metrics documented in that case. Additional AI-answer claims need their own evidence. Ask the agency what it can reasonably conclude from its results. A team that can explain the limits of a case gives you a more useful basis for forecasting your own engagement.
 
 ## Compare contracts through responsibility and risk
 

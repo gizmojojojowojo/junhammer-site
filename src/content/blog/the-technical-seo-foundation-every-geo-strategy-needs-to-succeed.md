@@ -53,7 +53,7 @@ For organizations serving multiple countries or languages, technical implementat
 
 ## Monitoring Technical Health
 
-Technical SEO requires ongoing maintenance. Issues that develop over time can silently undermine GEO efforts. Regular crawl audits using tools like Screaming Frog identify technical problems. Schedule monthly audits to catch issues before they significantly affect visibility. Google Search Console monitoring reveals indexing problems, crawl errors, and Core Web Vitals issues. Check console regularly and address reported problems promptly. Structured data testing should occur whenever content templates change. Validate that schema markup renders correctly across different page types.
+Technical SEO requires ongoing maintenance. Issues that develop over time can silently undermine GEO efforts. Regular [site audits](/blog/site-audits-where-seo-meets-user-experience/) using tools like Screaming Frog identify technical problems. Schedule monthly audits to catch issues before they significantly affect visibility. Google Search Console monitoring reveals indexing problems, crawl errors, and Core Web Vitals issues. Check console regularly and address reported problems promptly. Structured data testing should occur whenever content templates change. Validate that schema markup renders correctly across different page types.
 
 Technical SEO auditing
 

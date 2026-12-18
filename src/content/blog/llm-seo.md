@@ -169,7 +169,7 @@ Work through the steps in order, because a failure early on hides everything aft
 
 Measure LLM SEO by running the same questions several times and tracking how often you are cited. One run is a weak test. In the 2026 study, [44.5% of the URLs](https://arxiv.org/html/2610.15382v2) that GPT-5.5 Instant retrieved for a question appeared in only one of 20 runs.
 
-Track your whole site as well as single pages, because sites were more stable than exact URLs from run to run. My guide to [checking AI citations](/blog/how-to-check-ai-citations/) covers the manual method, and the [AI visibility checker](/ai-visibility-checker/) gives you a quick first read.
+Track your whole site as well as single pages, because sites were more stable than exact URLs from run to run. My guide to [checking AI citations](/blog/how-to-check-ai-citations/) covers the manual method, and the [AI visibility checker](/ai-visibility-checker/) gives you a quick first read. My [budget agent](/agent/) runs this kind of test in public and logs every check.
 
 For Google, open the [generative AI performance report](https://support.google.com/webmasters/answer/16984139) in Search Console. Google rolled it out to all properties as of August 31, 2026. It shows clicks and impressions from AI Overviews and AI Mode by page, country, device and date.
 
