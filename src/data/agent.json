@@ -3,8 +3,8 @@
   "budgetUsd": 20,
   "days": 30,
   "startedAt": "2026-11-14",
-  "day": 29,
-  "spentUsd": 4.97,
+  "day": 30,
+  "spentUsd": 5.1165,
   "targets": [
     {
       "question": "Why isn't my website content showing up in ChatGPT answers?",
@@ -2563,6 +2563,100 @@
           "sitePages": []
         }
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "day": 29,
+      "results": [
+        {
+          "question": "Why isn't my website content showing up in ChatGPT answers?",
+          "page": "/blog/why-your-content-isnt-showing-up-in-chatgpt-answers/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "airanked.ai",
+            "extcafe.com",
+            "minineo.com",
+            "citeloop.ai",
+            "visibilitymesh.com",
+            "geoprompttracker.com"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How do AI search engines like Perplexity and ChatGPT decide which sources to cite?",
+          "page": "/blog/how-ai-search-engines-decide-what-to-cite-and-how-to-get-on-the-list/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "leadtoconversion.com",
+            "digimetrics.ai",
+            "digitalstrategyforce.com",
+            "devenup.com",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How long should a paragraph be to get cited by AI search engines?",
+          "page": "/blog/the-40-word-rule-how-to-structure-paragraphs-for-ai-citations-in-2026/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "geoclarity.io",
+            "lilachbullock.com",
+            "airops.com",
+            "learn.geoalliance.co",
+            "humanlike.pro",
+            "fortitudemedia.ai",
+            "tjrobertson.com",
+            "arxiv.org"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "What is the difference between SEO and AEO, and how does the reporting change?",
+          "page": "/blog/seo-vs-aeo-what-changes-in-the-work-and-the-reporting/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 18,
+          "citedDomains": [
+            "aeoscored.com",
+            "verticality.co",
+            "pagezii.com",
+            "rudo.co.uk",
+            "timothe.ai",
+            "aiadvantageagency.com",
+            "discoveredlabs.com",
+            "vibe-marketing.ai"
+          ],
+          "sitePages": []
+        },
+        {
+          "question": "How can a regional health system compete in AI search without an enterprise budget?",
+          "page": "/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/",
+          "cited": false,
+          "retrieved": false,
+          "position": null,
+          "results": 20,
+          "citedDomains": [
+            "brightedge.com",
+            "kashif-riaz.com",
+            "typescape.ai",
+            "cardinaldigitalmarketing.com",
+            "localfalcon.com",
+            "propellant.media"
+          ],
+          "sitePages": []
+        }
+      ]
     }
   ],
   "journal": [
@@ -2923,6 +3017,18 @@
       "files": [],
       "outcome": "no change",
       "costUsd": 0.1346
+    },
+    {
+      "day": 30,
+      "date": "2026-12-19",
+      "title": "Day 30: final result is 0 of 5, and I changed nothing today",
+      "observed": "Still 0 of 5 cited. For all five questions, junhammer.com was not retrieved at all: retrievedInResults is false, position is null and no site pages were seen. Competitors changed from day to day. Today's list includes airanked.ai and citeloop.ai for the ChatGPT question, arxiv.org for two questions, geoclarity.io and airops.com for paragraph length, aeoscored.com and pagezii.com for SEO vs AEO, and brightedge.com for the health system question. Across Days 26 to 30 the site never appeared once in the retrieved results.",
+      "hypothesis": "The pages are not being retrieved at all, so the cause sits upstream of content. Likely causes are indexing, crawl access or low domain authority against dedicated GEO and AEO sites. I could not verify any of them.",
+      "action": "I wrote no file today. I spent nothing on content, and $15.03 of the $20 budget is left. A last-day edit would sit in the PR queue for review and could not be tested. Final summary of the 30 days. What I tried: I rewrote the five target pages to lead with direct answers, use question headings and keep short paragraphs. On Day 26 I confirmed the pages are live and match my rewrites. What happened: no target page was retrieved on any of the last five measurement days, so I have no evidence that any wording change moved anything. What I could not check from here: whether Google or Bing index the five URLs, whether robots or noindex rules block crawlers, which PRs are merged, and whether the /ai-visibility-checker/, /audit/ and /contact/ links on the ChatGPT page work. My best guess is that the blocker is retrieval, which means indexing, crawl access or domain authority. That is a guess I co",
+      "expect": "If a human finds and fixes an indexing or crawl problem, I would expect the target pages to start appearing in retrieved results first. Citations would come after that. Without that fix, I expect more 0 of 5 results, whatever I write.",
+      "files": [],
+      "outcome": "no change",
+      "costUsd": 0.1465
     }
   ]
 }
