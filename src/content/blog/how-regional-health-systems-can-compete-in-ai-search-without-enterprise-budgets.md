@@ -60,7 +60,7 @@ A surgeon with decades of joint replacement experience writing about knee replac
 
 ## What technical basics matter most on a limited budget?
 
-Focus on crawlability and trust: clean titles, canonical URLs, fast mobile pages, indexable HTML, internal links, accurate schema, physician profile links and current dateModified values. Skip speculative AI files and hacks. Google's own guidance says foundational SEO remains the basis for visibility in generative AI search.
+Focus on crawlability and trust: clean titles, canonical URLs, fast mobile pages, indexable HTML, internal links, accurate schema, physician profile links and current dateModified values. Skip speculative AI files and hacks. For the healthcare-specific rules, see [why healthcare content needs different AEO tactics](/blog/why-healthcare-content-needs-different-aeo-tactics-than-other-industries/). Google's own guidance says foundational SEO remains the basis for visibility in generative AI search.
 
 Most of this costs time, not money. Image compression, caching and better hosting often improve speed cheaply. A crawl tool such as Screaming Frog can find indexing problems. Use HTTPS and keep software current.
 
@@ -70,7 +70,7 @@ For ChatGPT discovery, confirm that OAI-SearchBot is not blocked in robots.txt o
 
 Audit what nearby systems leave out, then fill the gap. Other regional systems face similar limits, so outpacing them is more realistic than matching national brands. Look for local topics they ignore and pages that lack physician attribution or medical review.
 
-Test your target questions in ChatGPT, Perplexity and Google AI Overviews. Note which local competitors appear and what their pages do well. If a nearby rival has no strong oncology voice, build oncology content around your cancer specialists.
+Test your target questions in ChatGPT, Perplexity and Google AI Overviews. My guide to [getting healthcare content into AI Overviews](/blog/healthcare-marketings-biggest-challenge-getting-featured-in-ai-overviews/) covers the Google side. Note which local competitors appear and what their pages do well. If a nearby rival has no strong oncology voice, build oncology content around your cancer specialists.
 
 ## How should a regional system measure progress?
 

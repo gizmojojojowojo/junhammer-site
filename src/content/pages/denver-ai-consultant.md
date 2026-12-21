@@ -15,7 +15,7 @@ faqs:
   - q: "What industries do you work with?"
     a: "My deepest experience is in healthcare, nonprofits, B2B manufacturing, agencies and AI infrastructure. I have also built LandmAIn, an AI tool for data center and energy site selection in Colorado."
 ---
-I'm Joe Unhammer, an AI engineer and AEO/SEO consultant in the Denver metro area. I help Colorado businesses do two things: put AI to work inside the business, and get found when customers ask AI tools for answers.
+I'm Joe Unhammer, an AI engineer and [AI SEO consultant](/services/answer-engine-optimization/) in the Denver metro area. I help Colorado businesses do two things: put AI to work inside the business, and get found when customers ask AI tools for answers.
 
 I work on both sides. I build [AI agents](/services/ai-agent-development/), [automations](/services/ai-automation/) and [custom AI software](/services/ai-engineering/), and I run [answer engine optimization](/services/answer-engine-optimization/) and [SEO](/services/seo/) programs. Doing both means the tools I build are findable, and the search work is informed by how AI systems actually read and cite content.
 

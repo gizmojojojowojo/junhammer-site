@@ -12,11 +12,7 @@ The traditional separation between SEO and UX is dead. Google's algorithm update
 
 Google's Page Experience update
 
-made user experience a direct ranking factor. Core Web Vitals, mobile usability, and safe browsing are now as important as traditional SEO elements like keyword optimization and backlinks. Understanding
-
-what SEO really means
-
-in this new landscape requires considering both technical and user experience factors.
+made user experience a direct ranking factor. Core Web Vitals, mobile usability, and safe browsing are now as important as traditional SEO elements like keyword optimization and backlinks. Understanding [what SEO really means](/blog/what-is-seo/) in this new landscape requires considering both technical and user experience factors.
 
 This convergence creates opportunities for businesses that understand how SEO and UX reinforce each other. A site audit that addresses both areas simultaneously often produces better results than separate SEO and UX optimizations.
 
@@ -66,11 +62,7 @@ Content-User Intent Alignment
 
 Google's Search Quality Rater Guidelines
 
-emphasize expertise, authoritativeness, and trustworthiness—qualities that also build user confidence. This alignment becomes crucial as
-
-semantic search continues to evolve
-
-and search engines better understand content context.
+emphasize expertise, authoritativeness, and trustworthiness—qualities that also build user confidence. This alignment becomes crucial as [semantic search continues to evolve](/blog/what-is-semantic-search/) and search engines better understand content context.
 
 Information Architecture Assessment
 

@@ -29,7 +29,7 @@ A Florida spine clinic launched a new website with almost no search traffic, com
 
 ## The approach
 
-Health content falls under Google's "Your Money or Your Life" standards, so the strategy started with trust: Expertise, Experience, Authoritativeness and Trustworthiness (E-E-A-T).
+Health content falls under Google's "Your Money or Your Life" standards, so the strategy started with trust: Expertise, Experience, Authoritativeness and Trustworthiness ([E-E-A-T](/blog/how-to-build-e-e-a-t-signals-that-ai-search-engines-actually-recognize/)).
 
 **Content strategy.** A thought-leadership plan built around the questions patients actually ask about spine conditions and treatments. In-depth guides and articles replaced thin service copy, and core service pages were rewritten to be comprehensive and readable.
 
@@ -50,4 +50,4 @@ Comparing Q1 2022 with Q1 2023 in Google Search Console:
 
 ## Why it matters now
 
-Traffic alone is not the goal, but this project showed that a small, credible publisher can beat giants when the content is specific and trustworthy. Those are the same signals AI systems use when choosing which health sources to cite, which is why this work led directly into my [answer engine optimization](/services/answer-engine-optimization/) practice.
+Traffic alone is not the goal, but this project showed that a small, credible publisher can beat giants when the content is specific and trustworthy. Those are the same signals AI systems use when choosing which health sources to cite, which is why this work led directly into my [answer engine optimization](/services/answer-engine-optimization/) practice. My guide for [regional health systems](/blog/how-regional-health-systems-can-compete-in-ai-search-without-enterprise-budgets/) applies the same approach.

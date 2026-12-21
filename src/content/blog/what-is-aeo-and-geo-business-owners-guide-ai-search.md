@@ -136,7 +136,7 @@ If you are comparing people to hire, my guide to [what to look for when hiring a
 
 I run AEO and GEO as one [answer engine optimization program](/services/answer-engine-optimization/), built on technical SEO. It starts with an AI visibility audit and a fixed list of your buyer questions. From there I restructure the pages that should be quoted, fix schema and entity signals, review AI crawler access, and report citations next to your SEO numbers every month.
 
-I have led AEO and technical SEO for enterprise hospital systems, where the trust bar for content is high, and I work directly with clients as a consultant. If you want to see where you stand in AI answers today, [get in touch](/contact/) or start with [the AEO Playbook](/the-complete-aeo-playbook/).
+I have led AEO and technical SEO for enterprise hospital systems, where the trust bar for content is high, and I work directly with clients as an [AI SEO consultant](/services/answer-engine-optimization/). If you want to see where you stand in AI answers today, [get in touch](/contact/) or start with [the AEO Playbook](/the-complete-aeo-playbook/).
 
 ## Frequently asked questions
 

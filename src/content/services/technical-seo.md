@@ -45,4 +45,4 @@ I used this process to [consolidate five healthcare device sites into one](/work
 
 ## Audits that get implemented
 
-Audit tools produce hundreds of warnings. Most do not matter. I deliver a short list ranked by impact and effort, written so your developers can act on it, and I stay involved until it ships.
+Audit tools produce hundreds of warnings. Most do not matter. I deliver a short list ranked by impact and effort, written so your developers can act on it, and I stay involved until it ships. See [how a site audit covers both search and user experience](/blog/site-audits-where-seo-meets-user-experience/).

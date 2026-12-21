@@ -14,11 +14,7 @@ The shift isn't just technical—it's fundamental.
 
 Google's Search Quality Rater Guidelines
 
-now emphasize expertise, authoritativeness, and trustworthiness over keyword density. This means keyword research must focus on user intent and content quality rather than search volume optimization. Learning
-
-how to optimize for E-E-A-T
-
-becomes essential for modern keyword research success.
+now emphasize expertise, authoritativeness, and trustworthiness over keyword density. This means keyword research must focus on user intent and content quality rather than search volume optimization. Learning [how to optimize for E-E-A-T](/blog/how-to-build-e-e-a-t-signals-that-ai-search-engines-actually-recognize/) becomes essential for modern keyword research success.
 
 Modern keyword research requires understanding how people actually search, not just what they search for. This includes voice search patterns, AI-generated query refinements, and the growing importance of conversational search queries.
 
@@ -113,19 +109,11 @@ Leverage AI tools to discover keyword opportunities that traditional research mi
 
 ChatGPT and Claude for Keyword Research
 
-: Use AI to generate keyword variations, understand user intent, and identify related topics. Ask specific questions like "What questions would someone ask when comparing to ?" These
-
-AI tools are revolutionizing SEO
-
-and content creation processes.
+: Use AI to generate keyword variations, understand user intent, and identify related topics. Ask specific questions like "What questions would someone ask when comparing to ?" These [AI tools are revolutionizing SEO](/blog/the-complete-guide-to-answer-engine-optimization-tools-software-and-strategies-that-drive-results/) and content creation processes.
 
 Google's AI Overviews
 
-: Analyze featured snippets and AI-generated answers to understand what information Google considers most valuable for specific queries. Understanding
-
-how to get featured in AI overviews
-
-can significantly boost your keyword targeting strategy.
+: Analyze featured snippets and AI-generated answers to understand what information Google considers most valuable for specific queries. Understanding [how to get featured in AI overviews](/blog/ultimate-guide-getting-website-featured-in-ai-overviews/) can significantly boost your keyword targeting strategy.
 
 ## Topical Authority and Keyword Strategy
 

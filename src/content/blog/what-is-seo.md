@@ -167,7 +167,7 @@ Social signals have gained importance as search engines consider multiple discov
 
 ## Technical SEO: The Foundation of Search Success
 
-Technical SEO has become more complex as search engines consider user experience signals, mobile performance, and AI compatibility. Think of technical SEO as the foundation that enables all your other SEO efforts to succeed.
+Technical SEO has become more complex as search engines consider user experience signals, mobile performance, and AI compatibility. Think of technical SEO as the foundation that enables all your other SEO efforts to succeed. A [site audit](/blog/site-audits-where-seo-meets-user-experience/) shows where that foundation needs work.
 
 ### Core Technical Elements
 
@@ -284,7 +284,7 @@ Track your content's performance across different search and discovery platforms
 
 ## SEO Timeline: What to Expect in 2025
 
-SEO timelines haven't fundamentally changed, but the competitive landscape has intensified. Most businesses should expect:
+SEO timelines haven't fundamentally changed, but the competitive landscape has intensified. See [how long SEO takes to work](/blog/how-long-does-it-take-for-seo-to-work/) for the full timeline. Most businesses should expect:
 
 Initial Results:
 
