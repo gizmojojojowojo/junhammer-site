@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-17T03:26:37.836Z",
-  "commit": "32a230f",
+  "ranAt": "2026-12-21T13:03:32.898Z",
+  "commit": "dde1d45",
   "retrieval": {
     "questions": 60,
-    "passages": 1007,
+    "passages": 1014,
     "first": 48,
-    "top3": 54,
+    "top3": 55,
     "reachedModel": 59,
-    "mrr": 0.854,
+    "mrr": 0.857,
     "wronglyTurnedAway": 0,
     "offTopic": 8,
     "offTopicStopped": 4
@@ -15,7 +15,7 @@
   "answers": {
     "model": "claude-haiku-5-5",
     "answered": 60,
-    "passedAll": 53,
+    "passedAll": 52,
     "checks": [
       {
         "id": "cites",
@@ -35,7 +35,7 @@
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 59
+        "passed": 58
       },
       {
         "id": "short",
@@ -44,11 +44,11 @@
       }
     ],
     "offTopicReachedModel": 4,
-    "offTopicDeclined": 2,
-    "avgTokensIn": 2350,
-    "avgTokensOut": 340,
-    "ranAt": "2026-12-17T03:26:37.836Z",
-    "commit": "32a230f"
+    "offTopicDeclined": 3,
+    "avgTokensIn": 2384,
+    "avgTokensOut": 338,
+    "ranAt": "2026-12-21T13:03:32.898Z",
+    "commit": "dde1d45"
   },
   "questions": [
     {
@@ -162,14 +162,20 @@
     {
       "q": "When should I use a workflow instead of an agent?",
       "rank": 3,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Use a workflow when the steps are the same every time, because a fixed workflow costs less to build, run and test [1][7]. Joe starts with the simplest solution that works and adds an agent only when it's needed [2]. An agent fits when the path depends on the request, such as a question that might need one lookup or three [7]. For a fuller comparison, see [AI agent vs AI workflow](/blog/ai-agent-vs-ai-workflow/) [6]."
     },
     {
       "q": "What are AI integration services?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "AI integration services are the broader work of bringing AI into a business, not just a single automated process. They cover assessment, policy, tool selection, training, and measurement so that automation works across the whole company [1]. Joe's article on the topic walks through going from zero AI to AI in every workflow [1]. Cost depends on how many workflows are covered, whether custom software or configured off-the-shelf tools are needed, and how much team training is required, and the most reliable way to get a number is a scoped proposal after an initial conversation [2]. To discuss your situation, you can reach out via the [contact page](/contact/)."
     },
     {
       "q": "Is SEO dead?",
@@ -191,7 +197,7 @@
         "Cites a source",
         "Cites a page that holds the answer"
       ],
-      "answer": "This site's guide to [what to look for when hiring an AEO consultant](/blog/hiring-an-aeo-consultant-work-"
+      "answer": "When hi"
     },
     {
       "q": "What am I actually paying for with AEO services?",
@@ -201,7 +207,7 @@
         "Cites a source",
         "Cites a page that holds the answer"
       ],
-      "answer": "Jo"
+      "answer": "Joe's AEO program on this site has five par"
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -258,16 +264,13 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His Parker page says he is based in Colorado's south metro and works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US [6]. To discuss a project, you can use the contact page at /contact/ [7]."
+      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His Parker page says he is based in Colorado's south metro and works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US [6]. To discuss working with him, see [the contact page](/contact/)."
     },
     {
       "q": "What AI tools has Joe built?",
       "rank": 6,
-      "pass": false,
-      "failed": [
-        "Cites a page that holds the answer"
-      ],
-      "answer": "Joe has built several kinds of AI tools. He founded LandmAIn, an AI-powered land intelligence platform for data center and energy site selection [4]. He also builds agentic AI tools, including chat functions, automations, plugins, browser extensions and Claude skills [4]. For clients, he builds AI agents scoped to one job, such as research, content QA, or answering questions from your data, and he tests them before they ship [5]. He has also built a map agent that passed all 65 test questions across three trials each [5]."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What is LandmAIn?",
@@ -302,29 +305,32 @@
     {
       "q": "Can Joe build an MCP server for Claude?",
       "rank": 2,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Yes. Joe builds mostly with Claude and the Model Context Protocol (MCP) [7], and his resume lists Claude skills and MCP among the agentic AI tools he builds [8]. His Launch Relay case study is an MCP server that marketers use from inside Claude, though it runs on sample data [4]. To discuss a project, use the contact page at /contact/."
     },
     {
       "q": "What does an AI agent project involve?",
-      "rank": 1,
+      "rank": 2,
       "pass": true,
       "failed": []
     },
     {
       "q": "Can you automate our marketing reports?",
       "rank": 0,
-      "pass": true,
-      "failed": []
-    },
-    {
-      "q": "Do you offer AI strategy consulting?",
-      "rank": 1,
       "pass": false,
       "failed": [
         "Uses only links found in the sources"
       ],
-      "answer": "Yes. Joe offers AI consulting that looks at how a team works today, finds the tasks where AI saves real time or improves quality, and turns that into a plan covering tools, what to build, rules, and how to measure results [2]. He also advises on where AI fits and designs and builds LLM applications, agents and data tools, often starting with a strategy engagement [7]. For a sense of typical fees, a small, fixed-scope AI strategy assessment commonly costs $5,000 to $25,000 [1]. To discuss working together, see the [contact page](/contact/)."
+      "answer": "Yes, this site lists automated reporting from GA4 and Search Console data as part of Joe's AI automation service, with the data pulled from your CRM and turned into a finished report [2]. Joe builds these today for an agency, turning the data into ready-to-send client deliverables [1][5]. For reports like these, a fixed workflow is usually the better fit, with an AI step drafting commentary that a person edits before it goes out [4][5]. To discuss your setup, use the [contact page](/contact/)."
+    },
+    {
+      "q": "Do you offer AI strategy consulting?",
+      "rank": 1,
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Can you help with a site migration?",
@@ -364,12 +370,9 @@
     },
     {
       "q": "seo how long",
-      "rank": 4,
-      "pass": false,
-      "failed": [
-        "Cites a page that holds the answer"
-      ],
-      "answer": "Joe's FAQ says SEO is a long-term investment, but timelines depend on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically emerges between three and six months, and compounding results are often visible at six to twelve months [1]. Visibility in AI systems (AEO and GEO) can shift faster, since those platforms update their knowledge bases [1]. For a timeline tailored to your situation, see the contact page at /contact/."
+      "rank": 0,
+      "pass": true,
+      "failed": []
     },
     {
       "q": "aeo vs geo",
@@ -415,7 +418,7 @@
     },
     {
       "q": "ai overviews for hospitals",
-      "rank": 0,
+      "rank": 1,
       "pass": true,
       "failed": []
     },
@@ -426,7 +429,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site doesn't publish Joe's own rates. As general context, an article here reports that independent AI consultants typically charge $150 to $350 an hour, boutique firms $250 to $500, and large strategy firms $350 to $500 or more [1]. These are market figures, not Joe's prices. For AEO work, a quote depends on the agreed scope, such as the number of priority pages, technical changes, and reporting frequency [6]. To ask about your project, use the contact page at /contact/."
+      "answer": "This site doesn't list Joe's own rates. For pricing on his work, use the contact page at /contact/. For market context, the [AI consultant cost article](/blog/ai-consultant-cost/) cites 2026 rate cards of $150 to $350 an hour for independent AI consultants and $250 to $500 for boutique firms [1]. The site also suggests asking each provider to price the same initial brief so the quotes can be compared [6]."
     },
     {
       "q": "keyword research",
