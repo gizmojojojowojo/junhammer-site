@@ -1,131 +1,67 @@
 ---
 title: "What is SEO?"
-description: "SEO stands for \"search engine optimization.\" It's the practice of optimizing a website to improve its visibility in search engine results pages (SERPs).…"
+description: "SEO (search engine optimization) helps your website show up in search results and AI answers. What it covers, how it works and how to measure it."
 slug: "what-is-seo"
 date: "2022-12-17"
-updated: "2025-06-09"
+updated: "2026-12-21"
 topic: "SEO"
 pillar: true
 draft: false
 image: "/images/wp/2022/12/GettyImages-1360521208.webp"
 ---
-## What is SEO? Your Complete Guide to Search Engine Optimization in 2025
+## What is SEO? A guide to search engine optimization
 
-SEO stands for "search engine optimization." It's the practice of optimizing a website to improve its visibility in search engine results pages (SERPs). The higher a website ranks in the search results, the more likely users are to discover and visit it. But here's what's changed in 2025: SEO isn't just about optimizing for traditional blue links anymore. With
+SEO stands for "search engine optimization." It's the practice of optimizing a website to improve its visibility in search engine results pages (SERPs). The higher a website ranks in the search results, the more likely users are to discover and visit it.
 
-Google's AI Overviews
+SEO now covers AI answers as well as the list of blue links. In a [Pew Research Center study](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) of March 2025 browsing data, 18% of Google searches produced an AI summary. Google says its AI features are [rooted in its core Search ranking and quality systems](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), so the same SEO work supports both.
 
-now appearing in nearly
+## Why does SEO matter?
 
-50% of search results
+SEO helps people find your website when they search for the products, services or information you offer. A well-optimized page is more likely to appear for relevant queries, and those visitors arrive with a need you can meet.
 
-, search engine optimization has evolved into something much broader—what many experts now call "search everywhere optimization."
+**Reach:** Google says it sees [more than 5 trillion searches a year](https://blog.google/products/ads-commerce/ai-personalization-and-the-future-of-shopping/), and it held [91.08% of worldwide search engine market share](https://gs.statcounter.com/search-engine-market-share) in November 2026, according to StatCounter.
 
-## Why SEO Matters More Than Ever in 2025
+**Better user experience:** Good SEO makes pages faster, clearer and easier to use, which helps visitors as well as rankings.
 
-SEO remains crucial because it helps websites become more easily discovered by users searching for specific products, services, or information online. When a website is properly optimized, it's more likely to appear prominently for relevant queries, driving targeted traffic that often converts better than other marketing channels. The benefits of effective SEO in 2025 include:
+**AI-powered discovery:** To be eligible for AI Overviews and AI Mode, a page must be indexed and eligible to show in Google Search with a snippet, according to [Google's guide to generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
-Increased Visibility:
+**Long-term growth:** Unlike paid advertising, SEO builds compound returns over time, with established sites seeing sustained organic growth.
 
-SEO continues to
+**Cost-effective marketing:** Organic visits do not cost you per click, and a page that ranks keeps working after it is published.
 
-drive more than half of all website traffic
-
-, making it essential for online success.
-
-Better User Experience:
-
-Modern SEO focuses heavily on user experience signals, making your website more enjoyable and functional for visitors.
-
-AI-Powered Discovery:
-
-Optimized content has a better chance of being featured in AI Overviews and other enhanced search features.
-
-Long-term Growth:
-
-Unlike paid advertising, SEO builds compound returns over time, with established sites seeing sustained organic growth.
-
-Cost-Effective Marketing:
-
-SEO drives 1000% more traffic than organic social media
-
-and provides lasting value. The search landscape has fundamentally changed. Google still owns
-
-90.15% of the search market
-
-, but users are now discovering content across multiple platforms including TikTok, Reddit, and AI-powered search engines. This means effective SEO in 2025 requires a broader approach than ever before.
+People also search on YouTube, Reddit, TikTok and AI assistants, so effective SEO looks beyond Google alone.
 
 ## Keyword Research: The Foundation of Modern SEO
 
-Keyword research remains fundamental to SEO success, but the approach has evolved significantly. Instead of focusing solely on exact-match keywords,
+Keyword research shows the words people use and the problems they want solved. Modern keyword research looks past exact-match terms to [user intent](/blog/user-intent-completet-guide-understanding-search-intent-seo-success/) and conversational questions. It involves:
 
-2025 SEO emphasizes user intent and conversational queries
+**Understanding search intent:** Rather than targeting generic keywords, focus on the specific problems your audience wants to solve. Keyword tools can help you group terms by intent.
 
-. Modern keyword research involves:
+**Long-tail opportunities:** You do not need a separate page for every phrasing. Google says its AI systems [understand synonyms and general meaning](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), so you don't have to capture every long-tail variation of a query.
 
-Understanding Search Intent:
+**Multi-platform research:** Consider how your audience searches on different platforms. What works on Google might differ from what resonates on Reddit or TikTok.
 
-Rather than targeting generic keywords, focus on the specific problems your audience wants to solve. Tools like
-
-SEMrush's Keyword Magic Tool
-
-help identify user intent behind searches.
-
-Long-tail Keyword Opportunities:
-
-Only 5.4% of Google AI Overviews contain exact query matches
-
-, showing that natural language and context matter more than precise keyword matching.
-
-Multi-Platform Research:
-
-Consider how your audience searches on different platforms. What works on Google might differ from what resonates on Reddit or TikTok.
-
-Competitor Analysis:
-
-Use tools like
-
-Ahrefs
-
-to understand which keywords drive traffic to your competitors and identify content gaps you can fill. The goal isn't just to rank for keywords; it's to create content that truly serves user needs across the entire customer journey.
+**Competitor analysis:** Look at which keywords bring traffic to your competitors and which questions they leave unanswered. The goal is content that serves user needs across the whole customer journey.
 
 ## On-Page SEO: Optimizing for Users and AI
 
-On-page SEO has expanded beyond traditional optimization techniques. While elements like title tags, header structure, and internal linking remain important,
-
-2025 on-page SEO prioritizes user experience
-
-and AI compatibility.
+On-page SEO covers everything on the page itself: titles, headings, content, internal links and page experience.
 
 ### Essential On-Page Elements
 
-Title Tags and Meta Descriptions:
+**Title tags and meta descriptions:** These remain crucial for both search engines and AI systems. Write compelling, descriptive titles that accurately reflect your content's value.
 
-These remain crucial for both search engines and AI systems. Write compelling, descriptive titles that accurately reflect your content's value.
+**Header structure:** Use clear, hierarchical headings (H1, H2, H3) that help both users and AI understand your content organization.
 
-Header Structure:
+**Content quality:** Create content that demonstrates expertise and provides unique value. Google says its ranking systems are designed to prioritize [helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) over content made to manipulate rankings.
 
-Use clear, hierarchical headings (H1, H2, H3) that help both users and AI understand your content organization.
+**Internal linking:** Strategic internal linking helps search engines understand your site structure and points people to related pages.
 
-Content Quality:
-
-Focus on creating comprehensive, authoritative content that demonstrates expertise and provides unique value.
-
-Google's helpful content system
-
-now aggressively demotes content created primarily for search engines rather than users.
-
-Internal Linking:
-
-Strategic internal linking helps search engines understand your site structure and distributes authority to important pages.
-
-Page Experience:
-
-Core Web Vitals, mobile responsiveness, and overall user experience have become critical ranking factors.
+**Page experience:** Google says [Core Web Vitals are used by its ranking systems](https://developers.google.com/search/docs/appearance/page-experience), and that there is no single "page experience signal." Aim for a good overall experience.
 
 ### AI-Friendly Content Optimization
 
-With AI Overviews dominating search results, your content needs to work well for both human readers and AI systems:
+Write for your readers first. Google says there is [no requirement to break content into tiny pieces](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) for AI, and no ideal page length. These habits help both people and AI systems:
 
 - Structure information clearly with bullet points and numbered lists
 - Provide direct answers to common questions
@@ -133,243 +69,148 @@ With AI Overviews dominating search results, your content needs to work well for
 - Include relevant context and supporting details
 - Cite authoritative sources when making claims
 
-## Off-Page SEO: Building Authority in 2025
+## Off-Page SEO: Building Authority
 
-Off-page SEO encompasses all activities outside your website that influence your search rankings. The core principles remain consistent, but the tactics have evolved to address modern search behaviors and AI-powered discovery.
+Off-page SEO covers activity outside your website that influences how search engines see it, mainly links and mentions.
 
-### Link Building Evolution
+### Link Building
 
-Quality Over Quantity:
+**Quality over quantity:** Google says it [uses links as a signal](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) when determining the relevancy of pages and to find new pages to crawl. Focus on earning links from sites in your industry or related fields.
 
-High-quality backlinks from relevant, authoritative sites
+**Diverse link sources:** Build links from various sources including industry publications, partner sites, guest posting opportunities, and earned media coverage.
 
-remain one of the strongest ranking signals. Focus on earning links from sites in your industry or related fields.
-
-Diverse Link Sources:
-
-Build links from various sources including industry publications, partner sites, guest posting opportunities, and earned media coverage.
-
-Brand Mentions:
-
-With AI systems,
-
-brand mentions without links can be as valuable as traditional backlinks
-
-, especially for establishing authority and trust signals.
+**Brand mentions:** In an [Ahrefs study of 75,000 brands](https://ahrefs.com/blog/ai-overview-brand-correlation/) published in May 2025, brand web mentions correlated more strongly with visibility in AI Overviews (0.664) than backlinks did (0.218). Ahrefs notes that correlation is not causation, and Google says [seeking inauthentic mentions](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) isn't as helpful as it might seem.
 
 ### Social Media and Community Engagement
 
-Social signals have gained importance as search engines consider multiple discovery channels:
+Forum and community content now appears more often in search results:
 
-- **Reddit and Forum Optimization:** [Community search results are here to stay](https://www.wordstream.com/blog/seo-trends-2025), with Reddit becoming the third most visible website in search results.
-- **Platform-Specific Content:** Create content tailored for different platforms while maintaining brand consistency.
-- **Community Building:** Engage authentically in communities where your customers spend time.
+- **Reddit and forum optimization:** [WordStream reported](https://www.wordstream.com/blog/seo-trends-2025) that Reddit became the third most visible website in Google results after the August 2024 core update.
+- **Platform-specific content:** Create content tailored for different platforms while maintaining brand consistency.
+- **Community building:** Engage authentically in communities where your customers spend time.
 
 ## Technical SEO: The Foundation of Search Success
 
-Technical SEO has become more complex as search engines consider user experience signals, mobile performance, and AI compatibility. Think of technical SEO as the foundation that enables all your other SEO efforts to succeed. A [site audit](/blog/site-audits-where-seo-meets-user-experience/) shows where that foundation needs work.
+Technical SEO makes sure search engines can crawl, render and understand your site. Think of it as the foundation for all your other SEO work. A [site audit](/blog/site-audits-where-seo-meets-user-experience/) shows where that foundation needs work.
 
 ### Core Technical Elements
 
-Site Speed and Performance:
+**Site speed and performance:** Core Web Vitals measure loading, responsiveness and visual stability. Use [PageSpeed Insights](https://pagespeed.web.dev/) to find and fix performance issues.
 
-Page speed is a direct ranking factor
+**Mobile optimization:** Mobile devices accounted for [60.9% of worldwide web traffic](https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet) in November 2026, according to StatCounter, so design for phones first.
 
-, especially for mobile users. Use tools like
-
-Google PageSpeed Insights
-
-to identify and fix performance issues.
-
-Mobile Optimization:
-
-With mobile accounting for
-
-more than 50% of web traffic
-
-, mobile-first design isn't optional.
-
-Crawlability and Indexing:
-
-Ensure search engines can easily discover and understand your content. This includes:
+**Crawlability and indexing:** Ensure search engines can easily discover and understand your content. This includes:
 
 - Clean URL structures
 - Proper robots.txt configuration
 - XML sitemaps
 - Canonical tags to prevent duplicate content issues
 
-Structured Data:
+**Structured data:** Structured data gives Google [explicit clues about the meaning of a page](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) and can make it eligible for rich results. Google says it is [not required for AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), and there is no special markup for them.
 
-Schema markup has evolved from optional to essential
+### Other Technical Priorities
 
-for helping search engines understand your content and enabling rich snippets.
+**Core Web Vitals:** Keep them in the "good" range, especially on mobile.
 
-### 2025 Technical Priorities
+**JavaScript rendering:** If your site uses a JavaScript framework, make sure search engines can see the main content. The [technical SEO foundation](/blog/the-technical-seo-foundation-every-geo-strategy-needs-to-succeed/) covers this in detail.
 
-Core Web Vitals:
+**Security:** Serve every page over HTTPS and keep your software current.
 
-Google's user experience metrics continue to influence rankings, particularly for mobile searches.
-
-JavaScript Rendering:
-
-As more sites rely on JavaScript frameworks, ensuring proper rendering for search engines has become critical.
-
-Security:
-
-HTTPS is table stakes, but comprehensive security measures build trust with both users and search engines.
-
-Accessibility:
-
-Search engines increasingly value accessible design, and inclusive websites often provide better user experiences overall.
+**Accessibility:** Accessible pages are easier for everyone to use, including people on slow connections and assistive technology.
 
 ## Measuring SEO Success in the AI Era
 
-Tracking SEO performance has become more nuanced as user behavior evolves and new search features emerge. Traditional metrics remain important, but you need additional insights to understand your true SEO impact.
+Measure SEO with a mix of search, traffic and business numbers. No single metric tells the whole story.
 
 ### Traditional Metrics That Still Matter
 
-Organic Traffic Growth:
+**Organic traffic growth:** Track organic visits in Google Analytics 4, and look at whether those visitors engage and convert.
 
-Monitor overall organic traffic trends using
+**Keyword rankings:** Track rankings for your most important terms to gauge visibility trends.
 
-Google Analytics 4
+**Conversion tracking:** SEO success is measured by business outcomes: sales, leads, sign-ups or other valuable actions.
 
-, but look beyond vanity metrics to understand user quality.
+**Backlink profile:** Monitor the quantity and quality of links pointing to your site using tools like Ahrefs or Moz.
 
-Keyword Rankings:
+### Newer Metrics
 
-While less predictive than before, tracking rankings for important terms helps gauge visibility trends.
+**AI Overview appearances:** Google's [generative AI performance report](https://support.google.com/webmasters/answer/16984139) in Search Console shows clicks and impressions from AI Overviews and AI Mode. Google rolled it out to all properties as of August 31, 2026.
 
-Conversion Tracking:
+**Engagement:** Use your analytics to see whether visitors from search find what they need and take a next step.
 
-Ultimately, SEO success is measured by business outcomes—sales, leads, sign-ups, or other valuable actions.
+**Brand search volume:** Monitor searches for your brand name and related terms.
 
-Backlink Profile:
+**Cross-platform visibility:** Track how your content performs on other search and discovery platforms, including AI assistants. My guide to [checking AI citations](/blog/how-to-check-ai-citations/) explains a simple method.
 
-Monitor the quantity and quality of links pointing to your site using tools like
+## SEO Timeline: What to Expect
 
-Ahrefs
+SEO takes time. See [how long SEO takes to work](/blog/how-long-does-it-take-for-seo-to-work/) for the full timeline. Most businesses should expect:
 
-or
+**Initial results:** 3 to 6 months for technical improvements and low-competition keyword wins.
 
-Moz
+**Meaningful growth:** 6 to 12 months for established sites with focused strategies.
 
-.
+**Significant impact:** 12 months or more for comprehensive authority building and market leadership.
 
-### New Metrics for 2025
-
-AI Overview Appearances:
-
-Track whether your content appears in AI-powered search features. Tools like
-
-SEMrush
-
-now provide AI Overview tracking capabilities.
-
-User Engagement Signals:
-
-With
-
-Google's algorithms considering user behavior
-
-, metrics like dwell time, bounce rate, and pages per session have gained importance.
-
-Brand Search Volume:
-
-Monitor searches for your brand name and related terms, as brand authority increasingly influences overall search performance.
-
-Cross-Platform Visibility:
-
-Track your content's performance across different search and discovery platforms, not just Google.
-
-## SEO Timeline: What to Expect in 2025
-
-SEO timelines haven't fundamentally changed, but the competitive landscape has intensified. See [how long SEO takes to work](/blog/how-long-does-it-take-for-seo-to-work/) for the full timeline. Most businesses should expect:
-
-Initial Results:
-
-3-6 months for technical improvements and low-competition keyword wins
-
-Meaningful Growth:
-
-6-12 months for established sites with focused strategies
-
-Significant Impact:
-
-12+ months for comprehensive authority building and market leadership The key difference in 2025 is that
-
-algorithm changes happen more frequently
-
-, requiring ongoing adaptation rather than set-and-forget approaches.
+Plan for ongoing adjustment. Google's [Search Status Dashboard](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) lists four core updates and five spam updates in 2026.
 
 ## Local SEO: Connecting with Nearby Customers
 
-Local SEO remains highly relevant for businesses serving specific geographic areas. The fundamentals haven't changed dramatically, but execution has become more sophisticated.
+Local SEO remains highly relevant for businesses serving specific geographic areas.
 
 ### Local SEO Essentials
 
-Google Business Profile Optimization:
+**Google Business Profile optimization:** Ensure your business information is complete, accurate, and regularly updated. Include high-quality photos, videos, and respond to all reviews.
 
-Ensure your business information is complete, accurate, and regularly updated. Include high-quality photos, videos, and respond to all reviews.
+**NAP consistency:** Your business name, address, and phone number should be identical across all online platforms and directories.
 
-NAP Consistency:
+**Local content creation:** Develop content that addresses local interests, events, and concerns relevant to your community.
 
-Your business name, address, and phone number should be identical across all online platforms and directories.
+**Local link building:** Earn links from local organizations, chambers of commerce, local news outlets, and community websites.
 
-Local Content Creation:
+**Review management:** In BrightLocal's [Local Consumer Review Survey 2026](https://www.brightlocal.com/research/local-consumer-review-survey/), 97% of consumers said they read reviews for local businesses.
 
-Develop content that addresses local interests, events, and concerns relevant to your community.
+### Local Search Trends
 
-Local Link Building:
+**AI-powered local search:** AI assistants now answer local questions. OpenAI says ChatGPT may use your [approximate location and nearby business listings](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt) from third-party providers.
 
-Earn links from local organizations, chambers of commerce, local news outlets, and community websites.
+**Visual search:** Tools like Google Lens let people search with a photo, which makes good product and location images more useful.
 
-Review Management:
-
-98% of people read online reviews for local businesses
-
-, making reputation management crucial for local success.
-
-### 2025 Local SEO Trends
-
-AI-Powered Local Search:
-
-AI systems are becoming better at understanding local intent and providing hyper-local recommendations.
-
-Visual Search Integration:
-
-Platforms like Google Lens are changing how users discover local businesses through visual queries.
-
-Voice Search Optimization:
-
-Local businesses need to optimize for voice queries, which often have local intent.
+**Voice search:** Spoken questions are longer and often local, so answer common questions in plain language on your site.
 
 ## The Future of SEO: Adapting to Continuous Change
 
-SEO in 2025 is less about gaming algorithms and more about genuinely serving user needs across multiple platforms and search experiences. The most successful SEO strategies focus on:
+SEO is less about gaming algorithms and more about serving people well across search and AI experiences. The strongest strategies focus on:
 
-User-First Thinking:
+**User-first thinking:** Create [content for people first](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), then make it easy for search engines to find and understand.
 
-Create content that fulfills people's needs
+**Multi-platform optimization:** Aim for visibility across Google, social platforms, AI tools and industry-specific search engines.
 
-, and technical optimization will follow naturally.
+**Continuous learning:** The pace of change in search technology requires ongoing education and adaptation.
 
-Multi-Platform Optimization:
+**Brand building:** Clear, consistent information about your business helps both search engines and AI assistants describe you accurately.
 
-Success requires visibility across Google, social platforms, AI tools, and industry-specific search engines.
+**Quality focus:** A few genuinely useful pages beat many thin ones.
 
-Continuous Learning:
+## Ready to Improve Your SEO?
 
-The pace of change in search technology requires ongoing education and adaptation.
+SEO has grown from keyword rankings into a broader practice that covers user experience, content quality, technical performance and visibility in AI answers. The core principle has not changed: create something valuable, make it easy to find, and help people accomplish their goals.
 
-Brand Building:
+If you want help with that, see my [SEO services](/services/seo/).
 
-Strong brands with established authority and trust signals perform better across all search channels.
+## Sources
 
-Quality Focus:
-
-With AI systems becoming better at identifying valuable content, quality consistently beats quantity.
-
-## Ready to Master SEO in 2025?
-
-SEO has evolved from a technical discipline focused on keyword rankings to a comprehensive approach that encompasses user experience, content quality, technical performance, and multi-platform visibility. While the fundamentals of creating valuable content and optimizing for discovery remain constant, the tactics and channels have expanded significantly. Success in 2025 SEO requires understanding that search extends far beyond Google's traditional results. AI-powered features, social discovery, and community platforms all play roles in how users find and consume content. The businesses that thrive will be those that embrace this complexity while maintaining focus on serving their audience's genuine needs. Whether you're just starting with SEO or adapting an existing strategy, remember that sustainable success comes from building authority, trust, and user satisfaction over time. The tactics may evolve, but the core principle remains unchanged: create something genuinely valuable, make it easy to find, and help users accomplish their goals. The search landscape will continue evolving throughout 2025 and beyond. Stay curious, keep testing, and always prioritize your users' experience. That's the foundation for SEO success in any era.
+- Pew Research Center. [Google users are less likely to click on links when an AI summary appears in the results](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/). July 22, 2025.
+- Google. [AI, personalization and the future of shopping](https://blog.google/products/ads-commerce/ai-personalization-and-the-future-of-shopping/). March 3, 2025.
+- StatCounter. [Search Engine Market Share Worldwide](https://gs.statcounter.com/search-engine-market-share) and [Desktop vs Mobile vs Tablet Market Share Worldwide](https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet). November 2026.
+- Google Search Central. [Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Updated December 2, 2026.
+- Google Search Central. [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Updated October 5, 2026.
+- Google Search Central. [Understanding page experience in Google Search results](https://developers.google.com/search/docs/appearance/page-experience). Updated September 22, 2026.
+- Google Search Central. [Link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). Updated December 10, 2025.
+- Google Search Central. [Introduction to structured data markup in Google Search](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data). Updated December 10, 2025.
+- Google Search Console Help. [Generative AI performance report (Search)](https://support.google.com/webmasters/answer/16984139). Accessed December 21, 2026.
+- Google Search Status Dashboard. [Ranking update history](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). Accessed December 21, 2026.
+- Ahrefs (Louise Linehan). [An Analysis of AI Overview Brand Visibility Factors (75K Brands Studied)](https://ahrefs.com/blog/ai-overview-brand-correlation/). May 26, 2025.
+- WordStream. [The 8 SEO Trends That Will Shape Search in 2025](https://www.wordstream.com/blog/seo-trends-2025). Updated January 7, 2026.
+- OpenAI Help Center. [Searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt). Accessed December 16, 2026.
+- BrightLocal. [Local Consumer Review Survey 2026](https://www.brightlocal.com/research/local-consumer-review-survey/). Updated October 21, 2026.
