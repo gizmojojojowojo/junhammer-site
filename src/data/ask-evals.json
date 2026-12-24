@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-21T13:03:32.898Z",
-  "commit": "dde1d45",
+  "ranAt": "2026-12-24T01:58:21.823Z",
+  "commit": "7d759cb",
   "retrieval": {
     "questions": 60,
-    "passages": 1014,
+    "passages": 1039,
     "first": 48,
-    "top3": 55,
+    "top3": 54,
     "reachedModel": 59,
-    "mrr": 0.857,
+    "mrr": 0.855,
     "wronglyTurnedAway": 0,
     "offTopic": 8,
     "offTopicStopped": 4
@@ -15,12 +15,12 @@
   "answers": {
     "model": "claude-haiku-5-5",
     "answered": 60,
-    "passedAll": 52,
+    "passedAll": 48,
     "checks": [
       {
         "id": "cites",
         "label": "Cites a source",
-        "passed": 58
+        "passed": 60
       },
       {
         "id": "citesInRange",
@@ -30,12 +30,12 @@
       {
         "id": "citesExpected",
         "label": "Cites a page that holds the answer",
-        "passed": 54
+        "passed": 50
       },
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 58
+        "passed": 57
       },
       {
         "id": "short",
@@ -45,10 +45,10 @@
     ],
     "offTopicReachedModel": 4,
     "offTopicDeclined": 3,
-    "avgTokensIn": 2384,
-    "avgTokensOut": 338,
-    "ranAt": "2026-12-21T13:03:32.898Z",
-    "commit": "dde1d45"
+    "avgTokensIn": 2389,
+    "avgTokensOut": 304,
+    "ranAt": "2026-12-24T01:58:21.823Z",
+    "commit": "7d759cb"
   },
   "questions": [
     {
@@ -60,8 +60,11 @@
     {
       "q": "What does generative engine optimization mean?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Generative Engine Optimization is a strategic framework for making sure a brand appears in AI-generated search results and recommendations. It covers content strategy, entity optimization, reputation signals, and technical work so that AI systems cite the brand rather than overlook it [7]. On this site, Joe describes GEO as broader and longer term than AEO: making a brand a recognized, trusted entity that AI systems mention by name [6]."
     },
     {
       "q": "Who came up with the term GEO?",
@@ -72,8 +75,11 @@
     {
       "q": "How long until SEO shows results?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "This site's timeline guide says that businesses with existing domain authority and content libraries typically see faster results, with an expected timeline of 3-6 months for significant improvements [1]. The guide also notes that existing authority speeds up new content performance and that technical optimizations often show quick results [1]. Because SEO now also covers AI answers, the guide frames the timeline around a changed search landscape [2]. For a timeline specific to your own site, you can reach Joe through the [contact page](/contact/)."
     },
     {
       "q": "Why isn't my content appearing in ChatGPT?",
@@ -102,8 +108,11 @@
     {
       "q": "How do I get featured in Google AI Overviews?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Google AI Overviews are the most SEO-adjacent of the AI platforms, so strong traditional SEO fundamentals such as E-E-A-T, structured content, and schema markup carry over [7]. Your page has to be indexed and eligible to show a snippet first, though indexing and serving aren't guaranteed even then, and"
     },
     {
       "q": "What is semantic search?",
@@ -166,7 +175,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Use a workflow when the steps are the same every time, because a fixed workflow costs less to build, run and test [1][7]. Joe starts with the simplest solution that works and adds an agent only when it's needed [2]. An agent fits when the path depends on the request, such as a question that might need one lookup or three [7]. For a fuller comparison, see [AI agent vs AI workflow](/blog/ai-agent-vs-ai-workflow/) [6]."
+      "answer": "A workflow is the better choice when the steps are the same every time. A fixed workflow costs less to build, run and test [1][7]. Joe's service pages say the same: a fixed workflow is cheaper, faster and easier to test when the steps don't change [8]. Joe builds predictable workflows through [AI automation](/services/ai-automation/) [3]. If you are unsure which fits your task, you can [contact Joe](/contact/) to find out."
     },
     {
       "q": "What are AI integration services?",
@@ -175,7 +184,7 @@
       "failed": [
         "Uses only links found in the sources"
       ],
-      "answer": "AI integration services are the broader work of bringing AI into a business, not just a single automated process. They cover assessment, policy, tool selection, training, and measurement so that automation works across the whole company [1]. Joe's article on the topic walks through going from zero AI to AI in every workflow [1]. Cost depends on how many workflows are covered, whether custom software or configured off-the-shelf tools are needed, and how much team training is required, and the most reliable way to get a number is a scoped proposal after an initial conversation [2]. To discuss your situation, you can reach out via the [contact page](/contact/)."
+      "answer": "AI integration services cover more than automation alone. Automation handles a specific sequence of steps, while integration services also include the assessment, policy, tool selection, training, and measurement that make automation work across a business [1]. Joe's post on the topic walks through going from zero AI to AI in every workflow [1]. Cost depends on how many workflows are covered, whether custom software is needed, and how much training the team requires, so a scoped proposal after an initial conversation is the most reliable way to get a number [2]. To discuss your situation, see the [contact page](/contact/)."
     },
     {
       "q": "Is SEO dead?",
@@ -192,22 +201,18 @@
     {
       "q": "What should I look for when hiring an AEO consultant?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Cites a source",
-        "Cites a page that holds the answer"
-      ],
-      "answer": "When hi"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What am I actually paying for with AEO services?",
       "rank": 0,
       "pass": false,
       "failed": [
-        "Cites a source",
-        "Cites a page that holds the answer"
+        "Cites a page that holds the answer",
+        "Uses only links found in the sources"
       ],
-      "answer": "Joe's AEO program on this site has five par"
+      "answer": "Joe's AEO program covers five areas:\n\n- **Visibility baseline:** choosing the questions your buyers actually ask and checking which brands each AI assistant cites today [4].\n- **Content structure:** rebuilding pages around direct, self-contained answers and question-based headings [4].\n- **Entities and schema:** consistent organization, person, service and medical schema, plus off-site signals that identify your business to AI systems [4].\n- **Technical access:** AI crawler rules, server-rendered content, llms.txt and page speed [4].\n- **Reporting:** citation share across assistants, tracked monthly alongside your SEO numbers [4].\n\nJoe works as a consultant rather than an agency, so you work"
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -264,13 +269,16 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His Parker page says he is based in Colorado's south metro and works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US [6]. To discuss working with him, see [the contact page](/contact/)."
+      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His Parker page says he works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, and with teams across the US [6]. You can reach him through the [contact page](/contact/)."
     },
     {
       "q": "What AI tools has Joe built?",
       "rank": 6,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Joe has built LandmAIn, an AI-powered land intelligence platform for data center and energy site selection, and he has built LandmAIn for Colorado specifically [2][4]. He also builds agentic AI tools such as chat functions, automations, plugins, browser extensions and Claude skills [4]. For example, he built a map agent that passed all 65 test questions across three trials each [5], and he builds agentic research, QA and reporting tools for a digital agency [5]."
     },
     {
       "q": "What is LandmAIn?",
@@ -299,8 +307,11 @@
     {
       "q": "Does Joe have ecommerce SEO experience?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Yes. Joe has worked on e-commerce SEO, and his SEO service page lists increasing a B2B e-commerce client's organic traffic more than 200% and growing a client's e-commerce sales 115% across B2B and B2C [3]. His Spinutech role included the same 115% e-commerce sales result across B2B and B2C channels [5]. He also describes e-commerce among the industries he has worked in, alongside healthcare, legal, finance and manufacturing [4]."
     },
     {
       "q": "Can Joe build an MCP server for Claude?",
@@ -309,22 +320,19 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Yes. Joe builds mostly with Claude and the Model Context Protocol (MCP) [7], and his resume lists Claude skills and MCP among the agentic AI tools he builds [8]. His Launch Relay case study is an MCP server that marketers use from inside Claude, though it runs on sample data [4]. To discuss a project, use the contact page at /contact/."
+      "answer": "Yes. Joe builds mostly with Claude and the Model Context Protocol (MCP) [7], and he has built Claude skills and MCP tools as part of his agentic AI work [8]. One example is Launch Relay, an MCP server he built for marketers to use from inside Claude [5]. To discuss a project, visit /contact/."
     },
     {
       "q": "What does an AI agent project involve?",
-      "rank": 2,
+      "rank": 3,
       "pass": true,
       "failed": []
     },
     {
       "q": "Can you automate our marketing reports?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "Yes, this site lists automated reporting from GA4 and Search Console data as part of Joe's AI automation service, with the data pulled from your CRM and turned into a finished report [2]. Joe builds these today for an agency, turning the data into ready-to-send client deliverables [1][5]. For reports like these, a fixed workflow is usually the better fit, with an AI step drafting commentary that a person edits before it goes out [4][5]. To discuss your setup, use the [contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Do you offer AI strategy consulting?",
@@ -340,7 +348,7 @@
     },
     {
       "q": "How do I get in touch about a project?",
-      "rank": 6,
+      "rank": 7,
       "pass": true,
       "failed": []
     },
@@ -429,13 +437,16 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site doesn't list Joe's own rates. For pricing on his work, use the contact page at /contact/. For market context, the [AI consultant cost article](/blog/ai-consultant-cost/) cites 2026 rate cards of $150 to $350 an hour for independent AI consultants and $250 to $500 for boutique firms [1]. The site also suggests asking each provider to price the same initial brief so the quotes can be compared [6]."
+      "answer": "This site doesn't publish Joe's rates. For context, its AI consultant cost guide cites 2026 rate cards of $150 to $350 an hour for independent consultants, $250 to $500 for boutique firms, and $350 to $500 or more for large strategy firms [1]. The site also suggests asking each provider to price the same initial brief, so you can compare scope rather than hourly rates [6]. To ask Joe about his fees, use the contact page at /contact/."
     },
     {
       "q": "keyword research",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Joe's site treats keyword research as still useful but no longer enough on its own. Keywords show how people phrase demand, though they become a problem when they replace search intent, evidence, and useful content structure [4]. Modern keyword research looks past exact-match terms to user intent and conversational questions, and it includes grouping terms by intent, researching on platforms beyond Google, and analyzing competitors [5]. For a deeper look, see [keyword research beyond traditional SEO](/blog/keyword-research-in-2025-beyond-traditional-seo/) [3]."
     }
   ],
   "semantic": {
