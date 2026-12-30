@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-29T23:45:45.396Z",
-  "commit": "7f39537",
+  "ranAt": "2026-12-30T16:28:46.665Z",
+  "commit": "8a6f7e5",
   "retrieval": {
     "questions": 60,
     "passages": 1089,
     "first": 47,
     "top3": 53,
     "reachedModel": 58,
-    "mrr": 0.841,
+    "mrr": 0.845,
     "wronglyTurnedAway": 0,
     "offTopic": 8,
     "offTopicStopped": 4
@@ -15,12 +15,12 @@
   "answers": {
     "model": "claude-haiku-5-5",
     "answered": 60,
-    "passedAll": 51,
+    "passedAll": 49,
     "checks": [
       {
         "id": "cites",
         "label": "Cites a source",
-        "passed": 58
+        "passed": 59
       },
       {
         "id": "citesInRange",
@@ -30,12 +30,12 @@
       {
         "id": "citesExpected",
         "label": "Cites a page that holds the answer",
-        "passed": 52
+        "passed": 51
       },
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 59
+        "passed": 58
       },
       {
         "id": "short",
@@ -45,10 +45,10 @@
     ],
     "offTopicReachedModel": 4,
     "offTopicDeclined": 2,
-    "avgTokensIn": 2410,
-    "avgTokensOut": 326,
-    "ranAt": "2026-12-29T23:45:45.396Z",
-    "commit": "7f39537"
+    "avgTokensIn": 2426,
+    "avgTokensOut": 335,
+    "ranAt": "2026-12-30T16:28:46.664Z",
+    "commit": "8a6f7e5"
   },
   "questions": [
     {
@@ -126,8 +126,11 @@
     {
       "q": "Which schema markup matters for medical pages?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "For medical pages, this site recommends health-specific schema types rather than only generic Article and FAQ markup. MedicalWebPage, MedicalCondition, and Drug are the key types for healthcare content [7]"
     },
     {
       "q": "How can a small regional hospital compete in AI search?",
@@ -137,12 +140,9 @@
     },
     {
       "q": "How do pharma companies optimize content for Perplexity?",
-      "rank": 2,
-      "pass": false,
-      "failed": [
-        "Cites a source",
-        "Cites a page that holds the answer"
-      ]
+      "rank": 1,
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What is entity-based optimization for health systems?",
@@ -165,17 +165,17 @@
     {
       "q": "When should I use a workflow instead of an agent?",
       "rank": 3,
-      "pass": false,
-      "failed": [
-        "Cites a page that holds the answer"
-      ],
-      "answer": "Joe's site suggests that a workflow is the better choice when the steps are the same every time, since a fixed workflow costs less to build, run and test [1][7]. Joe builds a predictable workflow, with an AI model handling the language steps, for most automation work, and moves to an agent only when the system needs to choose its own steps [6]. Joe also notes that Anthropic recommends the simplest solution that works, so some projects that look agentic end up as workflows [2]. If you are unsure which fits your task, you can describe it on the [contact page](/contact/) and Joe will tell you whether it needs an agent at all [3]."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What are AI integration services?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "AI integration services are the broader work of bringing AI into a business, not just one automated task. They cover assessment, policy, tool selection, training, and measurement so that automation works across the company [1]. Cost depends on how many workflows are covered, whether custom software is needed, and how much team training is required, and the site suggests a scoped proposal after an initial conversation as the most reliable way to get a number [2]. To discuss your situation, you can reach out via the [contact page](/contact/)."
     },
     {
       "q": "Is SEO dead?",
@@ -185,7 +185,7 @@
     },
     {
       "q": "How does AEO reporting differ from SEO reporting?",
-      "rank": 6,
+      "rank": 5,
       "pass": true,
       "failed": []
     },
@@ -194,18 +194,16 @@
       "rank": 0,
       "pass": false,
       "failed": [
+        "Cites a source",
         "Cites a page that holds the answer"
       ],
-      "answer": "When hiring an AEO consultant, look for someone who works directly with you on strategy, audits and technical fixes, rather than as an agency. [3] A consultant suits you best if you already have people who can carry out changes but need senior direction. [4]\n\nJudge any proposal by its deliverables. [5] Ask:\n\n- Which questions will be tracked, how often, and in which AI assistants? [5]\n- Which named pages will change, and what specific rewrites, headings and structured data are planned? [5]\n- Which directories, profiles and publications will be updated off your site? [5]\n- Will they set a baseline and repeat checks, reported alongside Search Console and analytics? [5]\n- Will technical SEO sta"
+      "answer": "This site"
     },
     {
       "q": "What am I actually paying for with AEO services?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "This site describes Joe's AEO program as five parts:\n\n- **Visibility baseline:** choosing the questions your buyers ask and checking which brands each AI assistant cites today [4].\n- **Content structure:** rebuilding pages around direct answers and question-based headings [4].\n- **Entities and schema:** consistent organization, person, service, and medical schema, plus off-site signals [4].\n- **Technical access:** AI crawler rules, server-rendered content, llms.txt, and page speed [4].\n- **Reporting:** monthly citation share across assistants, tracked next to your SEO numbers [4].\n\nJoe works as a consultant rather than an agency, so you work with him directly on strategy, audits, and technic"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -232,7 +230,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Keyword research now focuses on how people search and what they want, not just search volume. This site suggests looking past exact-match terms to user intent and conversational questions, and grouping terms by intent with keyword tools [5]. You can also check current search results for your target keywords, study the \"People Also Ask\" section, and use intent-classification tools [6]. Keywords still matter for showing how people phrase demand, but they should serve intent and useful content structure [4]. For a fuller approach, see [keyword research beyond traditional SEO](/blog/keyword-research-in-2025-beyond-traditional-seo/) [3]."
+      "answer": "Keyword research now focuses on user intent and conversational queries rather than search volume alone. Start by grouping terms by the problems people want solved, using tools that classify intent by search volume patterns, SERP features, related keyword clusters, and seasonal shifts [5][3]. Study the \"People Also Ask\" section and current search results for your target terms to see intent in practice [6]. Cover topics and related subtopics thoroughly instead of chasing every long-tail variation [8][5]. This site's full guide on the subject is at [keyword research beyond traditional SEO](/blog/keyword-research-in-2025-beyond-traditional-seo/) [3]."
     },
     {
       "q": "What does a site audit cover?",
@@ -265,13 +263,16 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe is based in Denver, Colorado, and works with teams anywhere in the US [7]. He also serves businesses in the south metro area, including Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial [6]. On the Denver page, he describes helping Colorado businesses in the Denver metro area [8]."
+      "answer": "Joe is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His other pages say he serves the south metro area, including Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial [6], and the Denver metro area [8]."
     },
     {
       "q": "What AI tools has Joe built?",
       "rank": 6,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Joe founded LandmAIn, an AI-powered land intelligence platform for data center and energy site selection [4]. He has also built agentic AI tools, including chat functions, automations, plugins, browser extensions and Claude skills [4]. For a digital agency, he built research, content QA and reporting tools [5]. He also builds [AI agents](/services/ai-agent-development/), such as a map agent that passed all 65 test questions across three trials each [5]."
     },
     {
       "q": "What is LandmAIn?",
@@ -306,8 +307,11 @@
     {
       "q": "Can Joe build an MCP server for Claude?",
       "rank": 4,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Yes. Joe builds mostly with Claude and the Model Context Protocol (MCP) [7]. He built Launch Relay, a set of marketing tools that run from inside Claude through an MCP server [3][4]. His resume also lists Claude skills and MCP among his core skills [8]. For a project, see the contact page at /contact/."
     },
     {
       "q": "What does an AI agent project involve?",
@@ -340,7 +344,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "To start a project, use the contact page at [get in touch](/contact/). Several articles on this site point to that page for help with setup, scoping, or a baseline for your site [1][3][5]. Joe also offers an AI visibility audit as a first step for answer engine work [7]."
+      "answer": "To work on a project with Joe, use the contact page at [get in touch](/contact/). Several sources point there for help with AEO work, technical checks or a baseline for your site [2][3][6]. If you want background on his experience first, his [resume](/resume/) is linked from the about page [4]."
     },
     {
       "q": "Does Joe work with companies in Denver?",
@@ -363,14 +367,20 @@
     {
       "q": "how does it take for seo to work?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "This site doesn't give a specific number of months for SEO to take effect. Its timeline guide, [How Long Does SEO Take to Work in 2025?](/blog/how-long-does-it-take-for-seo-to-work/), points to frequent Google algorithm updates, with the March 2024 core update described as Google's most significant ever [1]. Google's helpful content system also demotes content written mainly for search engines, so content that shows real expertise and gives users substantial value tends to perform better [2]. For a timeline specific to your site, you can reach Joe through the [contact page](/contact/)."
     },
     {
       "q": "seo how long",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "SEO timelines vary with your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically emerges between three and six months, and substantial, compounding results often appear at six to twelve months [3]. Visibility in AI answer engines can shift faster [3]. Joe sets realistic expectations based on your situation and keeps you informed at every stage [3]. For more, see the [FAQ](/faq/)."
     },
     {
       "q": "aeo vs geo",
@@ -381,12 +391,8 @@
     {
       "q": "chatgpt not showing my site",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Cites a source",
-        "Cites a page that holds the answer"
-      ],
-      "answer": "This site suggests checking three things, in this order:\n\n1. **Access:** Blocking OAI"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "joe army",
@@ -431,7 +437,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site doesn't list Joe's rates. For context only, a 2026 rate card puts independent AI consultants at $150 to $350 an hour, but that is a market range, not his pricing [1]. Pricing depends on scope, so Joe suggests fixing the scope first and then comparing providers on the same brief [5]. To ask about his rates or get help with a brief, use the [contact page](/contact/)."
+      "answer": "This site does not list Joe's own rates. It gives market ranges, such as independent AI consultants at $150 to $350 an hour [1], and notes that AEO pricing depends mainly on scope [3]. To get a quote for working with Joe, you can use the contact page at /contact/ [5]."
     },
     {
       "q": "keyword research",
