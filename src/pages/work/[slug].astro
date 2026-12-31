@@ -20,7 +20,7 @@ const schema = [
   ] },
 ];
 ---
-<Base title={d.title} seoTitle={d.seoTitle} description={d.description ?? d.summary} type="article" schema={schema}>
+<Base title={d.title} seoTitle={d.seoTitle} description={d.description ?? d.summary} type="article" image={d.image} schema={schema}>
   <article class="narrow">
     <header class="page-head">
       <p class="crumbs"><a href="/work/">Work</a> / {d.client}</p>
