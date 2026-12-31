@@ -91,6 +91,7 @@ content:
       - { name: description, label: Meta description, type: text }
       - { name: order, label: Order on the Work page, type: number, required: true, description: "1 shows first. Numbers don't need to be consecutive; use 10, 20, 30 to leave room." }
       - { name: draft, label: Draft (hidden), type: boolean, default: false }
+      - { name: image, label: Share image (optional), type: image }
       - { name: services, label: Service slugs, type: string, list: true }
       - name: results
         label: Headline results

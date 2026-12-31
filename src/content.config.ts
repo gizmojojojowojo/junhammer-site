@@ -55,6 +55,7 @@ const work = defineCollection({
     services: strList,
     order: z.number().default(10),
     draft: z.boolean().default(false),
+    image: optStr,
   }),
 });
 
