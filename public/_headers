@@ -11,3 +11,6 @@
 
 /ask-index.json
   X-Robots-Tag: noindex
+
+/block-town/*
+  X-Robots-Tag: noindex

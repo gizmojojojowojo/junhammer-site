@@ -3,6 +3,22 @@ import Base from '../../layouts/Base.astro';
 import CTA from '../../components/CTA.astro';
 import { getWork } from '../../lib';
 const work = await getWork();
+const collections = [
+  {
+    href: '/work/ai-marketing-tools/',
+    title: 'AI marketing tools',
+    text: 'See what makes AI shoppers buy, which claims AI drops from a product page, and whether AI search cites your site.',
+    image: '/images/work/ai-shopper-lab.webp',
+    alt: 'Robot shoppers crowd around suitcase displays in a 3D store.',
+  },
+  {
+    href: 'https://landmain.io/geospatial-ai/',
+    title: 'Geospatial AI on LandmAIn',
+    text: 'Explore 12 years of Denver construction in 3D, and three neighborhoods before and after wildfires.',
+    image: '/images/work/denver-rebuilt.webp',
+    alt: '3D maps of the area behind Denver Union Station in 2008, mostly empty, and in 2020, filled with new buildings.',
+  },
+];
 ---
 <Base title="Work: AI builds, AEO and SEO case studies" description="Case studies from Joe Unhammer: AI tools, healthcare SEO and AEO programs, B2B e-commerce growth and multi-site migrations.">
   <div class="wrap">
@@ -10,6 +26,16 @@ const work = await getWork();
       <h1>Work</h1>
       <p class="lede">Projects I built or led, with the numbers where clients allow them.</p>
     </header>
+    <section class="sets" aria-label="Project collections">
+      {collections.map((c) => (
+        <a href={c.href}>
+          <img src={c.image} alt={c.alt} width="1200" height="630" />
+          <h2>{c.title}</h2>
+          <p>{c.text}</p>
+        </a>
+      ))}
+    </section>
+    <h2 class="list-head">Case studies</h2>
     <ol class="cases">
       {work.map((w, i) => (
         <li id={`case-${i + 1}`}>
@@ -17,7 +43,7 @@ const work = await getWork();
             <span class="n" aria-hidden="true">[{i + 1}]</span>
             <div>
               <p class="who meta">{w.data.client}{w.data.sector && `, ${w.data.sector}`}</p>
-              <h2>{w.data.title}</h2>
+              <h3>{w.data.title}</h3>
               <p class="sum">{w.data.summary}</p>
               {w.data.results.length > 0 && (
                 <dl class="res">{w.data.results.slice(0, 3).map((r) => <div><dt>{r.value}</dt><dd>{r.label}</dd></div>)}</dl>
@@ -31,16 +57,23 @@ const work = await getWork();
   <CTA />
 </Base>
 <style>
+  .sets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); margin-bottom: clamp(3rem, 7vw, 4.5rem); }
+  .sets a { color: var(--ink); text-decoration: none; }
+  .sets img { width: 100%; border: 1px solid var(--rule); border-radius: var(--radius-m); }
+  .sets h2 { font-size: var(--step-2); margin-top: 1.1rem; }
+  .sets p { margin: .5rem 0 0; color: var(--ink-soft); }
+  .sets a:hover h2 { color: var(--fjord); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .list-head { font-size: var(--step-2); margin-bottom: 1rem; }
   .cases { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
   .cases li { border-bottom: 1px solid var(--rule); }
   .cases a { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: 2.25rem 0; text-decoration: none; color: var(--ink); }
   .n { font-family: var(--font-ui); font-weight: 700; color: var(--fjord); font-size: 1.1rem; padding-top: .2rem; }
   .who { margin: 0 0 .4rem; }
-  h2 { font-size: var(--step-2); max-width: 30ch; }
+  h3 { font-size: var(--step-2); max-width: 30ch; }
   .sum { color: var(--ink-soft); max-width: 60ch; margin: .75rem 0 0; }
-  .cases a:hover h2 { color: var(--fjord); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .cases a:hover h3 { color: var(--fjord); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
   .res { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.25rem 0 0; }
   .res dt { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; }
   .res dd { margin: .3rem 0 0; font-family: var(--font-ui); font-size: var(--step--1); color: var(--ink-soft); max-width: 18ch; }
-  @media (max-width: 600px) { .cases a { grid-template-columns: 1fr; gap: .25rem; } }
+  @media (max-width: 600px) { .sets { grid-template-columns: 1fr; } .cases a { grid-template-columns: 1fr; gap: .25rem; } }
 </style>
