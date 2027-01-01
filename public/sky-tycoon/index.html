@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Tycoon: Airline Empire</title>
+<meta name="description" content="Sky Tycoon: a free airline tycoon browser game. Read the demand at every airport, move planes where they are needed, build hubs, beat rival airlines and grow to $5 billion.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joe Unhammer">
+<meta property="og:title" content="Sky Tycoon: Airline Empire">
+<meta property="og:description" content="A free airline tycoon game: read every airport's demand, move planes where they are needed, build hubs and beat three rival airlines.">
+<meta property="og:url" content="https://junhammer.com/sky-tycoon/">
+<meta property="og:image" content="https://junhammer.com/sky-tycoon/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A world map with colored airline routes and an advisor panel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://junhammer.com/sky-tycoon/preview.jpg">
+<link rel="icon" href="/favicon-32.png">
+<link rel="canonical" href="https://junhammer.com/sky-tycoon/">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1726;--panel:#122238;--panel2:#18304d;--line:#24426a;--text:#e6eef8;--mute:#8fa6c2;--gold:#ffc94d;--green:#3ddc84;--red:#ff5d5d;--orange:#ffa94d;--blue:#5fa8ff;--purple:#b48cff}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,system-ui,sans-serif;font-size:14px;overflow:hidden}
+button{font:inherit;cursor:pointer}
+#top{position:fixed;left:0;right:0;top:0;height:54px;display:flex;align-items:center;gap:18px;padding:0 14px;background:#0f1f33;border-bottom:1px solid var(--line);z-index:5;white-space:nowrap;overflow-x:auto}
+#top .brand{font-weight:800;font-size:16px;color:var(--gold)}
+.stat{display:flex;flex-direction:column;line-height:1.1}
+.stat small{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.stat b{font-size:15px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.speed{display:flex;gap:4px;margin-left:auto}
+.speed button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-weight:700}
+.speed button.on{background:var(--gold);color:#1b1300;border-color:var(--gold)}
+#mapWrap{position:fixed;left:0;top:54px;bottom:0;right:400px}
+#map{width:100%;height:100%;display:block;cursor:grab}
+#map.drag{cursor:grabbing}
+#legend{position:absolute;left:12px;bottom:12px;background:rgba(15,31,51,.88);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mute);line-height:1.6}
+#legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#mapBtns{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+#mapBtns button{background:rgba(15,31,51,.9);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:12px}
+#mapBtns button.on{border-color:var(--gold);color:var(--gold)}
+#goalBar{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(15,31,51,.92);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;max-width:70%;text-align:center}
+#goalBar b{color:var(--gold)}
+#goalBar .pbar{margin-top:5px}
+#side{position:fixed;right:0;top:54px;bottom:0;width:400px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}
+#tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#tabs button{flex:1 0 auto;background:none;border:0;color:var(--mute);padding:10px 6px;font-size:12px;font-weight:600;border-bottom:2px solid transparent}
+#tabs button.on{color:var(--text);border-bottom-color:var(--gold)}
+#tabs button .dot{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;margin-left:3px}
+#panel{flex:1;overflow-y:auto;padding:14px}
+h2{margin:0 0 4px;font-size:18px}
+h3{margin:16px 0 8px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sub{color:var(--mute);font-size:12px;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){text-align:right;font-weight:600}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600}
+.btn:hover{border-color:var(--blue)}
+.btn.gold{background:var(--gold);color:#1b1300;border-color:var(--gold)}
+.btn.red{border-color:#7a2b2b;color:#ffb3b3}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1d3655}
+.row .grow{flex:1;min-width:0}
+.row small{color:var(--mute);display:block;font-size:11px}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px;vertical-align:1px}
+.pill.red{background:#4a1c1c;color:#ff9b9b} .pill.green{background:#123d27;color:#7ff0ad} .pill.blue{background:#16325a;color:#9cc8ff} .pill.gray{background:#24364d;color:#a9bcd3} .pill.gold{background:#4a3a10;color:#ffd77a}
+.pbar{height:7px;background:#0d1b2c;border-radius:4px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--green)}
+.alert{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel2);font-size:13px}
+.alert .ic{font-size:18px}
+.alert .grow{flex:1}
+.alert .acts{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+select{background:#0d1b2c;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px;font:inherit;font-size:12px;max-width:170px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:5px 4px;border-bottom:1px solid #1d3655;text-align:left}
+th{color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right}
+.mission{padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel2)}
+.mission.done{opacity:.55}
+.mission.cur{border-color:var(--gold)}
+.news{padding:7px 0;border-bottom:1px solid #1d3655;font-size:12px}
+.news b{color:var(--mute);font-weight:600;margin-right:6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--gold);color:#1b1300;font-weight:700;padding:10px 18px;border-radius:12px;transition:transform .3s;z-index:20;max-width:80%;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(5,10,18,.75);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.modal h1{margin:0 0 6px;color:var(--gold)}
+.modal label{display:block;color:var(--mute);font-size:12px;margin:12px 0 4px}
+.modal input,.modal select{width:100%;max-width:none;background:#0d1b2c;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+.modal .big{width:100%;margin-top:16px;padding:12px;font-size:15px}
+.hidden{display:none!important}
+.tip{background:#13304f;border:1px dashed var(--blue);border-radius:10px;padding:10px;font-size:12px;color:#cfe3ff;margin-bottom:10px}
+canvas.spark{width:100%;height:90px;background:#0d1b2c;border-radius:8px}
+@media (max-width:900px){#mapWrap{right:0;bottom:48%}#side{top:auto;height:48%;width:100%;border-left:0;border-top:1px solid var(--line)}#goalBar{max-width:92%;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="brand" id="brand">✈ Sky Tycoon</div>
+  <div class="stat"><small>Date</small><b id="tDate">-</b></div>
+  <div class="stat"><small>Cash</small><b id="tCash">-</b></div>
+  <div class="stat"><small>Today's profit</small><b id="tProfit">-</b></div>
+  <div class="stat"><small>Company value</small><b id="tValue">-</b></div>
+  <div class="stat"><small>Passengers / day</small><b id="tPax">-</b></div>
+  <div class="stat"><small>Reputation</small><b id="tRep">-</b></div>
+  <div class="stat"><small>Rank</small><b id="tRank">-</b></div>
+  <div class="speed"><button data-s="0">⏸</button><button data-s="1" class="on">▶</button><button data-s="3">▶▶</button><button data-s="10">▶▶▶</button></div>
+</div>
+<div id="mapWrap">
+  <canvas id="map"></canvas>
+  <div id="goalBar"></div>
+  <div id="mapBtns"><button id="bRivals" class="on">Show rivals</button><button id="bDemand" class="on">Show demand</button><button id="bFit">Fit map</button></div>
+  <div id="legend">
+    <div><i style="background:var(--blue)"></i>Empty seats (under 55% full)</div>
+    <div><i style="background:var(--green)"></i>Healthy (55–95% full)</div>
+    <div><i style="background:var(--red)"></i>Overflowing (turning people away)</div>
+    <div><i style="background:#ffa94d"></i>Losing money</div>
+    <div><i style="background:repeating-linear-gradient(90deg,#fff6 0 4px,transparent 4px 8px)"></i>Unserved demand from the selected city</div>
+  </div>
+</div>
+<div id="side">
+  <div id="tabs">
+    <button data-t="sel" class="on">📍 Selected</button>
+    <button data-t="adv">🧭 Advisor</button>
+    <button data-t="ports">🛫 Airports</button>
+    <button data-t="fleet">✈️ Fleet</button>
+    <button data-t="buy">🛒 Buy</button>
+    <button data-t="fin">💰 Finance</button>
+    <button data-t="goals">🏆 Goals</button>
+    <button data-t="rivals">⚔️ Rivals</button>
+    <button data-t="news">📰 News</button>
+  </div>
+  <div id="panel"></div>
+</div>
+<div id="toast"></div>
+
+<div id="startModal" class="modal">
+  <div class="card">
+    <h1>✈ Sky Tycoon</h1>
+    <p>Build an airline from one hub into a global empire. Read the demand at every airport, put the right planes on the right routes, set your prices, build hubs, and beat three rival airlines.</p>
+    <p class="sub">Your goal: complete the missions and grow your company to <b>$5 billion</b> before 2040. Run out of money and it's game over.</p>
+    <label>Airline name</label><input id="sName" value="Unicorn Airways" maxlength="28">
+    <label>Home hub</label><select id="sHub"></select>
+    <label>Difficulty</label>
+    <select id="sDiff"><option value="easy">Easy: $50M cash, gentle rivals</option><option value="normal" selected>Normal: $30M cash</option><option value="hard">Hard: $15M cash, aggressive rivals</option></select>
+    <button class="btn gold big" id="sStart">Start airline</button>
+    <button class="btn big hidden" id="sContinue">Continue saved game</button>
+  </div>
+</div>
+<div id="endModal" class="modal hidden"><div class="card" id="endCard"></div></div>
+
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const rnd = (a,b) => a + Math.random()*(b-a);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+// ---------------- World data ----------------
+const CITIES = [
+  ['DEN','Denver',39.86,-104.67,3.0,1.0,1.0,'NA'], ['NYC','New York',40.64,-73.78,20,2.0,1.6,'NA'], ['LAX','Los Angeles',33.94,-118.41,13,1.5,1.5,'NA'],
+  ['CHI','Chicago',41.97,-87.9,9.5,1.5,0.9,'NA'], ['DFW','Dallas',32.9,-97.04,7.6,1.3,0.7,'NA'], ['ATL','Atlanta',33.64,-84.43,6.1,1.3,0.7,'NA'],
+  ['MIA','Miami',25.8,-80.29,6.2,1.1,1.8,'NA'], ['SEA','Seattle',47.45,-122.31,4.0,1.3,0.9,'NA'], ['SFO','San Francisco',37.62,-122.38,7.7,1.8,1.3,'NA'],
+  ['LAS','Las Vegas',36.08,-115.15,2.3,0.6,2.3,'NA'], ['YYZ','Toronto',43.68,-79.63,6.4,1.3,0.9,'NA'], ['MEX','Mexico City',19.44,-99.07,21.8,1.1,1.1,'NA'],
+  ['CUN','Cancún',21.04,-86.87,1.0,0.3,2.6,'NA'], ['HNL','Honolulu',21.32,-157.92,1.0,0.4,2.4,'NA'], ['GRU','São Paulo',-23.43,-46.47,22,1.3,0.9,'SA'],
+  ['EZE','Buenos Aires',-34.82,-58.54,15,1.0,1.1,'SA'], ['BOG','Bogotá',4.7,-74.15,11,0.9,0.8,'SA'], ['LIM','Lima',-12.02,-77.11,11,0.8,1.0,'SA'],
+  ['LON','London',51.47,-0.45,14,2.0,1.8,'EU'], ['PAR','Paris',49.01,2.55,12.5,1.7,2.0,'EU'], ['FRA','Frankfurt',50.03,8.57,5.8,1.6,0.8,'EU'],
+  ['MAD','Madrid',40.47,-3.56,6.7,1.1,1.4,'EU'], ['ROM','Rome',41.8,12.25,4.3,0.9,1.9,'EU'], ['AMS','Amsterdam',52.31,4.76,2.5,1.4,1.4,'EU'],
+  ['IST','Istanbul',41.26,28.74,15.5,1.2,1.4,'EU'], ['DXB','Dubai',25.25,55.36,3.5,1.6,1.7,'AS'], ['CAI','Cairo',30.12,31.41,21,0.8,1.3,'AF'],
+  ['LOS','Lagos',6.58,3.32,15,0.8,0.4,'AF'], ['JNB','Johannesburg',-26.13,28.24,9.6,1.0,0.8,'AF'], ['NBO','Nairobi',-1.32,36.93,5,0.7,1.1,'AF'],
+  ['DEL','Delhi',28.56,77.1,32,1.0,0.9,'AS'], ['BOM','Mumbai',19.09,72.87,21,1.2,0.8,'AS'], ['SIN','Singapore',1.36,103.99,5.9,1.8,1.4,'AS'],
+  ['BKK','Bangkok',13.69,100.75,10.7,1.0,2.0,'AS'], ['HKG','Hong Kong',22.31,113.91,7.5,1.8,1.3,'AS'], ['PEK','Beijing',40.08,116.58,21.5,1.4,1.0,'AS'],
+  ['PVG','Shanghai',31.14,121.8,27,1.5,1.0,'AS'], ['TYO','Tokyo',35.55,139.78,37,1.9,1.4,'AS'], ['ICN','Seoul',37.46,126.44,26,1.5,1.0,'AS'],
+  ['SYD','Sydney',-33.94,151.18,5.3,1.3,1.6,'OC'], ['MEL','Melbourne',-37.67,144.84,5.0,1.2,1.2,'OC'], ['AKL','Auckland',-37.01,174.79,1.7,1.0,1.4,'OC']
+].map(([id,name,lat,lon,pop,biz,tour,cont])=>({id,name,lat,lon,pop,biz,tour,cont}));
+const CITY = {}; CITIES.forEach(c=>CITY[c.id] = c);
+const CONT_NAMES = {NA:'North America', SA:'South America', EU:'Europe', AF:'Africa', AS:'Asia', OC:'Oceania'};
+const LAND = [
+  [[-168,66],[-140,70],[-95,72],[-80,63],[-62,60],[-55,50],[-66,44],[-75,35],[-81,25],[-81,31],[-97,26],[-97,20],[-90,21],[-87,21],[-83,10],[-77,8],[-92,15],[-105,20],[-110,23],[-112,30],[-117,33],[-124,40],[-125,48],[-135,58],[-150,60],[-165,60]],
+  [[-55,60],[-43,60],[-20,70],[-18,80],[-60,82],[-72,77],[-56,68]],
+  [[-77,8],[-62,10],[-50,0],[-35,-6],[-39,-15],[-48,-26],[-58,-38],[-65,-55],[-73,-50],[-72,-30],[-70,-18],[-81,-6],[-80,0]],
+  [[-10,36],[-9,43],[-1,44],[-4,48],[2,51],[8,54],[5,58],[12,66],[25,71],[40,68],[60,70],[60,55],[50,45],[40,41],[28,41],[26,38],[20,40],[15,38],[10,44],[3,43],[-5,36]],
+  [[-5,50],[1,51],[1,53],[-2,56],[-5,58],[-6,55],[-3,54],[-5,52]],
+  [[-17,21],[-17,14],[-8,5],[5,5],[10,3],[13,-12],[18,-30],[20,-35],[28,-33],[35,-24],[40,-15],[40,-3],[51,12],[43,12],[35,28],[32,31],[20,32],[10,37],[-6,36]],
+  [[26,41],[36,36],[35,30],[43,13],[52,17],[57,24],[60,25],[67,24],[73,20],[77,8],[80,15],[88,22],[92,22],[98,16],[100,13],[104,1],[106,10],[110,20],[117,23],[122,30],[122,40],[128,35],[130,43],[142,46],[140,53],[160,60],[180,66],[180,72],[140,73],[100,78],[70,73],[60,70],[60,55],[50,45],[40,41]],
+  [[114,-22],[122,-18],[131,-12],[137,-12],[142,-11],[146,-19],[153,-26],[151,-34],[146,-39],[138,-35],[131,-31],[115,-34]],
+  [[130,31],[135,34],[140,36],[142,40],[141,45],[139,42],[136,36],[131,34]],
+  [[109,1],[117,7],[119,1],[116,-4],[110,-3]], [[95,5],[98,4],[106,-6],[103,-5]], [[166,-46],[174,-41],[178,-38],[173,-35],[172,-41]],
+  [[44,-25],[47,-25],[50,-15],[49,-12]], [[120,18],[122,18],[124,12],[122,7],[120,10]]
+];
+
+// ---------------- Aircraft ----------------
+const TYPES = [
+  {id:'tp', name:'Turboprop 50',          seats:50,  speed:520, range:1600,  price:9e6,   hourly:2400,  year:2026, note:'Cheap. Best on short hops under 800 km.'},
+  {id:'rj', name:'Regional Jet 90',       seats:90,  speed:800, range:3200,  price:24e6,  hourly:4300,  year:2026, note:'Flexible workhorse for smaller cities.'},
+  {id:'nb', name:'Narrowbody 180',        seats:180, speed:830, range:5800,  price:55e6,  hourly:7200,  year:2026, note:'Big domestic and regional routes.'},
+  {id:'lr', name:'Long-Range Narrow 170', seats:170, speed:840, range:8300,  price:68e6,  hourly:7600,  year:2028, note:'Opens thinner ocean crossings.'},
+  {id:'wb', name:'Widebody 300',          seats:300, speed:900, range:12800, price:130e6, hourly:12700, year:2026, note:'Long-haul between big cities.'},
+  {id:'jb', name:'Super Jumbo 480',       seats:480, speed:910, range:14500, price:230e6, hourly:20000, year:2030, note:'Huge capacity for the busiest routes.'}
+];
+const TYPE = {}; TYPES.forEach(t=>TYPE[t.id] = t);
+const leasePerDay = t => t.price * 0.00035;
+const COST_MULT = 1.0;
+
+// ---------------- Economics helpers ----------------
+const R2D = Math.PI/180;
+function distKm(a, b){
+  const A = CITY[a], B = CITY[b], dLat = (B.lat-A.lat)*R2D, dLon = (B.lon-A.lon)*R2D;
+  const h = Math.sin(dLat/2)**2 + Math.cos(A.lat*R2D)*Math.cos(B.lat*R2D)*Math.sin(dLon/2)**2;
+  return 6371 * 2 * Math.asin(Math.sqrt(h));
+}
+const DIST = {}; const key = (a,b) => a < b ? a + '-' + b : b + '-' + a;
+CITIES.forEach(a=>CITIES.forEach(b=>{ if (a.id < b.id) DIST[key(a.id,b.id)] = distKm(a.id,b.id); }));
+const dist = (a,b) => DIST[key(a,b)];
+const refPrice = d => 55 + 0.09*d;                     // a fair one-way ticket price for this distance
+function baseDemand(a, b){                              // passengers per day, each way, for the whole market at a fair price
+  const A = CITY[a], B = CITY[b], d = dist(a,b);
+  const attr = 0.6*Math.sqrt(A.biz*B.biz) + 0.4*(A.tour + B.tour)/2;
+  const cont = A.cont === B.cont ? 1 : 0.55;
+  return 210 * Math.pow(A.pop, 0.65) * Math.pow(B.pop, 0.65) * attr * cont / Math.pow(d/1000 + 0.8, 1.15);
+}
+function blockHours(t, d){ return d / t.speed + 0.5; }
+function tripsPerDay(t, d){ return 18 / (2*(blockHours(t, d) + 0.75)); }   // round trips per day (planes fly 18 hours)
+function estPlane(a, b, t, paxEachWay, price){   // a plane's daily profit on a route if it gets up to paxEachWay passengers
+  const d = dist(a,b), tr = tripsPerDay(t, d), seats = t.seats*tr, carried = Math.min(seats, paxEachWay);
+  return 2*carried*price - tr*2*blockHours(t, d)*t.hourly*COST_MULT*(0.55 + 0.45*G.fuel) - tr*t.seats*6*(feeFactor(a) + feeFactor(b)) - leasePerDay(t);
+}
+const feeFactor = c => 0.8 + CITY[c].pop/40;
+const gatePrice = c => 400000 + 120000*CITY[c].pop;
+const gateRent = c => 1500 + 300*CITY[c].pop;
+const BUY_DAYS = 45, LEASE_DAYS = 20;
+const hubPrice = c => 20e6 + 1.5e6*CITY[c].pop;
+const canOpen = (a, b) => !!(G.hubs[a] || G.hubs[b]);
+const HUB_RENT = 40000, GATE_FLIGHTS = 10, ROUTE_OPEN = 200000;
+
+// ---------------- Formatting ----------------
+function money(n){
+  const s = n < 0 ? '-' : '', a = Math.abs(n);
+  if (a >= 1e9) return s + '$' + (a/1e9).toFixed(2) + 'B';
+  if (a >= 1e6) return s + '$' + (a/1e6).toFixed(a >= 1e8 ? 0 : 1) + 'M';
+  if (a >= 1e3) return s + '$' + Math.round(a/1e3) + 'k';
+  return s + '$' + Math.round(a);
+}
+const num = n => Math.round(n).toLocaleString('en-US');
+const pct = n => Math.round(n*100) + '%';
+const START = Date.UTC(2026, 0, 1);
+function dateOf(day){ return new Date(START + day*86400000); }
+function dateStr(day){ return dateOf(day).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'}); }
+function yearOf(day){ return dateOf(day).getUTCFullYear(); }
+
+// ---------------- Game state ----------------
+let G = null;
+const RIVAL_DEFS = [
+  {name:'SkyLark Air', color:'#5fd0ff', hub:'NYC'}, {name:'Pacific Crest', color:'#ff7ac8', hub:'LAX'},
+  {name:'EuroWing', color:'#b48cff', hub:'LON'}, {name:'Lotus Air', color:'#ffa94d', hub:'SIN'}
+];
+function newGame(name, hub, diff){
+  const cash = {easy:50e6, normal:30e6, hard:15e6}[diff];
+  G = {v:1, name, hub, diff, day:0, cash, debt:0, rep:55, fuel:1, econ:1, econDays:0, boom:{}, strike:{}, nextPlane:101,
+       fleet:[], routes:{}, gates:{[hub]:4}, hubs:{[hub]:true}, missions:{}, history:[], news:[], last:null, totals:{pax:0},
+       best:{pax:0, conn:0, profit:-1e12}, broke:0, won:false, ended:false};
+  addPlane('rj', true); addPlane('rj', true);
+  G.rivals = RIVAL_DEFS.filter(r=>r.hub !== hub).slice(0,3).map(r=>({...r, routes:{}, pax:0, value:400e6 + Math.random()*200e6}));
+  G.rivals.forEach(r=>{
+    const dests = CITIES.filter(c=>c.id !== r.hub && dist(r.hub, c.id) < 12000).map(c=>({id:c.id, v:baseDemand(r.hub, c.id)})).sort((a,b)=>b.v-a.v).slice(0, 9);
+    dests.forEach(d=>{ r.routes[key(r.hub, d.id)] = {flights:Math.round(rnd(3, 7)), price:refPrice(dist(r.hub, d.id))*rnd(0.92, 1.08)}; });
+  });
+  news('🎉 ' + name + ' is born! Two Regional Jets are waiting at ' + CITY[hub].name + '. Open your first route.');
+  simDay(true);
+}
+function addPlane(type, owned){
+  const p = {id:G.nextPlane++, type, owned, bought:G.day, route:null, arrive:G.day};
+  p.name = G.name.split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase() + '-' + p.id;
+  G.fleet.push(p); return p;
+}
+const leaseLimit = () => 6 + 2*G.fleet.filter(p=>p.owned).length;
+const ready = p => !(p.arrive > G.day);
+function planeValue(p){ return TYPE[p.type].price * Math.pow(0.94, (G.day - p.bought)/365); }
+function news(t){ G.news.unshift({day:G.day, t}); G.news.length = Math.min(G.news.length, 80); }
+let toastT = 0;
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>e.classList.remove('show'), 3500); }
+
+// ---------------- Daily simulation ----------------
+function seasonal(a, b){
+  const m = dateOf(G.day).getUTCMonth();
+  const s = (m >= 5 && m <= 7) ? 0.15 : (m === 11 ? 0.2 : (m === 0 || m === 1 ? -0.08 : 0));
+  const t = (CITY[a].tour + CITY[b].tour)/2;
+  const boom = 1 + ((G.boom[CITY[a].cont] || 0) + (G.boom[CITY[b].cont] || 0))/2;
+  return (1 + s * (t - 0.6)) * boom;
+}
+function marketShare(rkey, yourFlights, yourPrice){
+  const [a,b] = rkey.split('-'), pref = refPrice(dist(a,b)), repF = 0.6 + G.rep/125;
+  const parts = [];
+  if (yourFlights > 0) parts.push({who:'you', attr:Math.pow(yourFlights, 0.7) * Math.pow(pref/yourPrice, 1.6) * repF, price:yourPrice});
+  G.rivals.forEach(r=>{ const x = r.routes[rkey]; if (x) parts.push({who:r.name, attr:Math.pow(x.flights, 0.7) * Math.pow(pref/x.price, 1.6) * 1.0, price:x.price, r}); });
+  const tot = parts.reduce((s,p)=>s+p.attr, 0) || 1;
+  parts.forEach(p=>p.share = p.attr/tot);
+  const avgPrice = parts.length ? parts.reduce((s,p)=>s + p.price*p.share, 0) : pref;
+  const D = baseDemand(a,b) * G.econ * seasonal(a,b) * clamp(Math.pow(pref/avgPrice, 1.1), 0.3, 2.2);
+  return {parts, D, pref};
+}
+function simDay(quiet){
+  const day = {revenue:0, ops:0, fees:0, leases:0, gates:0, hubs:0, interest:0, overhead:0, pax:0, conn:0, routes:{}, cities:{}};
+  // capacity of each of your routes
+  const R = {};
+  Object.keys(G.routes).forEach(k=>{
+    const [a,b] = k.split('-'), d = dist(a,b), planes = G.fleet.filter(p=>p.route === k && ready(p));
+    let cap = 0, flights = 0, hours = 0, opCost = 0, feeCost = 0;
+    planes.forEach(p=>{ const t = TYPE[p.type], tr = tripsPerDay(t, d); cap += t.seats*tr; flights += tr; hours += tr*2*blockHours(t, d);
+      opCost += tr*2*blockHours(t, d) * t.hourly * COST_MULT * (0.55 + 0.45*G.fuel); feeCost += tr * t.seats * 6 * (feeFactor(a) + feeFactor(b)); });
+    R[k] = {a, b, d, planes, cap, flights, hours, opCost, feeCost};
+  });
+  // gate congestion at each airport
+  const deps = {};
+  Object.values(R).forEach(r=>{ deps[r.a] = (deps[r.a] || 0) + r.flights; deps[r.b] = (deps[r.b] || 0) + r.flights; });
+  const cong = {};
+  Object.keys(deps).forEach(c=>{
+    const capF = (G.gates[c] || 0) * GATE_FLIGHTS * (G.hubs[c] ? 1.5 : 1) * (G.strike[c] ? 0.5 : 1);
+    cong[c] = deps[c] > 0 ? clamp(capF / deps[c], 0, 1) : 1;
+    day.cities[c] = {deps:deps[c], cap:capF, cong:cong[c]};
+  });
+  // local passengers on each route
+  Object.entries(R).forEach(([k,r])=>{
+    const rt = G.routes[k], eff = Math.min(cong[r.a] ?? 1, cong[r.b] ?? 1);
+    const capEff = r.cap * eff, flightsEff = r.flights * eff;
+    const m = marketShare(k, flightsEff, rt.price);
+    const you = m.parts.find(p=>p.who === 'you'), share = you ? you.share : 0;
+    const demand = m.D * share, carried = Math.min(demand, capEff);
+    r.eff = eff; r.capEff = capEff; r.market = m.D; r.share = share; r.demand = demand; r.carried = carried; r.left = capEff - carried; r.conn = 0; r.connRev = 0;
+    r.rivals = m.parts.filter(p=>p.who !== 'you').map(p=>({name:p.who, share:p.share, price:p.price, flights:p.r.routes[k].flights, color:p.r.color}));
+    r.pref = m.pref;
+  });
+  // connecting passengers through your hubs (A → hub → B), using seats left over after local passengers
+  const flows = [];
+  Object.keys(G.hubs).filter(h=>G.hubs[h]).forEach(h=>{
+    const spokes = Object.values(R).filter(r=>(r.a === h || r.b === h) && r.capEff > 0).map(r=>({r, o:r.a === h ? r.b : r.a}));
+    for (let i=0;i<spokes.length;i++) for (let j=i+1;j<spokes.length;j++){
+      const A = spokes[i].o, B = spokes[j].o;
+      if (G.routes[key(A,B)]) continue;
+      const detour = (dist(A,h) + dist(h,B)) / dist(A,B);
+      if (detour > 1.8) continue;
+      flows.push({r1:spokes[i].r, r2:spokes[j].r, want:baseDemand(A,B) * 0.5 * G.econ / detour});
+    }
+  });
+  flows.sort((x,y)=>y.want - x.want).forEach(f=>{
+    const c = Math.max(0, Math.min(f.want, f.r1.left, f.r2.left));
+    f.r1.left -= c; f.r2.left -= c; f.r1.conn += c; f.r2.conn += c;
+    const fare1 = 0.6*G.routes[key(f.r1.a, f.r1.b)].price, fare2 = 0.6*G.routes[key(f.r2.a, f.r2.b)].price;
+    f.r1.connRev += c*fare1; f.r2.connRev += c*fare2; day.conn += c*2;
+  });
+  // money for each route
+  Object.entries(R).forEach(([k,r])=>{
+    const rt = G.routes[k];
+    const revenue = 2*(r.carried*rt.price + r.connRev), ops = r.opCost*r.eff, fees = r.feeCost*r.eff;
+    const leases = r.planes.filter(p=>!p.owned).reduce((s,p)=>s + leasePerDay(TYPE[p.type]), 0);
+    const st = {market:r.market*2, demand:r.demand*2, carried:r.carried*2, conn:r.conn*2, spill:Math.max(0, r.demand - r.carried)*2, cap:r.capEff*2,
+                lf:r.capEff > 0 ? (r.carried + r.conn)/r.capEff : 0, share:r.share, flights:r.flights*r.eff*2, eff:r.eff, revenue, ops, fees, leases,
+                profit:revenue - ops - fees - leases, rivals:r.rivals, pref:r.pref, planes:r.planes.length};
+    day.routes[k] = st;
+    day.revenue += revenue; day.ops += ops; day.fees += fees; day.pax += (r.carried + r.conn)*2;
+  });
+  G.fleet.forEach(p=>{ if (!p.owned && ready(p)) day.leases += leasePerDay(TYPE[p.type]); });
+  Object.keys(G.gates).forEach(c=>day.gates += G.gates[c]*gateRent(c));
+  Object.keys(G.hubs).forEach(c=>{ if (G.hubs[c] && c !== G.hub) day.hubs += HUB_RENT; });
+  day.interest = G.debt * 0.07/365;
+  day.overhead = 15000 + 2000*G.fleet.length + 1000*Object.keys(G.routes).length;
+  day.cost = day.ops + day.fees + day.leases + day.gates + day.hubs + day.interest + day.overhead;
+  day.profit = day.revenue - day.cost;
+  G.last = day;
+  if (quiet) return;
+  G.cash += day.profit;
+  G.totals.pax += day.pax;
+  G.best.pax = Math.max(G.best.pax, day.pax); G.best.conn = Math.max(G.best.conn, day.conn); G.best.profit = Math.max(G.best.profit, day.profit);
+  // reputation: busy, well-run airlines with fair prices earn a better name
+  const rs = Object.values(day.routes), capT = rs.reduce((s,r)=>s+r.cap, 0) || 1;
+  const lf = rs.reduce((s,r)=>s + r.lf*r.cap, 0)/capT, congShare = rs.reduce((s,r)=>s + (1-r.eff)*r.cap, 0)/capT;
+  const priceIdx = rs.reduce((s,r)=>s + (G.routes ? 1 : 0), 0) ? rs.reduce((s,r,i)=>s + (Object.values(G.routes)[i].price / r.pref)*r.cap, 0)/capT : 1;
+  const target = clamp(50 + 25*clamp((lf - 0.4)/0.5, 0, 1) - 45*congShare - 30*clamp(priceIdx - 1.1, 0, 1) + 10*clamp(1 - priceIdx, 0, 0.3)/0.3 + Math.min(10, Object.keys(G.routes).length*0.5), 5, 98);
+  G.rep += (target - G.rep) * 0.02;
+  // rivals carry passengers too (for the rankings)
+  G.rivals.forEach(r=>{
+    let pax = 0;
+    Object.entries(r.routes).forEach(([k,x])=>{
+      const mine = day.routes[k], m = marketShare(k, mine ? mine.flights/2 : 0, G.routes[k] ? G.routes[k].price : 1);
+      const me = m.parts.find(p=>p.r === r);
+      x.pax = Math.min(m.D*me.share, x.flights*200)*2; x.share = me.share; pax += x.pax;
+    });
+    r.pax = pax; r.value += pax*0.9 + rnd(-20000, 60000);
+  });
+  G.day++;
+  G.fleet.forEach(p=>{ if (p.arrive === G.day && p.bought !== G.day){ news('🛬 ' + p.name + ' (' + TYPE[p.type].name + ') was delivered' + (p.route ? ' and started flying ' + p.route.replace('-', '–') : ' and is waiting for a route') + '.'); } });
+  G.history.push({day:G.day, cash:G.cash, profit:day.profit, value:companyValue()}); if (G.history.length > 400) G.history.shift();
+  ['strike','boom'].forEach(o=>Object.keys(G[o]).forEach(c=>{ if (o === 'strike'){ if (--G.strike[c] <= 0) delete G.strike[c]; } }));
+  if (G.econDays > 0 && --G.econDays === 0){ G.econ = 1; news('📈 The economy is back to normal.'); }
+  G.fuel += (1 - G.fuel) * 0.015;
+  if (G.day % 30 === 0) monthly();
+  if (G.day % 91 === 0) quarterly();
+  checkMissions();
+  checkBroke();
+}
+function companyValue(){
+  const planes = G.fleet.filter(p=>p.owned).reduce((s,p)=>s + planeValue(p), 0);
+  const gates = Object.keys(G.gates).reduce((s,c)=>s + G.gates[c]*gatePrice(c)*0.5, 0);
+  const hubs = Object.keys(G.hubs).filter(c=>G.hubs[c] && c !== G.hub).reduce((s,c)=>s + hubPrice(c)*0.5, 0);
+  const earnings = G.last ? Math.max(0, avgProfit(90)) * 365 : 0;      // investors also pay for a year of profits
+  return G.cash - G.debt + planes + gates + hubs + earnings;
+}
+function avgProfit(n){ const h = G.history.slice(-n); return h.length ? h.reduce((s,x)=>s + x.profit, 0)/h.length : 0; }
+const loanLimit = () => Math.max(20e6, (companyValue() + G.debt) * 0.5);
+
+// ---------------- Monthly: rivals react, random events ----------------
+function monthly(){
+  const aggr = G.diff === 'hard' ? 1.5 : G.diff === 'easy' ? 0.5 : 1;
+  G.rivals.forEach(r=>{
+    Object.entries(r.routes).forEach(([k,x])=>{
+      const pref = refPrice(dist(...k.split('-'))), mine = G.last.routes[k];
+      if (mine && mine.share > x.share && Math.random() < 0.7*aggr){
+        x.price = Math.max(pref*0.72, x.price*0.94);
+        if (Math.random() < 0.3) news('⚔️ ' + r.name + ' cut prices on ' + k.replace('-', '–') + ' to fight you.');
+      } else if (x.share > 0.7) x.price = Math.min(pref*1.2, x.price*1.02);
+      if (x.pax >= x.flights*200*2*0.9 && Math.random() < 0.5) x.flights++;
+    });
+    if (Math.random() < 0.35*aggr && Object.keys(r.routes).length < 24){
+      let target = null;
+      const mine = Object.entries(G.last.routes).filter(([k,s])=>s.lf > 0.85 && s.profit > 0 && k.split('-').includes(r.hub) && !r.routes[k]);
+      if (mine.length && Math.random() < 0.5) target = mine[0][0];
+      else {
+        const opts = CITIES.filter(c=>c.id !== r.hub && !r.routes[key(r.hub, c.id)] && dist(r.hub, c.id) < 12800).map(c=>({k:key(r.hub, c.id), v:baseDemand(r.hub, c.id)})).sort((a,b)=>b.v - a.v);
+        if (opts.length) target = opts[Math.floor(Math.random()*Math.min(4, opts.length))].k;
+      }
+      if (target){ r.routes[target] = {flights:3, price:refPrice(dist(...target.split('-')))*rnd(0.9, 1.05)};
+        news('🛫 ' + r.name + ' opened a new route: ' + target.replace('-', '–') + (G.routes[target] ? ' (your route!)' : '') + '.'); }
+    }
+  });
+  // random events
+  const roll = Math.random();
+  if (roll < 0.08){ G.fuel = Math.min(1.8, G.fuel*rnd(1.25, 1.45)); news('⛽ Fuel prices jumped! Flying costs more for a while.'); toast('⛽ Fuel prices jumped!'); }
+  else if (roll < 0.22){ const c = pick(Object.keys(CONT_NAMES)); G.boom[c] = 0.4; G.boom._until = G.day + 60; news('🏖️ Travel boom in ' + CONT_NAMES[c] + '! Demand is up 40% there for two months.'); }
+  else if (roll < 0.28){ const cs = Object.keys(G.gates); const c = pick(cs); G.strike[c] = 10; news('🪧 Ground crew strike at ' + CITY[c].name + ': gates there handle half as many flights for 10 days.'); toast('🪧 Strike at ' + CITY[c].name + '!'); }
+  else if (roll < 0.33 && G.econDays === 0){ G.econ = 0.85; G.econDays = 90; news('📉 Recession! Fewer people are flying for 3 months.'); }
+  else if (roll < 0.38 && G.econDays === 0){ G.econ = 1.15; G.econDays = 90; news('📈 Economic boom! More people are flying for 3 months.'); }
+  if (G.boom._until && G.day >= G.boom._until) G.boom = {};
+  TYPES.forEach(t=>{ if (t.year === yearOf(G.day) && dateOf(G.day).getUTCMonth() === 0 && !G['ann_' + t.id]){ G['ann_' + t.id] = 1; news('🆕 New plane on the market: ' + t.name + '!'); toast('🆕 New plane: ' + t.name); } });
+  save();
+}
+function quarterly(){
+  const h = G.history.slice(-91), p = h.reduce((s,x)=>s + x.profit, 0);
+  news('📊 Quarter report: ' + (p >= 0 ? 'profit ' : 'loss ') + money(Math.abs(p)) + ', company value ' + money(companyValue()) + '.');
+}
+function checkBroke(){
+  if (G.cash < 0 && G.cash + Math.max(0, loanLimit() - G.debt) < 0) G.broke++; else G.broke = 0;
+  if (G.cash < 0 && G.broke === 1) toast('⚠️ You are out of money and can\'t borrow more. Fix it within 30 days!');
+  if (G.broke >= 30 && !G.ended){ G.ended = true; endScreen(false); }
+  if (G.day >= 14*365 && !G.ended){ G.ended = true; endScreen(null); }
+}
+
+// ---------------- Missions ----------------
+const MISSIONS = [
+  {id:'m1', name:'First routes', desc:'Operate 3 routes.', reward:3e6, prog:()=>[Object.keys(G.routes).length, 3]},
+  {id:'m2', name:'Packed planes', desc:'Carry 5,000 passengers in one day.', reward:5e6, prog:()=>[G.best.pax, 5000]},
+  {id:'m3', name:'Coast to coast', desc:'Fly to both New York and Los Angeles.', reward:6e6, prog:()=>[['NYC','LAX'].filter(c=>servedCities().has(c)).length, 2]},
+  {id:'m4', name:'Hub and spoke', desc:'Carry 1,000 connecting passengers in one day. They change planes at your hub when two of your routes meet there and leave seats free.', reward:10e6, prog:()=>[G.best.conn, 1000]},
+  {id:'m5', name:'Go international', desc:'Serve cities on 3 continents.', reward:15e6, prog:()=>[servedConts().size, 3]},
+  {id:'m5b', name:'Second hub', desc:'Build a second hub (buy 4 gates in a big city, then click Build hub).', reward:20e6, prog:()=>[Object.values(G.hubs).filter(Boolean).length, 2]},
+  {id:'m6', name:'Price warrior', desc:'Win more than half the passengers on 4 routes that a rival also flies.', reward:20e6, prog:()=>[Object.values(G.last.routes).filter(r=>r.rivals.length && r.share > 0.5).length, 4]},
+  {id:'m7', name:'Profit machine', desc:'Make $2M profit in a single day.', reward:25e6, prog:()=>[Math.max(0, G.best.profit), 2e6], money:true},
+  {id:'m8', name:'Global giant', desc:'Serve all 6 continents.', reward:50e6, prog:()=>[servedConts().size, 6]},
+  {id:'m9', name:'Number one', desc:'Carry more passengers per day than every rival.', reward:100e6, prog:()=>[G.last.pax, Math.max(...G.rivals.map(r=>r.pax)) + 1]},
+  {id:'m10', name:'Sky Tycoon', desc:'Grow your company value to $5 billion. You win!', reward:0, prog:()=>[companyValue(), 5e9], money:true}
+];
+function servedCities(){ const s = new Set(); Object.keys(G.routes).forEach(k=>{ if (G.fleet.some(p=>p.route === k)) k.split('-').forEach(c=>s.add(c)); }); return s; }
+function servedConts(){ return new Set([...servedCities()].map(c=>CITY[c].cont)); }
+function currentMission(){ return MISSIONS.find(m=>!G.missions[m.id]); }
+function checkMissions(){
+  MISSIONS.forEach(m=>{
+    if (G.missions[m.id]) return;
+    const [v, t] = m.prog();
+    if (v >= t){
+      G.missions[m.id] = G.day; G.cash += m.reward; G.rep = Math.min(100, G.rep + 3);
+      news('🏆 Mission complete: ' + m.name + (m.reward ? ' (+' + money(m.reward) + ')' : '') + '!');
+      toast('🏆 ' + m.name + ' complete!' + (m.reward ? ' +' + money(m.reward) : ''));
+      if (m.id === 'm10' && !G.won){ G.won = true; endScreen(true); }
+    }
+  });
+}
+
+// ---------------- Player actions ----------------
+function openRoute(a, b){
+  const k = key(a,b);
+  if (G.routes[k]) return k;
+  if (!canOpen(a, b)){ toast('Every route must start or end at one of your hubs.'); return null; }
+  const need = [a,b].filter(c=>!(G.gates[c] > 0)), cost = ROUTE_OPEN + need.reduce((s,c)=>s + gatePrice(c), 0);
+  if (G.cash < cost){ toast('Not enough cash: you need ' + money(cost)); return null; }
+  need.forEach(c=>{ G.gates[c] = 1; if (G.hubs[c] === undefined) G.hubs[c] = false; });
+  G.cash -= cost;
+  G.routes[k] = {price:Math.round(refPrice(dist(a,b))), opened:G.day};
+  news('🛫 Opened ' + CITY[a].name + ' – ' + CITY[b].name + (need.length ? ' (bought a gate in ' + need.map(c=>CITY[c].name).join(' and ') + ')' : '') + '.');
+  simDay(true); return k;
+}
+function closeRoute(k){ G.fleet.forEach(p=>{ if (p.route === k) p.route = null; }); delete G.routes[k]; news('Closed route ' + k.replace('-', '–') + '. Its planes are now idle.'); simDay(true); }
+function buyGate(c){ const cost = gatePrice(c); if (G.cash < cost) return toast('Not enough cash: ' + money(cost)); G.cash -= cost; G.gates[c] = (G.gates[c] || 0) + 1; if (G.hubs[c] === undefined) G.hubs[c] = false; simDay(true); toast('New gate at ' + CITY[c].name); }
+function buildHub(c){ const cost = hubPrice(c); if (G.cash < cost) return toast('Not enough cash: ' + money(cost)); if ((G.gates[c] || 0) < 4) return toast('You need at least 4 gates there first.'); G.cash -= cost; G.hubs[c] = true; news('🏢 ' + CITY[c].name + ' is now one of your hubs! You can open routes from it, and passengers can change planes there.'); toast('🏢 New hub: ' + CITY[c].name); simDay(true); }
+function acquire(type, owned, route){
+  const t = TYPE[type];
+  if (owned && G.cash < t.price) return toast('Not enough cash: ' + money(t.price) + '. Try leasing or a loan.');
+  if (!owned && G.fleet.filter(p=>!p.owned).length >= leaseLimit()) return toast('Leasing companies will only lease you ' + leaseLimit() + ' planes (6 plus 2 for every plane you own). Buy a plane to lease more.');
+  if (!owned && G.cash < leasePerDay(t)*60) return toast('You need ' + money(leasePerDay(t)*60) + ' for the lease deposit.');
+  G.cash -= owned ? t.price : leasePerDay(t)*60;
+  const p = addPlane(type, owned);
+  p.arrive = G.day + (owned ? BUY_DAYS : LEASE_DAYS);
+  if (route) p.route = route;
+  news((owned ? '🛒 Ordered ' : '📝 Leased ') + 'a ' + t.name + ' (' + p.name + ')' + (route ? ' for ' + route.replace('-', '–') : '') + '. It arrives in ' + (p.arrive - G.day) + ' days.');
+  toast('✈️ ' + t.name + ' arrives in ' + (p.arrive - G.day) + ' days');
+  simDay(true); return p;
+}
+function sellPlane(p){
+  if (p.owned){ const v = planeValue(p)*0.85; G.cash += v; news('Sold ' + p.name + ' for ' + money(v) + '.'); }
+  else { G.cash -= leasePerDay(TYPE[p.type])*30; news('Returned leased ' + p.name + ' (30-day fee).'); }
+  G.fleet = G.fleet.filter(x=>x !== p); simDay(true);
+}
+function canFly(p, k){ return dist(...k.split('-')) <= TYPE[p.type].range; }
+function movePlane(p, k){ p.route = k || null; simDay(true); }
+
+// ---------------- Advisor: what needs attention ----------------
+function advice(){
+  const out = [], L = G.last;
+  const idle = G.fleet.filter(p=>!p.route && ready(p));
+  if (idle.length) out.push({lvl:2, ic:'🛬', t:'<b>' + idle.length + ' plane' + (idle.length > 1 ? 's are' : ' is') + ' sitting idle</b> and costing money. Put ' + (idle.length > 1 ? 'them' : 'it') + ' on a route.', acts:[['Go to fleet', ()=>setTab('fleet')]]});
+  Object.entries(L.cities).forEach(([c,s])=>{ if (s.cong < 0.98) out.push({lvl:3, ic:'🚧', t:'<b>Gate jam at ' + CITY[c].name + ':</b> ' + num(s.deps) + ' departures/day but gates only handle ' + num(s.cap) + '. Flights are being cancelled and your reputation is suffering.', acts:[['Buy gate ' + money(gatePrice(c)), ()=>buyGate(c)], ['View', ()=>selectCity(c)]]}); });
+  Object.entries(L.routes).forEach(([k,r])=>{
+    const nm = k.replace('-', '–');
+    if (r.planes === 0) out.push({lvl:2, ic:'⚠️', t:'<b>' + nm + '</b> has no planes.', acts:[['Fix', ()=>selectRoute(k)]]});
+    else if (r.spill > 50 && r.lf > 0.93) out.push({lvl:2, ic:'🔴', t:'<b>' + nm + ' is overflowing:</b> ' + num(r.spill) + ' people/day can\'t get a seat. Add a plane, use a bigger one, or raise the price.', acts:[['Open route', ()=>selectRoute(k)]], v:r.spill});
+    else if (r.lf < 0.5) out.push({lvl:1, ic:'🔵', t:'<b>' + nm + ' is only ' + pct(r.lf) + ' full.</b> Move a plane away, swap in a smaller one, or lower the price.', acts:[['Open route', ()=>selectRoute(k)]]});
+    if (r.profit < 0 && r.planes > 0) out.push({lvl:2, ic:'💸', t:'<b>' + nm + ' loses ' + money(-r.profit) + '/day.</b>', acts:[['Open route', ()=>selectRoute(k)]]});
+    r.rivals.forEach(rv=>{ if (rv.price < r.pref*0.85 && r.share < 0.5) out.push({lvl:1, ic:'⚔️', t:'<b>' + rv.name + '</b> is undercutting you on ' + nm + ' at ' + money(rv.price) + '.', acts:[['Open route', ()=>selectRoute(k)]]}); });
+  });
+  if (G.cash < 0) out.push({lvl:3, ic:'🆘', t:'<b>You are in the red.</b> Take a loan, sell idle planes, or close money-losing routes.', acts:[['Finance', ()=>setTab('fin')]]});
+  opportunities(3).forEach(o=>out.push({lvl:0, ic:'💡', t:'<b>Opportunity: ' + CITY[o.a].name + ' – ' + CITY[o.b].name + '.</b> About ' + num(o.pax) + ' passengers/day, ' + (o.rivals ? o.rivals + ' rival' + (o.rivals > 1 ? 's' : '') : 'no competition') + ', ' + num(o.d) + ' km. ' + (o.idle ? 'Your idle ' + o.t.name + ' could make about ' : 'A leased ' + o.t.name + ' could make about ') + money(o.v) + '/day.', acts:[[o.idle ? 'Open & send idle plane' : 'Open route', ()=>{ const k = openRoute(o.a, o.b); if (!k) return; if (o.idle){ const p = G.fleet.find(p=>!p.route && ready(p) && p.type === o.t.id); if (p) movePlane(p, k); } selectRoute(k); }]]}));
+  return out.sort((x,y)=>y.lvl - x.lvl || (y.v || 0) - (x.v || 0));
+}
+function opportunities(n){
+  const mine = Object.keys(G.hubs).filter(c=>G.hubs[c]), list = [], budget = Math.max(0, G.cash - 2e6);
+  const idleTypes = [...new Set(G.fleet.filter(p=>!p.route && ready(p)).map(p=>p.type))].map(id=>TYPE[id]);
+  mine.forEach(a=>CITIES.forEach(c=>{
+    if (c.id === a || G.routes[key(a, c.id)]) return;
+    const d = dist(a, c.id); if (d > 12800) return;
+    const rivals = G.rivals.filter(r=>r.routes[key(a, c.id)]).length, pax = baseDemand(a, c.id)*2/(1 + rivals);
+    let best = null;
+    idleTypes.forEach(t=>{ if (t.range < d) return; const p = estPlane(a, c.id, t, pax/2, refPrice(d)) + leasePerDay(t); if (!best || p > best.p) best = {t, p, idle:true}; });
+    TYPES.forEach(t=>{ if (t.year > yearOf(G.day) || t.range < d || leasePerDay(t)*60 > budget) return; const p = estPlane(a, c.id, t, pax/2, refPrice(d)); if (!best || p > best.p*1.4) best = {t, p}; });
+    if (best && best.p > 0) list.push({a, b:c.id, d, pax, rivals, t:best.t, idle:!!best.idle, v:best.p});
+  }));
+  const seen = new Set();
+  return list.sort((x,y)=>y.v - x.v).filter(o=>{ const k = key(o.a, o.b); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, n);
+}
+
+// ---------------- Map ----------------
+const cv = $('map'), cx = cv.getContext('2d');
+const view = {lon0:-20, lat0:20, s:3};
+let W = 0, H = 0, sel = {kind:null}, showRivals = true, showDemand = true, hover = null;
+function resize(){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+}
+function fit(){ view.s = Math.max(1.2, Math.min(W/340, H/150)); view.lon0 = 5; view.lat0 = 12; }
+const P = (lat, lon) => [W/2 + (lon - view.lon0)*view.s, H/2 - (lat - view.lat0)*view.s];
+function routeColor(st){
+  if (!st || st.planes === 0) return '#7f8ea3';
+  if (st.profit < 0) return '#ffa94d';
+  if (st.spill > 50 && st.lf > 0.93) return '#ff5d5d';
+  if (st.lf < 0.55) return '#5fa8ff';
+  return '#3ddc84';
+}
+let animT = 0;
+function draw(){
+  cx.fillStyle = '#0b1d33'; cx.fillRect(0, 0, W, H);
+  cx.strokeStyle = 'rgba(120,160,210,.07)'; cx.lineWidth = 1;
+  for (let lon=-180; lon<=180; lon+=30){ const [x] = P(0, lon); cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
+  for (let lat=-60; lat<=80; lat+=20){ const [,y] = P(lat, 0); cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+  cx.fillStyle = '#17324f'; cx.strokeStyle = '#21456b';
+  LAND.forEach(poly=>{ cx.beginPath(); poly.forEach(([lon,lat],i)=>{ const [x,y] = P(lat, lon); i ? cx.lineTo(x,y) : cx.moveTo(x,y); }); cx.closePath(); cx.fill(); cx.stroke(); });
+  if (!G) return;
+  // rival routes
+  if (showRivals) G.rivals.forEach(r=>{ cx.strokeStyle = r.color + '55'; cx.lineWidth = 1; Object.keys(r.routes).forEach(k=>{ const [a,b] = k.split('-'); line(a, b); }); });
+  // unserved demand from the selected city
+  if (showDemand && sel.kind === 'city'){
+    const a = sel.id;
+    CITIES.filter(c=>c.id !== a && !G.routes[key(a, c.id)]).map(c=>({c, v:baseDemand(a, c.id)})).sort((x,y)=>y.v - x.v).slice(0, 8).forEach(o=>{
+      cx.setLineDash([4, 5]); cx.strokeStyle = 'rgba(255,255,255,.45)'; cx.lineWidth = clamp(o.v/250, 0.8, 5); line(a, o.c.id); cx.setLineDash([]);
+      const [x1,y1] = P(CITY[a].lat, CITY[a].lon), [x2,y2] = P(o.c.lat, o.c.lon);
+      cx.fillStyle = '#cfe3ff'; cx.font = '600 11px Inter'; cx.fillText(num(o.v*2) + '/day', x1 + (x2-x1)*0.72 + 4, y1 + (y2-y1)*0.72 - 4);
+    });
+  }
+  // your routes
+  Object.keys(G.routes).forEach(k=>{
+    const [a,b] = k.split('-'), st = G.last && G.last.routes[k];
+    cx.strokeStyle = routeColor(st); cx.lineWidth = 1.5 + clamp((st ? st.cap : 0)/800, 0, 5) + (sel.kind === 'route' && sel.id === k ? 2 : 0);
+    if (st && st.planes === 0) cx.setLineDash([6, 6]);
+    line(a, b); cx.setLineDash([]);
+    // little planes flying along the route
+    const planes = G.fleet.filter(p=>p.route === k && ready(p));
+    planes.forEach((p,i)=>{
+      const t = TYPE[p.type], period = 2*(blockHours(t, dist(a,b)) + 0.75)/18;
+      let f = ((animT + i*0.37 + p.id*0.13) / period) % 1; let from = a, to = b; if (f > 0.5){ f -= 0.5; from = b; to = a; } f = clamp(f*2, 0, 1);
+      const [x1,y1] = P(CITY[from].lat, CITY[from].lon), [x2,y2] = P(CITY[to].lat, CITY[to].lon);
+      const x = x1 + (x2-x1)*f, y = y1 + (y2-y1)*f, ang = Math.atan2(y2-y1, x2-x1);
+      cx.save(); cx.translate(x, y); cx.rotate(ang); cx.fillStyle = '#ffffff';
+      cx.beginPath(); cx.moveTo(6, 0); cx.lineTo(-4, -3.5); cx.lineTo(-2, 0); cx.lineTo(-4, 3.5); cx.closePath(); cx.fill(); cx.restore();
+    });
+  });
+  // cities
+  CITIES.forEach(c=>{
+    const [x,y] = P(c.lat, c.lon), r = 2.5 + Math.sqrt(c.pop)*0.9, mine = G.gates[c.id] > 0, cs = G.last && G.last.cities[c.id];
+    if (mine){ cx.strokeStyle = cs && cs.cong < 0.98 ? '#ff5d5d' : '#ffc94d'; cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y, r + 4, 0, Math.PI*2); cx.stroke();
+      if (G.hubs[c.id]){ cx.beginPath(); cx.arc(x, y, r + 8, 0, Math.PI*2); cx.stroke(); } }
+    G.rivals.forEach(rv=>{ if (rv.hub === c.id){ cx.strokeStyle = rv.color; cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y, r + 4, 0, Math.PI*2); cx.stroke(); } });
+    cx.fillStyle = sel.kind === 'city' && sel.id === c.id ? '#ffc94d' : (hover === c.id ? '#ffffff' : '#dbe7f5');
+    cx.beginPath(); cx.arc(x, y, r, 0, Math.PI*2); cx.fill();
+    if (view.s > 2.4 || c.pop > 9 || mine){ cx.fillStyle = mine ? '#ffe7a3' : '#9fb6d1'; cx.font = (mine ? '700 ' : '500 ') + '11px Inter'; cx.fillText(c.name, x + r + 4, y + 4); }
+  });
+}
+function line(a, b){ const A = CITY[a], B = CITY[b], [x1,y1] = P(A.lat, A.lon), [x2,y2] = P(B.lat, B.lon); cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); }
+function hitCity(mx, my){ let best = null, bd = 14; CITIES.forEach(c=>{ const [x,y] = P(c.lat, c.lon), d = Math.hypot(mx-x, my-y); if (d < bd){ bd = d; best = c.id; } }); return best; }
+function hitRoute(mx, my){
+  let best = null, bd = 7;
+  Object.keys(G.routes).forEach(k=>{
+    const [a,b] = k.split('-'), [x1,y1] = P(CITY[a].lat, CITY[a].lon), [x2,y2] = P(CITY[b].lat, CITY[b].lon);
+    const dx = x2-x1, dy = y2-y1, t = clamp(((mx-x1)*dx + (my-y1)*dy)/(dx*dx + dy*dy), 0, 1), d = Math.hypot(mx - (x1 + t*dx), my - (y1 + t*dy));
+    if (d < bd){ bd = d; best = k; }
+  });
+  return best;
+}
+let drag = null;
+cv.addEventListener('pointerdown', e=>{ drag = {x:e.clientX, y:e.clientY, moved:0}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e=>{
+  const r = cv.getBoundingClientRect();
+  if (drag){ const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy);
+    if (drag.moved > 4){ cv.classList.add('drag'); view.lon0 -= dx/view.s; view.lat0 += dy/view.s; } drag.x = e.clientX; drag.y = e.clientY; return; }
+  if (G) hover = hitCity(e.clientX - r.left, e.clientY - r.top);
+});
+cv.addEventListener('pointerup', e=>{
+  cv.classList.remove('drag');
+  if (drag && drag.moved < 5 && G){
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const c = hitCity(mx, my);
+    if (c) selectCity(c); else { const k = hitRoute(mx, my); if (k) selectRoute(k); }
+  }
+  drag = null;
+});
+cv.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const lon = view.lon0 + (mx - W/2)/view.s, lat = view.lat0 - (my - H/2)/view.s;
+  view.s = clamp(view.s * (e.deltaY < 0 ? 1.15 : 1/1.15), 1, 25);
+  view.lon0 = lon - (mx - W/2)/view.s; view.lat0 = lat + (my - H/2)/view.s;
+}, {passive:false});
+
+// ---------------- Side panel ----------------
+let tab = 'sel';
+function setTab(t){ tab = t; document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.t === t)); renderPanel(true); }
+function selectCity(c){ sel = {kind:'city', id:c}; setTab('sel'); }
+function selectRoute(k){ sel = {kind:'route', id:k}; setTab('sel'); }
+const H_ = (s) => s;   // html strings
+let actions = [];
+function act(fn){ actions.push(fn); return 'data-a="' + (actions.length - 1) + '"'; }
+$('panel').addEventListener('click', e=>{ const b = e.target.closest('[data-a]'); if (b && !b.disabled){ actions[+b.dataset.a](); renderAll(); } });
+$('panel').addEventListener('change', e=>{ const s = e.target.closest('[data-c]'); if (s){ changeHandlers[+s.dataset.c](s.value); renderAll(); } });
+$('panel').addEventListener('input', e=>{ const s = e.target.closest('[data-i]'); if (s) inputHandlers[+s.dataset.i](s.value); });
+let changeHandlers = [], inputHandlers = [];
+function onChange(fn){ changeHandlers.push(fn); return 'data-c="' + (changeHandlers.length - 1) + '"'; }
+function onInput(fn){ inputHandlers.push(fn); return 'data-i="' + (inputHandlers.length - 1) + '"'; }
+
+function renderPanel(force){
+  if (!G) return;
+  const ae = document.activeElement;
+  if (!force && ae && $('panel').contains(ae) && (ae.tagName === 'SELECT' || ae.tagName === 'INPUT')) return;   // don't redraw while you're using a control
+  actions = []; changeHandlers = []; inputHandlers = [];
+  const f = {sel:panelSelected, adv:panelAdvisor, ports:panelPorts, fleet:panelFleet, buy:panelBuy, fin:panelFinance, goals:panelGoals, rivals:panelRivals, news:panelNews}[tab];
+  const scroll = $('panel').scrollTop;
+  $('panel').innerHTML = f();
+  if (tab === 'fin') drawSpark();
+  $('panel').scrollTop = scroll;
+}
+function panelSelected(){
+  if (sel.kind === 'route' && G.routes[sel.id]) return panelRoute(sel.id);
+  if (sel.kind === 'city') return panelCity(sel.id);
+  return '<div class="tip">👉 Click a city on the map to see how many people want to fly from it, and where. Click one of your route lines to manage it.</div>' +
+    '<h2>' + G.name + '</h2><div class="sub">Home hub: ' + CITY[G.hub].name + '</div>' +
+    '<button class="btn gold" ' + act(()=>selectCity(G.hub)) + '>Open ' + CITY[G.hub].name + '</button>' + panelAdvisorShort();
+}
+function panelAdvisorShort(){ const a = advice().slice(0, 4); return a.length ? '<h3>Needs attention</h3>' + a.map(alertHtml).join('') : ''; }
+function alertHtml(x){ return '<div class="alert"><div class="ic">' + x.ic + '</div><div class="grow">' + x.t + '<div class="acts">' + x.acts.map(([l,fn])=>'<button class="btn" ' + act(fn) + '>' + l + '</button>').join('') + '</div></div></div>'; }
+function panelCity(c){
+  const C = CITY[c], g = G.gates[c] || 0, cs = G.last.cities[c] || {deps:0, cap:g*GATE_FLIGHTS*(G.hubs[c] ? 1.5 : 1), cong:1};
+  let h = '<h2>' + C.name + (G.hubs[c] ? ' <span class="pill gold">HUB</span>' : '') + '</h2><div class="sub">' + CONT_NAMES[C.cont] + ' · ' + C.pop + 'M people · business ' + C.biz.toFixed(1) + ' · tourism ' + C.tour.toFixed(1) + '</div>';
+  const rivalHub = G.rivals.find(r=>r.hub === c); if (rivalHub) h += '<div class="sub">⚔️ Home of <b style="color:' + rivalHub.color + '">' + rivalHub.name + '</b></div>';
+  if (g){
+    const used = cs.cap ? cs.deps/cs.cap : 0;
+    h += '<h3>Your airport</h3><div class="kv"><span>Gates</span><span>' + g + '</span><span>Departures / day</span><span>' + num(cs.deps) + ' of ' + num(cs.cap) + '</span></div>';
+    h += '<div class="pbar" style="margin:6px 0"><i style="width:' + Math.min(100, used*100) + '%;background:' + (used > 1 ? 'var(--red)' : used > 0.85 ? 'var(--orange)' : 'var(--green)') + '"></i></div>';
+    if (cs.cong < 0.98) h += '<div class="sub" style="color:var(--red)">🚧 Too many flights for your gates: ' + pct(1 - cs.cong) + ' of flights here are cancelled.</div>';
+    if (G.strike[c]) h += '<div class="sub" style="color:var(--orange)">🪧 Strike: gates work at half speed for ' + G.strike[c] + ' more days.</div>';
+    h += '<button class="btn" ' + act(()=>buyGate(c)) + '>+ Gate (' + money(gatePrice(c)) + ', ' + money(gateRent(c)) + '/day)</button> ';
+    if (!G.hubs[c]) h += '<button class="btn" ' + act(()=>buildHub(c)) + (g < 4 ? ' disabled' : '') + '>Build hub (' + money(hubPrice(c)) + ')</button><div class="sub" style="margin-top:6px">A hub lets you open routes from this city to anywhere, and passengers can change planes here. Needs 4 gates (you have ' + g + '). Costs ' + money(HUB_RENT) + '/day to run.</div>';
+  } else h += '<div class="tip">You don\'t fly here yet. Opening a route here buys your first gate (' + money(gatePrice(c)) + ').</div>';
+  if (!G.hubs[c]) h += '<div class="tip">🔗 Routes must start or end at one of your hubs (' + Object.keys(G.hubs).filter(x=>G.hubs[x]).map(x=>CITY[x].name).join(', ') + '). From here you can only open routes to a hub. Build a hub here to fly anywhere from ' + C.name + '.</div>';
+  // demand table
+  const rows = CITIES.filter(o=>o.id !== c).map(o=>{ const k = key(c, o.id); return {o, k, d:dist(c, o.id), m:baseDemand(c, o.id)*2, st:G.last.routes[k], rv:G.rivals.filter(r=>r.routes[k]).length}; }).sort((x,y)=>y.m - x.m).slice(0, 16);
+  h += '<h3>Where people want to fly (passengers/day)</h3><table><tr><th>To</th><th class="r">Market</th><th class="r">You carry</th><th></th></tr>';
+  rows.forEach(r=>{
+    let status = '', btn = '';
+    if (r.st){ status = r.st.spill > 50 && r.st.lf > 0.93 ? '<span class="pill red">overflow</span>' : r.st.lf < 0.5 ? '<span class="pill blue">empty seats</span>' : '<span class="pill green">ok</span>'; btn = '<button class="btn" ' + act(()=>selectRoute(r.k)) + '>Manage</button>'; }
+    else if (!canOpen(c, r.o.id)) btn = '<span class="sub">needs hub</span>';
+    else { const can = r.d <= 14500; btn = can ? '<button class="btn gold" ' + act(()=>{ const k = openRoute(c, r.o.id); if (!k) return; const p = G.fleet.filter(p=>!p.route && ready(p) && canFly(p, k)).sort((x,y)=>TYPE[x.type].seats - TYPE[y.type].seats)[0]; if (p){ movePlane(p, k); toast(p.name + ' is now flying ' + CITY[c].name + ' – ' + r.o.name); } selectRoute(k); }) + '>Open</button>' : '<span class="sub">too far</span>'; }
+    h += '<tr><td>' + r.o.name + '<small style="color:var(--mute);display:block">' + num(r.d) + ' km' + (r.rv ? ' · ' + r.rv + ' rival' + (r.rv > 1 ? 's' : '') : '') + '</small></td><td class="r">' + num(r.m) + '</td><td class="r">' + (r.st ? num(r.st.carried + r.st.conn) + status : '-') + '</td><td class="r">' + btn + '</td></tr>';
+  });
+  return h + '</table>';
+}
+function panelRoute(k){
+  const [a,b] = k.split('-'), rt = G.routes[k], st = G.last.routes[k], d = dist(a,b);
+  let h = '<h2>' + CITY[a].name + ' – ' + CITY[b].name + '</h2><div class="sub">' + num(d) + ' km · fair price ' + money(st.pref) + ' · opened ' + dateStr(rt.opened) + '</div>';
+  h += '<h3>Today</h3><div class="kv">' +
+    '<span>People who want to fly (whole market)</span><span>' + num(st.market) + '</span>' +
+    '<span>Your share of them</span><span>' + pct(st.share) + '</span>' +
+    '<span>Seats you offer</span><span>' + num(st.cap) + '</span>' +
+    '<span>Passengers carried</span><span>' + num(st.carried) + (st.conn ? ' + ' + num(st.conn) + ' connecting' : '') + '</span>' +
+    '<span>Turned away (no seat)</span><span class="' + (st.spill > 50 ? 'neg' : '') + '">' + num(st.spill) + '</span>' +
+    '<span>Seats filled</span><span>' + pct(st.lf) + '</span>' +
+    '<span>Flights / day</span><span>' + st.flights.toFixed(1) + (st.eff < 0.99 ? ' <span class="pill red">gate jam</span>' : '') + '</span>' +
+    '<span>Ticket revenue</span><span class="pos">' + money(st.revenue) + '</span>' +
+    '<span>Fuel & crew</span><span>' + money(st.ops) + '</span><span>Airport fees</span><span>' + money(st.fees) + '</span>' + (st.leases ? '<span>Leases</span><span>' + money(st.leases) + '</span>' : '') +
+    '<span>Profit / day</span><span class="' + (st.profit >= 0 ? 'pos' : 'neg') + '">' + money(st.profit) + '</span></div>';
+  h += '<h3>Ticket price: <span id="priceLbl">' + money(rt.price) + '</span> (' + pct(rt.price/st.pref) + ' of fair)</h3>' +
+    '<input type="range" min="' + Math.round(st.pref*0.5) + '" max="' + Math.round(st.pref*2) + '" step="1" value="' + rt.price + '" ' + onInput(v=>{ rt.price = +v; $('priceLbl').textContent = money(+v); }) + ' ' + onChange(()=>simDay(true)) + '>' +
+    '<div class="sub">Lower prices win passengers from rivals and grow the market. Higher prices earn more per seat. Overflowing? Try raising the price.</div>';
+  if (st.rivals.length){
+    h += '<h3>Competition</h3><table><tr><th>Airline</th><th class="r">Flights</th><th class="r">Price</th><th class="r">Share</th></tr><tr><td><b>You</b></td><td class="r">' + st.flights.toFixed(1) + '</td><td class="r">' + money(rt.price) + '</td><td class="r">' + pct(st.share) + '</td></tr>';
+    st.rivals.forEach(r=>h += '<tr><td style="color:' + r.color + '">' + r.name + '</td><td class="r">' + (r.flights*2) + '</td><td class="r">' + money(r.price) + '</td><td class="r">' + pct(r.share) + '</td></tr>');
+    h += '</table>';
+  } else h += '<div class="sub" style="margin-top:10px">✅ No competition on this route.</div>';
+  const planes = G.fleet.filter(p=>p.route === k);
+  h += '<h3>Planes on this route (' + planes.length + ')</h3>';
+  planes.forEach(p=>{ const t = TYPE[p.type];
+    h += '<div class="row"><div class="grow"><b>' + p.name + '</b> · ' + t.name + (ready(p) ? '' : ' <span class="pill gray">arrives in ' + (p.arrive - G.day) + 'd</span>') + '<small>' + Math.round(t.seats*tripsPerDay(t, d)*2) + ' seats/day · ' + tripsPerDay(t, d).toFixed(1) + ' round trips</small></div>' +
+      '<select ' + onChange(v=>movePlane(p, v === 'idle' ? null : v)) + '><option value="">Move to…</option><option value="idle">Park (idle)</option>' +
+      Object.keys(G.routes).filter(x=>x !== k && canFly(p, x)).map(x=>'<option value="' + x + '">' + x.replace('-', '–') + '</option>').join('') + '</select></div>'; });
+  const idle = G.fleet.filter(p=>!p.route && canFly(p, k));
+  if (idle.length) h += '<div class="row"><div class="grow">Add an idle plane</div><select ' + onChange(v=>{ const p = G.fleet.find(x=>x.id === +v); if (p) movePlane(p, k); }) + '><option value="">Choose…</option>' + idle.map(p=>'<option value="' + p.id + '">' + p.name + ' · ' + TYPE[p.type].name + '</option>').join('') + '</select></div>';
+  const other = G.fleet.filter(p=>p.route && p.route !== k && canFly(p, k));
+  if (other.length) h += '<div class="row"><div class="grow">Take a plane from another route</div><select ' + onChange(v=>{ const p = G.fleet.find(x=>x.id === +v); if (p) movePlane(p, k); }) + '><option value="">Choose…</option>' + other.map(p=>{ const s = G.last.routes[p.route]; return '<option value="' + p.id + '">' + p.name + ' from ' + p.route.replace('-', '–') + ' (' + pct(s ? s.lf : 0) + ' full)</option>'; }).join('') + '</select></div>';
+  h += '<h3>Get a new plane for this route</h3>';
+  TYPES.filter(t=>t.year <= yearOf(G.day) && t.range >= d).forEach(t=>{
+    const tr = tripsPerDay(t, d), seats = t.seats*tr*2, est = estPlane(a, b, t, Math.max(st.spill/2, 1), rt.price);
+    h += '<div class="row"><div class="grow"><b>' + t.name + '</b><small>+' + num(seats) + ' seats/day · with today\'s ' + num(st.spill) + ' turned-away passengers, about ' + money(est) + '/day if leased</small></div><button class="btn" ' + act(()=>acquire(t.id, true, k)) + '>Buy ' + money(t.price) + '</button><button class="btn" ' + act(()=>acquire(t.id, false, k)) + '>Lease ' + money(leasePerDay(t)) + '/d</button></div>';
+  });
+  if (!TYPES.some(t=>t.year <= yearOf(G.day) && t.range >= d)) h += '<div class="sub">No plane available yet can fly this far.</div>';
+  h += '<h3>Route</h3><button class="btn red" ' + act(()=>{ if (confirmClose === k){ closeRoute(k); sel = {kind:null}; confirmClose = null; } else { confirmClose = k; toast('Click "Close route" again to confirm'); } }) + '>Close route</button>';
+  return h;
+}
+let confirmClose = null;
+function panelAdvisor(){
+  const a = advice();
+  return '<h2>Advisor</h2><div class="sub">What needs your attention right now, most urgent first.</div>' + (a.length ? a.map(alertHtml).join('') : '<div class="tip">✅ Everything looks healthy. Look for new routes to grow!</div>');
+}
+function panelPorts(){
+  const L = G.last, rows = {};
+  Object.keys(G.gates).forEach(c=>rows[c] = {c, carried:0, spill:0, empty:0, routes:0, unserved:0});
+  Object.entries(L.routes).forEach(([k,r])=>k.split('-').forEach(c=>{ const x = rows[c]; if (!x) return; x.routes++; x.carried += r.carried + r.conn; x.spill += r.spill; x.empty += Math.max(0, r.cap - r.carried - r.conn); }));
+  Object.values(rows).forEach(x=>{ CITIES.forEach(o=>{ if (o.id !== x.c && !G.routes[key(x.c, o.id)] && canOpen(x.c, o.id) && dist(x.c, o.id) <= 14500) x.unserved += baseDemand(x.c, o.id)*2; }); });
+  let h = '<h2>Your airports</h2><div class="sub">Every airport you fly to, with what it needs. <b style="color:var(--red)">Turned away</b> means add seats there, <b style="color:var(--blue)">empty seats</b> means move planes away, and <b>new demand</b> is people who want routes you don\'t fly yet.</div>';
+  h += '<table><tr><th>Airport</th><th class="r">Gates used</th><th class="r">Carried</th><th class="r">Turned away</th><th class="r">Empty seats</th><th class="r">New demand</th></tr>';
+  Object.values(rows).sort((a,b)=>(b.spill + b.empty) - (a.spill + a.empty)).forEach(x=>{
+    const cs = L.cities[x.c] || {deps:0, cap:1}, use = cs.cap ? cs.deps/cs.cap : 0;
+    h += '<tr><td><a href="#" style="color:var(--text)" ' + act(()=>selectCity(x.c)) + '>' + CITY[x.c].name + '</a>' + (G.hubs[x.c] ? ' <span class="pill gold">HUB</span>' : '') + '</td>' +
+      '<td class="r" style="color:' + (use > 1 ? 'var(--red)' : use > 0.85 ? 'var(--orange)' : 'inherit') + '">' + pct(use) + '</td><td class="r">' + num(x.carried) + '</td>' +
+      '<td class="r" style="color:' + (x.spill > 100 ? 'var(--red)' : 'inherit') + '">' + num(x.spill) + '</td><td class="r" style="color:' + (x.empty > 300 ? 'var(--blue)' : 'inherit') + '">' + num(x.empty) + '</td><td class="r">' + num(x.unserved) + '</td></tr>';
+  });
+  return h + '</table><div class="sub" style="margin-top:8px">Click an airport for its full demand list.</div>';
+}
+function panelFleet(){
+  let h = '<h2>Fleet (' + G.fleet.length + ' planes)</h2><div class="sub">Move planes between routes any time. Idle planes still cost overhead and leases.</div>';
+  const keys = Object.keys(G.routes);
+  G.fleet.slice().sort((x,y)=>(x.route ? 1 : 0) - (y.route ? 1 : 0) || x.id - y.id).forEach(p=>{
+    const t = TYPE[p.type], st = p.route && G.last.routes[p.route];
+    const share = st ? st.profit / Math.max(1, st.planes) : 0;
+    h += '<div class="row"><div class="grow"><b>' + p.name + '</b> · ' + t.name + (p.owned ? '' : ' <span class="pill blue">leased</span>') + (!ready(p) ? ' <span class="pill gray">arrives in ' + (p.arrive - G.day) + 'd</span>' : p.route ? '' : ' <span class="pill red">IDLE</span>') +
+      '<small>' + (p.route && st ? p.route.replace('-', '–') + ' · ' + pct(st.lf) + ' full · ' + money(share) + '/day' : 'Range ' + num(t.range) + ' km · ' + t.seats + ' seats') + '</small></div>' +
+      '<select ' + onChange(v=>movePlane(p, v === 'idle' ? null : v)) + '><option value="">' + (p.route ? 'Move…' : 'Assign…') + '</option>' + (p.route ? '<option value="idle">Park (idle)</option>' : '') +
+      keys.filter(k=>k !== p.route && canFly(p, k)).map(k=>{ const s = G.last.routes[k]; return '<option value="' + k + '">' + k.replace('-', '–') + ' (' + (s.planes ? pct(s.lf) + ' full' : 'no planes') + ')</option>'; }).join('') + '</select>' +
+      '<button class="btn red" ' + act(()=>sellPlane(p)) + ' title="' + (p.owned ? 'Sell for ' + money(planeValue(p)*0.85) : 'Return lease (30-day fee)') + '">' + (p.owned ? 'Sell' : 'Return') + '</button></div>';
+  });
+  return h;
+}
+function panelBuy(){
+  let h = '<h2>Aircraft market</h2><div class="sub">Leased planes: ' + G.fleet.filter(p=>!p.owned).length + ' of ' + leaseLimit() + ' allowed. Buy (pay now, cheaper long-term, delivered in ' + BUY_DAYS + ' days) or lease (60-day deposit plus a daily fee, delivered in ' + LEASE_DAYS + ' days). Order from a route page and the plane starts flying there as soon as it lands.</div>';
+  TYPES.forEach(t=>{
+    const ok = t.year <= yearOf(G.day);
+    h += '<div class="mission' + (ok ? '' : ' done') + '"><b>' + t.name + '</b>' + (ok ? '' : ' <span class="pill gray">available ' + t.year + '</span>') +
+      '<div class="kv" style="margin:6px 0"><span>Seats</span><span>' + t.seats + '</span><span>Range</span><span>' + num(t.range) + ' km</span><span>Speed</span><span>' + t.speed + ' km/h</span><span>Flying cost</span><span>' + money(t.hourly*COST_MULT*(0.55 + 0.45*G.fuel)) + '/hour</span><span>Price</span><span>' + money(t.price) + '</span><span>Lease</span><span>' + money(leasePerDay(t)) + '/day</span></div>' +
+      '<div class="sub">' + t.note + '</div>' + (ok ? '<button class="btn gold" ' + act(()=>acquire(t.id, true)) + '>Buy</button> <button class="btn" ' + act(()=>acquire(t.id, false)) + '>Lease</button>' : '') + '</div>';
+  });
+  return h;
+}
+function panelFinance(){
+  const L = G.last, lim = loanLimit();
+  let h = '<h2>Finance</h2><div class="kv"><span>Cash</span><span class="' + (G.cash >= 0 ? '' : 'neg') + '">' + money(G.cash) + '</span><span>Debt</span><span>' + money(G.debt) + '</span><span>Company value</span><span>' + money(companyValue()) + '</span><span>Borrowing limit</span><span>' + money(lim) + '</span><span>Fuel price</span><span>' + pct(G.fuel) + ' of normal</span><span>Economy</span><span>' + (G.econ > 1 ? 'Boom 📈' : G.econ < 1 ? 'Recession 📉' : 'Normal') + '</span></div>';
+  h += '<h3>Loans (7% a year)</h3><button class="btn gold" ' + act(()=>{ if (G.debt + 10e6 > lim) return toast('The bank won\'t lend more right now.'); G.debt += 10e6; G.cash += 10e6; news('🏦 Borrowed $10M.'); }) + '>Borrow $10M</button> ' +
+    '<button class="btn" ' + act(()=>{ const x = Math.min(10e6, G.debt, Math.max(0, G.cash)); if (x <= 0) return; G.debt -= x; G.cash -= x; news('🏦 Repaid ' + money(x) + '.'); }) + (G.debt > 0 ? '' : ' disabled') + '>Repay $10M</button>';
+  h += '<h3>Last day</h3><div class="kv"><span>Ticket revenue</span><span class="pos">' + money(L.revenue) + '</span><span>Fuel & crew</span><span>-' + money(L.ops) + '</span><span>Airport fees</span><span>-' + money(L.fees) + '</span><span>Leases</span><span>-' + money(L.leases) + '</span><span>Gate rent</span><span>-' + money(L.gates) + '</span><span>Hubs</span><span>-' + money(L.hubs) + '</span><span>Loan interest</span><span>-' + money(L.interest) + '</span><span>Head office</span><span>-' + money(L.overhead) + '</span><span><b>Profit</b></span><span class="' + (L.profit >= 0 ? 'pos' : 'neg') + '">' + money(L.profit) + '</span></div>';
+  h += '<h3>Company value (last 400 days)</h3><canvas class="spark" id="spark"></canvas>';
+  const rs = Object.entries(L.routes).sort((x,y)=>y[1].profit - x[1].profit);
+  if (rs.length){ h += '<h3>Routes by profit</h3><table><tr><th>Route</th><th class="r">Full</th><th class="r">Profit/day</th></tr>' + rs.map(([k,s])=>'<tr><td><a href="#" style="color:var(--text)" ' + act(()=>selectRoute(k)) + '>' + k.replace('-', '–') + '</a></td><td class="r">' + pct(s.lf) + '</td><td class="r ' + (s.profit >= 0 ? 'pos' : 'neg') + '">' + money(s.profit) + '</td></tr>').join('') + '</table>'; }
+  return h;
+}
+function drawSpark(){
+  const c = $('spark'); if (!c) return; const r = c.getBoundingClientRect(), x = c.getContext('2d'); c.width = r.width*2; c.height = r.height*2; x.scale(2, 2);
+  const h = G.history; if (h.length < 2) return;
+  const vs = h.map(p=>p.value), mn = Math.min(...vs, 0), mx = Math.max(...vs, 1);
+  x.strokeStyle = '#ffc94d'; x.lineWidth = 2; x.beginPath();
+  h.forEach((p,i)=>{ const px = i/(h.length-1)*r.width, py = r.height - 6 - (p.value - mn)/(mx - mn)*(r.height - 12); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+  x.fillStyle = '#8fa6c2'; x.font = '11px Inter'; x.fillText(money(mx), 4, 12); x.fillText(money(mn), 4, r.height - 4);
+}
+function panelGoals(){
+  const cur = currentMission();
+  let h = '<h2>Missions</h2><div class="sub">Finish them in any order for cash bonuses. Final goal: a $5 billion airline before 2040 (' + (2040 - yearOf(G.day)) + ' years left).</div>';
+  MISSIONS.forEach(m=>{
+    const [v,t] = m.prog(), done = G.missions[m.id];
+    h += '<div class="mission' + (done ? ' done' : '') + (m === cur ? ' cur' : '') + '"><b>' + (done ? '✅ ' : m === cur ? '👉 ' : '') + m.name + '</b>' + (m.reward ? ' <span class="pill gold">+' + money(m.reward) + '</span>' : ' <span class="pill gold">WIN</span>') +
+      '<div class="sub" style="margin:4px 0">' + m.desc + '</div>' + (done ? '<div class="sub">Done ' + dateStr(done) + '</div>' : '<div class="pbar"><i style="width:' + Math.min(100, v/t*100) + '%"></i></div><div class="sub">' + (m.money ? money(v) + ' / ' + money(t) : num(v) + ' / ' + num(t)) + '</div>') + '</div>';
+  });
+  return h;
+}
+function panelRivals(){
+  const list = [{name:G.name + ' (you)', color:'#ffc94d', pax:G.last.pax, routes:Object.keys(G.routes).length, value:companyValue(), hub:G.hub}].concat(G.rivals.map(r=>({name:r.name, color:r.color, pax:r.pax, routes:Object.keys(r.routes).length, value:r.value, hub:r.hub})));
+  list.sort((a,b)=>b.pax - a.pax);
+  let h = '<h2>Rivals</h2><div class="sub">Ranked by passengers per day. Rivals cut prices when you take their passengers and copy your best routes.</div><table><tr><th>#</th><th>Airline</th><th class="r">Pax/day</th><th class="r">Routes</th><th class="r">Value</th></tr>';
+  list.forEach((r,i)=>h += '<tr><td>' + (i+1) + '</td><td style="color:' + r.color + '">' + r.name + '<small style="color:var(--mute);display:block">hub ' + CITY[r.hub].name + '</small></td><td class="r">' + num(r.pax) + '</td><td class="r">' + r.routes + '</td><td class="r">' + money(r.value) + '</td></tr>');
+  return h + '</table>';
+}
+function panelNews(){ return '<h2>News</h2>' + G.news.map(n=>'<div class="news"><b>' + dateStr(n.day) + '</b>' + n.t + '</div>').join(''); }
+
+// ---------------- Top bar & goal bar ----------------
+function renderTop(){
+  $('brand').textContent = '✈ ' + G.name;
+  $('tDate').textContent = dateStr(G.day);
+  $('tCash').textContent = money(G.cash); $('tCash').className = G.cash < 0 ? 'neg' : '';
+  $('tProfit').textContent = (G.last.profit >= 0 ? '+' : '') + money(G.last.profit); $('tProfit').className = G.last.profit >= 0 ? 'pos' : 'neg';
+  $('tValue').textContent = money(companyValue());
+  $('tPax').textContent = num(G.last.pax);
+  $('tRep').textContent = '★'.repeat(Math.round(G.rep/20)) + '☆'.repeat(5 - Math.round(G.rep/20));
+  const rank = 1 + G.rivals.filter(r=>r.pax > G.last.pax).length; $('tRank').textContent = '#' + rank + ' of ' + (G.rivals.length + 1);
+  const m = currentMission();
+  if (m){ const [v,t] = m.prog(); $('goalBar').innerHTML = '🏆 <b>' + m.name + ':</b> ' + m.desc + '<div class="pbar"><i style="width:' + Math.min(100, v/t*100) + '%"></i></div>'; }
+  const urgent = advice().filter(x=>x.lvl >= 2).length;
+  document.querySelector('#tabs button[data-t=adv]').innerHTML = '🧭 Advisor' + (urgent ? '<span class="dot">' + urgent + '</span>' : '');
+}
+function renderAll(){ renderTop(); renderPanel(); }
+
+// ---------------- Save / load ----------------
+function save(){ try { localStorage.setItem('skytycoon-save', JSON.stringify(G)); } catch(e){} }
+function load(){ try { const s = localStorage.getItem('skytycoon-save'); if (s){ G = JSON.parse(s); simDay(true); return true; } } catch(e){} return false; }
+
+// ---------------- End screens ----------------
+function endScreen(won){
+  speed = 0; setSpeedButtons();
+  const title = won === true ? '🏆 You are a Sky Tycoon!' : won === false ? '💥 Bankrupt' : '🛬 The year 2040';
+  const text = won === true ? 'You built a $5 billion airline by ' + dateStr(G.day) + '. You can keep playing to grow even bigger.'
+    : won === false ? 'Your airline ran out of money and the bank stopped lending. Better luck next time!'
+    : 'Time is up. Your airline is worth ' + money(companyValue()) + ' and finished #' + (1 + G.rivals.filter(r=>r.pax > G.last.pax).length) + '.';
+  $('endCard').innerHTML = '<h1>' + title + '</h1><p>' + text + '</p><div class="kv"><span>Missions done</span><span>' + Object.keys(G.missions).length + ' / ' + MISSIONS.length + '</span><span>Passengers carried</span><span>' + num(G.totals.pax) + '</span><span>Fleet</span><span>' + G.fleet.length + ' planes</span><span>Routes</span><span>' + Object.keys(G.routes).length + '</span></div>' +
+    (won === true ? '<button class="btn gold big" id="eKeep">Keep playing</button>' : '') + '<button class="btn big" id="eNew">New game</button>';
+  $('endModal').classList.remove('hidden');
+  const k = $('eKeep'); if (k) k.onclick = ()=>{ $('endModal').classList.add('hidden'); G.ended = false; };
+  $('eNew').onclick = ()=>{ try { localStorage.removeItem('skytycoon-save'); } catch(e){} location.reload(); };
+}
+
+// ---------------- Main loop ----------------
+let speed = 1, acc = 0, lastT = performance.now();
+const DAY_MS = 2000;
+function setSpeedButtons(){ document.querySelectorAll('.speed button').forEach(b=>b.classList.toggle('on', +b.dataset.s === speed)); }
+document.querySelectorAll('.speed button').forEach(b=>b.onclick = ()=>{ speed = +b.dataset.s; setSpeedButtons(); });
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick = ()=>setTab(b.dataset.t));
+$('bRivals').onclick = ()=>{ showRivals = !showRivals; $('bRivals').classList.toggle('on', showRivals); };
+$('bDemand').onclick = ()=>{ showDemand = !showDemand; $('bDemand').classList.toggle('on', showDemand); };
+$('bFit').onclick = fit;
+addEventListener('keydown', e=>{ if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return; if (e.code === 'Space'){ e.preventDefault(); speed = speed ? 0 : 1; setSpeedButtons(); } });
+function frame(t){
+  requestAnimationFrame(frame);
+  const dt = Math.min(250, t - lastT); lastT = t;
+  if (G && speed > 0 && !G.ended){
+    acc += dt*speed; animT += dt*speed/DAY_MS;
+    let n = 0;
+    while (acc >= DAY_MS && n < 5){ acc -= DAY_MS; simDay(false); n++; }
+    if (n) renderAll();
+  }
+  draw();
+}
+addEventListener('resize', ()=>{ resize(); });
+resize(); fit();
+
+// ---------------- Start screen ----------------
+$('sHub').innerHTML = CITIES.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>'<option value="' + c.id + '"' + (c.id === 'DEN' ? ' selected' : '') + '>' + c.name + ' (' + CONT_NAMES[c.cont] + ')</option>').join('');
+try { if (localStorage.getItem('skytycoon-save')) $('sContinue').classList.remove('hidden'); } catch(e){}
+$('sStart').onclick = ()=>{ newGame(($('sName').value.trim() || 'Unicorn Airways'), $('sHub').value, $('sDiff').value); $('startModal').classList.add('hidden');
+  const h = CITY[G.hub]; view.lon0 = h.lon + 15; view.lat0 = h.lat - 8; view.s = Math.max(view.s, 6.5);
+  sel = {kind:'city', id:G.hub}; setTab('sel'); renderAll(); save(); toast('Pick a destination in the list and click Open to start your first route!'); };
+$('sContinue').onclick = ()=>{ if (load()){ $('startModal').classList.add('hidden'); setTab('adv'); renderAll(); } };
+addEventListener('pagehide', ()=>{ if (G) save(); });
+window.__sky = {get G(){ return G; }, simDay, sellPlane, leaseLimit, openRoute, acquire, movePlane, buyGate, buildHub, advice, opportunities, companyValue, newGame, TYPES, CITIES, dist, baseDemand, refPrice, tripsPerDay, key};
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
