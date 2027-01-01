@@ -63,8 +63,16 @@
           "href": "/ai-visibility-checker/"
         },
         {
+          "label": "Block Town Game",
+          "href": "/block-town/"
+        },
+        {
           "label": "Break my AI",
           "href": "/arcade/"
+        },
+        {
+          "label": "Sky Tycoon Airline Game",
+          "href": "/sky-tycoon/"
         },
         {
           "label": "Unicorn Zombie Game",
