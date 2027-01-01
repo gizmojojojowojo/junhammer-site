@@ -14,3 +14,9 @@
 
 /block-town/*
   X-Robots-Tag: noindex
+
+/sky-tycoon/*
+  X-Robots-Tag: noindex
+
+/unicorn-zombie-game/*
+  X-Robots-Tag: noindex
