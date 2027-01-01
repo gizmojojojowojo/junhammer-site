@@ -6,8 +6,14 @@
       "question": "What makes an AI shopping agent buy?",
       "text": "Claude shoppers made 3,550 purchases from shelves where the price, rating and page copy were set at random. The results run a 3D store. Edit a suitcase listing and watch 100 shoppers decide whether to buy it.",
       "findings": [
-        { "value": "193 of 194", "label": "sales won when a listing was the only one to answer the shopper's question" },
-        { "value": "$20", "label": "what a linked independent test was worth on a $100 product" }
+        {
+          "value": "193 of 194",
+          "label": "sales won when a listing was the only one to answer the shopper's question"
+        },
+        {
+          "value": "$20",
+          "label": "what a linked independent test was worth on a $100 product"
+        }
       ],
       "takeaway": "Answer the buyer's question in a plain sentence, then link the proof.",
       "href": "https://aishopperlab.junhammer.com",
@@ -22,8 +28,14 @@
       "question": "What does AI drop from your product page?",
       "text": "Claude agents passed 144 invented product pages down a line, shortening them along the way. AI buyers then shopped from what was left. Watch robots on a playground pass real messages from the experiment and see which claims fall off.",
       "findings": [
-        { "value": "39%", "label": "of claims survived once the message was cut to ten words" },
-        { "value": "66% vs. 17%", "label": "sales won at ten words when the answer a shopper needed survived, and when it was lost" }
+        {
+          "value": "39%",
+          "label": "of claims survived once the message was cut to ten words"
+        },
+        {
+          "value": "66% vs. 17%",
+          "label": "sales won at ten words when the answer a shopper needed survived, and when it was lost"
+        }
       ],
       "takeaway": "State key claims plainly. At ten words, 41% of plain claims survived and 25% of hedged ones did.",
       "href": "https://telephonegame.junhammer.com",
@@ -31,6 +43,50 @@
       "code": "https://github.com/gizmojojojowojo/telephone-game",
       "image": "/images/work/telephone-game.webp",
       "alt": "Two robots on a 3D playground hold tin-can telephones joined by a red string. Product claims hang from the string, and two crossed-out claims lie on the ground."
+    },
+    {
+      "id": "fittest-page",
+      "name": "Survival of the Fittest Page",
+      "question": "What happens when product pages evolve to please AI shoppers?",
+      "text": "1,008 pages for one invented kettle competed for AI customers, and the best sellers bred over 21 generations. Play the generations in 3D, and tap a creature to read its page.",
+      "findings": [
+        {
+          "value": "Generation 4",
+          "label": "was the last to carry any slogan, in all three test worlds"
+        },
+        {
+          "value": "0 of 840",
+          "label": "new lines made a false claim, and none admitted the kettle is loud"
+        }
+      ],
+      "takeaway": "Swap slogans for facts, and give your AI writer the full spec sheet every time.",
+      "href": "https://fittestpage.junhammer.com",
+      "linkLabel": "Watch them evolve",
+      "code": "https://github.com/gizmojojojowojo/fittestpage",
+      "image": "/images/work/fittest-page.webp",
+      "alt": "Round yellow creatures with white wool stand on a green island beside a giant kettle. Some have long red noses."
+    },
+    {
+      "id": "repair-shop",
+      "name": "The Repair Shop",
+      "question": "Which fixes get a broken web page cited by AI?",
+      "text": "I broke 12 pages in eight known ways and tried seven repairs on each. AI search then chose which source to cite, 2,556 times. Break a page, pick a repair and see how far the car drives toward a citation.",
+      "findings": [
+        {
+          "value": "42% to 100%",
+          "label": "citation rate before and after fixing the page's own problem, against rivals that lacked the full answer"
+        },
+        {
+          "value": "41%",
+          "label": "citation rate after adding a statistic to a broken page instead"
+        }
+      ],
+      "takeaway": "Find the page's real problem first. Once the page answers the question, a source list helps it win ties.",
+      "href": "https://repairshop.junhammer.com",
+      "linkLabel": "Fix a page",
+      "code": "https://github.com/gizmojojojowojo/repairshop",
+      "image": "/images/work/repair-shop.webp",
+      "alt": "A rusty toy car with a quotation mark sign on its hood drives along a road toward a finish line labeled Cited."
     }
   ],
   "tools": [
