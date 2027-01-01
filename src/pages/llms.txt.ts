@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getPosts, getServices, getWork } from '../lib';
+import marketing from '../data/marketing-tools.json';
 import site from '../data/site.json';
 
 export const GET: APIRoute = async () => {
@@ -14,6 +15,10 @@ export const GET: APIRoute = async () => {
     '',
     '## Services',
     ...services.map((s) => `- [${s.data.title}](${u(`/services/${s.id}/`)}): ${s.data.summary}`),
+    '',
+    '## AI marketing tools and experiments',
+    `- [All AI marketing tools](${u('/work/ai-marketing-tools/')})`,
+    ...[...marketing.experiments, ...marketing.tools].map((t) => `- [${t.name}](${new URL(t.href, 'https://junhammer.com').href}): ${t.text}`),
     '',
     '## Case studies',
     ...work.map((w) => `- [${w.data.title}](${u(`/work/${w.id}/`)}): ${w.data.summary}`),

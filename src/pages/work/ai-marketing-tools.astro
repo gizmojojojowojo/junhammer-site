@@ -1,0 +1,98 @@
+---
+// Every entry comes from src/data/marketing-tools.json. To add a project, add
+// an entry there and a 1200x630 image in public/images/work/.
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import data from '../../data/marketing-tools.json';
+const url = 'https://junhammer.com/work/ai-marketing-tools/';
+const all = [...data.experiments, ...data.tools];
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    name: 'AI marketing tools and experiments',
+    url,
+    author: { '@id': 'https://junhammer.com/#person' },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: all.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: new URL(t.href, 'https://junhammer.com').href })),
+    },
+  },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Work', item: 'https://junhammer.com/work/' },
+    { '@type': 'ListItem', position: 2, name: 'AI marketing tools', item: url },
+  ] },
+];
+---
+<Base
+  title="AI marketing tools and experiments"
+  seoTitle="AI Marketing Tools and AEO Experiments"
+  description="Interactive AI marketing tools by Joe Unhammer: see what makes AI shoppers buy, which claims AI drops from a product page, and whether AI search cites you."
+  image={data.experiments[0].image}
+  schema={schema}
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="crumbs"><a href="/work/">Work</a> / AI marketing tools</p>
+      <h1>AI marketing tools and experiments</h1>
+      <p class="lede">AI assistants now read product pages, sum them up and recommend what to buy. I build tools that show how they choose and what marketers can change.</p>
+    </header>
+
+    <section aria-labelledby="experiments">
+      <h2 id="experiments" class="group">Experiments you can play with</h2>
+      {data.experiments.map((t, i) => (
+        <article class="exp" id={t.id}>
+          <a class="shot" href={t.href}>
+            <img src={t.image} alt={t.alt} width="1200" height="630" loading={i ? 'lazy' : 'eager'} />
+          </a>
+          <div class="copy">
+            <h3>{t.name}</h3>
+            <p class="q">{t.question}</p>
+            <p>{t.text}</p>
+            <dl class="res">{t.findings.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>
+            <p class="use"><strong>Use it:</strong> {t.takeaway}</p>
+            <p class="links"><a class="btn" href={t.href}>{t.linkLabel}</a> <a href={t.code}>Code and data<span class="sr"> for {t.name}</span></a></p>
+          </div>
+        </article>
+      ))}
+      <p class="meta scope">These experiments used invented products and tested Claude models only. Other assistants may choose differently.</p>
+    </section>
+
+    <section aria-labelledby="tools" class="tools">
+      <h2 id="tools" class="group">Tools to run on your own site</h2>
+      <div class="grid">
+        {data.tools.map((t) => (
+          <article id={t.id}>
+            <a class="shot" href={t.href}><img src={t.image} alt={t.alt} width="1200" height="630" loading="lazy" /></a>
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+            <p class="links"><a href={t.href}>{t.linkLabel}</a></p>
+          </article>
+        ))}
+      </div>
+      <p class="more">For campaign planning, reporting and lead scoring, read the <a href="/work/launch-relay/">Launch Relay case study</a>. To put these findings to work on your pages, see <a href="/services/answer-engine-optimization/">answer engine optimization</a>.</p>
+    </section>
+  </div>
+  <CTA />
+</Base>
+<style>
+  .group { font-size: var(--step-2); padding-bottom: .9rem; border-bottom: 2px solid var(--ink); }
+  .exp { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: 2.75rem 0; border-bottom: 1px solid var(--rule); }
+  .shot { display: block; border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--rule); }
+  .shot img { width: 100%; }
+  h3 { font-size: var(--step-2); }
+  .copy p { margin: .9rem 0 0; }
+  .copy .q { margin-top: .35rem; font-family: var(--font-ui); font-weight: 600; color: var(--fjord); }
+  .res { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.75rem; margin: 1.4rem 0 0; }
+  .res dt { font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1.05; }
+  .res dd { margin: .35rem 0 0; font-family: var(--font-ui); font-size: var(--step--1); line-height: 1.45; color: var(--ink-soft); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; font-family: var(--font-ui); font-weight: 600; font-size: 1rem; }
+  .copy .links { margin-top: 1.5rem; }
+  .scope { margin: 1.25rem 0 0; max-width: 62ch; }
+  .tools { margin-top: clamp(3.5rem, 8vw, 5.5rem); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); padding: 2.25rem 0; }
+  .grid h3 { font-size: var(--step-1); margin-top: 1.25rem; }
+  .grid p { margin: .6rem 0 0; }
+  .more { max-width: 62ch; margin: 0 0 clamp(3rem, 7vw, 5rem); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 860px) { .exp { grid-template-columns: 1fr; padding: 2rem 0; } }
+</style>

@@ -1,0 +1,56 @@
+{
+  "experiments": [
+    {
+      "id": "ai-shopper-lab",
+      "name": "AI Shopper Lab",
+      "question": "What makes an AI shopping agent buy?",
+      "text": "Claude shoppers made 3,550 purchases from shelves where the price, rating and page copy were set at random. The results run a 3D store. Edit a suitcase listing and watch 100 shoppers decide whether to buy it.",
+      "findings": [
+        { "value": "193 of 194", "label": "sales won when a listing was the only one to answer the shopper's question" },
+        { "value": "$20", "label": "what a linked independent test was worth on a $100 product" }
+      ],
+      "takeaway": "Answer the buyer's question in a plain sentence, then link the proof.",
+      "href": "https://aishopperlab.junhammer.com",
+      "linkLabel": "Open the store",
+      "code": "https://github.com/gizmojojojowojo/ai-shopper-lab",
+      "image": "/images/work/ai-shopper-lab.webp",
+      "alt": "A 3D store with a pink checkered floor. Crowds of small robot shoppers stand around four suitcase displays, and signs count how many of 100 chose each one."
+    },
+    {
+      "id": "telephone-game",
+      "name": "The Telephone Game",
+      "question": "What does AI drop from your product page?",
+      "text": "Claude agents passed 144 invented product pages down a line, shortening them along the way. AI buyers then shopped from what was left. Watch robots on a playground pass real messages from the experiment and see which claims fall off.",
+      "findings": [
+        { "value": "39%", "label": "of claims survived once the message was cut to ten words" },
+        { "value": "66% vs. 17%", "label": "sales won at ten words when the answer a shopper needed survived, and when it was lost" }
+      ],
+      "takeaway": "State key claims plainly. At ten words, 41% of plain claims survived and 25% of hedged ones did.",
+      "href": "https://telephonegame.junhammer.com",
+      "linkLabel": "Play the game",
+      "code": "https://github.com/gizmojojojowojo/telephone-game",
+      "image": "/images/work/telephone-game.webp",
+      "alt": "Two robots on a 3D playground hold tin-can telephones joined by a red string. Product claims hang from the string, and two crossed-out claims lie on the ground."
+    }
+  ],
+  "tools": [
+    {
+      "id": "aeo-audit",
+      "name": "AEO Audit",
+      "text": "Paste a page URL. An AI agent checks crawler access, answer structure, schema and trust signals. It scores how ready the page is to be cited by AI search and lists what to fix first.",
+      "href": "/audit/",
+      "linkLabel": "Audit a page",
+      "image": "/images/work/aeo-audit.webp",
+      "alt": "The AEO Audit tool, with a box for a page URL and a Run audit button."
+    },
+    {
+      "id": "ai-visibility-checker",
+      "name": "AI Visibility Checker",
+      "text": "Paste a domain. The tool drafts questions your buyers ask, and you edit them. Each one goes to an AI assistant with live web search, and you see how often you are cited and who is cited instead.",
+      "href": "/ai-visibility-checker/",
+      "linkLabel": "Check a site",
+      "image": "/images/work/ai-visibility-checker.webp",
+      "alt": "The AI Visibility Checker, with a box for a domain and a Get my questions button."
+    }
+  ]
+}
