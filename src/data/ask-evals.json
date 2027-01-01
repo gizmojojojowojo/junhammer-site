@@ -1,6 +1,6 @@
 {
-  "ranAt": "2027-01-01T21:23:06.290Z",
-  "commit": "ed1f943",
+  "ranAt": "2027-01-01T21:40:16.022Z",
+  "commit": "350d9b4",
   "retrieval": {
     "questions": 60,
     "passages": 1098,
@@ -15,12 +15,12 @@
   "answers": {
     "model": "claude-haiku-5-5",
     "answered": 60,
-    "passedAll": 49,
+    "passedAll": 52,
     "checks": [
       {
         "id": "cites",
         "label": "Cites a source",
-        "passed": 59
+        "passed": 60
       },
       {
         "id": "citesInRange",
@@ -30,12 +30,12 @@
       {
         "id": "citesExpected",
         "label": "Cites a page that holds the answer",
-        "passed": 52
+        "passed": 54
       },
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 57
+        "passed": 58
       },
       {
         "id": "short",
@@ -46,9 +46,9 @@
     "offTopicReachedModel": 4,
     "offTopicDeclined": 3,
     "avgTokensIn": 2421,
-    "avgTokensOut": 330,
-    "ranAt": "2027-01-01T21:23:06.289Z",
-    "commit": "ed1f943"
+    "avgTokensOut": 326,
+    "ranAt": "2027-01-01T21:40:16.022Z",
+    "commit": "350d9b4"
   },
   "questions": [
     {
@@ -102,11 +102,8 @@
     {
       "q": "How do I get featured in Google AI Overviews?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Cites a page that holds the answer"
-      ],
-      "answer": "Google pulls AI Overview citations from indexed content and applies its existing quality signals, so strong traditional SEO fundamentals carry over most directly. Key elements include E-E-A-T, structured content, and schema markup [7]. Your"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What is semantic search?",
@@ -123,11 +120,8 @@
     {
       "q": "What is E-E-A-T and how do I show it to AI systems?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "E-E-A-T stands for Experience, Expertise, Authoritativeness, and Trustworthiness, and it describes what Google looks for in reliable content [8]. On this site, Joe explains that AI systems check these signals computationally, so a few practical steps help:\n\n- Use structured data (schema markup) to give author details, professional qualifications, and organizational affiliations in machine-readable form, since credentials in flowing prose may not register as clearly [1].\n- Show clear author credentials and bios, and for health content, identify authors and medical reviewers with their qualifications [4][7].\n- Cite authoritative sources, and aim to earn citations from respected sites in your f"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Which schema markup matters for medical pages?",
@@ -174,11 +168,8 @@
     {
       "q": "What are AI integration services?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "AI integration services go beyond a single automation. They cover the assessment, policy, tool selection, training, and measurement that make AI work across a business, with AI workflow automation being just one part of them [1]. Cost depends on how many workflows are covered, whether custom software or configured off-the-shelf tools are needed, and how much team training is required, and Joe recommends a scoped proposal after an initial conversation for an accurate number [2]. To start, you can contact Joe through the [contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Is SEO dead?",
@@ -195,18 +186,17 @@
     {
       "q": "What should I look for when hiring an AEO consultant?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Cites a source",
-        "Cites a page that holds the answer"
-      ],
-      "answer": "This site suggests judging a candidate by their deliverables and the evidence behind them. When comparing proposals, ask:\n\n1. Which questions will you track, and how often?\n2. What"
+      "pass": true,
+      "failed": []
     },
     {
       "q": "What am I actually paying for with AEO services?",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "An AEO program from Joe covers five areas:\n\n- **Visibility baseline:** picking the questions your buyers ask and checking which brands each AI assistant cites today [4].\n- **Content structure:** rebuilding pages around direct, self-contained answers and question-based headings [4].\n- **Entities and schema:** consistent organization, person, service, and medical schema, plus off-site signals that tell AI systems who you are [4].\n- **Technical access:** AI crawler rules, server-rendered content, llms.txt, and page speed [4].\n- **Reporting:** citation share across assistants, tracked monthly alongside your SEO numbers [4].\n\nJoe works as a consultant, not an agency, and treats AEO, GEO, and AI S"
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -263,7 +253,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe Unhammer is based in Colorado. Some sources say he is in Denver, and others say he is in the south metro area, serving businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial [7][6]. He works with teams anywhere in the US [7]."
+      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His Parker page says he works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US, and describes him as based in Colorado's south metro [6]. Both pages place him in Colorado, so the exact base appears to vary by page."
     },
     {
       "q": "What AI tools has Joe built?",
@@ -272,7 +262,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe has built LandmAIn, an AI-powered land intelligence platform for data center and energy site selection in Colorado [3][4]. He also builds agentic AI tools, including chat functions, automations, plugins, browser extensions and Claude skills [4]. For clients, he builds AI agents for one job, such as a map agent that passed 65 test questions and research, QA and reporting tools for a digital agency [5]. You can read more on the [AI agent development](/services/ai-agent-development/) page."
+      "answer": "Joe has built **LandmAIn**, an AI-powered land intelligence platform for data center and energy site selection [4]. He has also built agentic AI tools, including chat functions, automations, plugins, browser extensions and Claude skills [4]. For a digital agency, he built research, content QA and reporting tools [5]. His AI agent work includes a map agent that passed all 65 test questions across three trials each [5]."
     },
     {
       "q": "What is LandmAIn?",
@@ -301,17 +291,17 @@
     {
       "q": "Does Joe have ecommerce SEO experience?",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "Yes. Joe has worked on e-commerce SEO, including a B2B e-commerce client whose organic traffic he increased more than 200% [3]. He also grew one client's e-commerce sales 115% across B2B and B2C channels [3][5]. One project was SEO and CRO for an industrial manufacturer, which had to support both direct purchase and \"request more information\" paths [2]. You can read more on the [case study](/work/industrial-b2b-ecommerce-seo/) or reach out through [the contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Can Joe build an MCP server for Claude?",
       "rank": 4,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer"
+      ],
+      "answer": "Yes. Joe builds mostly with Claude and the Model Context Protocol (MCP) [7], and his resume lists MCP among the agentic AI tools he builds [8]. He has built one MCP server for marketers, Launch Relay, which runs inside Claude and uses sample data [3][4]. To discuss a project, use the contact page at /contact/."
     },
     {
       "q": "What does an AI agent project involve?",
@@ -328,8 +318,11 @@
     {
       "q": "Do you offer AI strategy consulting?",
       "rank": 1,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Uses only links found in the sources"
+      ],
+      "answer": "Yes. Joe offers AI consulting that looks at how your team works today, finds the tasks where AI saves real time or improves quality, and turns that into a plan covering tools, what to build, rules, and how to measure results [2]. He also builds LLM applications, agents and data tools when a project calls for it, and many projects start as a strategy engagement [7]. For pricing or to discuss your situation, see [the contact page](/contact/)."
     },
     {
       "q": "Can you help with a site migration?",
@@ -344,7 +337,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "You can reach Joe through the contact page at [get in touch](/contact/). It's the link the site uses for every project inquiry, such as setting up an AEO engagement or a baseline for your site [5][6]. If you're not sure what to ask for yet, the free [AI visibility checker](/ai-visibility-checker/) gives a quick first read on your site [5]."
+      "answer": "To start a project with Joe, use the contact page at [get in touch](/contact/). Several pages on this site point there for help with setup, scoping or a full AEO diagnosis [3][6][8]. The site also lists a free [AI visibility checker](/ai-visibility-checker/) if you want a quick first read before reaching out [5]."
     },
     {
       "q": "Does Joe work with companies in Denver?",
@@ -403,11 +396,8 @@
     {
       "q": "agents vs workflows",
       "rank": 0,
-      "pass": false,
-      "failed": [
-        "Cites a page that holds the answer"
-      ],
-      "answer": "An AI agent is a system where a language model decides its own next steps and which tools to use, while a workflow runs the model through fixed steps you define [8]. Workflows suit tasks with the same steps every time, since they are cheaper to run and easier to check. Agents suit tasks where the path depends on the input, but they make more model calls and need tighter limits [5][8]. Joe's approach is to build a workflow first and use an agent only when a task needs the system to choose its own steps [7]. For the full comparison, see [AI agent vs AI workflow](/blog/ai-agent-vs-ai-workflow/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "spine clinic",
@@ -434,7 +424,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site doesn't list Joe's own rates. It does publish general market ranges: independent AI consultants charge $150 to $350 an hour, boutique firms $250 to $500, and large strategy firms $350 to $500 or more [1]. For a quote on your project, [get in touch](/contact/)."
+      "answer": "This site doesn't list Joe's rates. To ask about working with him, use the [contact page](/contact/). For general context only, published 2026 rate cards put independent AI consultants at $150 to $350 an hour [1]. AEO pricing depends mostly on scope, such as site size and the workstreams included [3], so Joe suggests fixing the scope first and then comparing providers on the same brief [5]."
     },
     {
       "q": "keyword research",
@@ -443,7 +433,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe's site treats keyword research as still useful but not sufficient on its own. Keywords show how people phrase demand, but they become a problem when they replace search intent, evidence, and useful content structure [4]. Modern keyword research looks past exact-match terms to user intent and conversational questions, and includes grouping terms by intent, checking how audiences search on different platforms, and reviewing competitor keywords [5]. For a deeper look, see [keyword research beyond traditional SEO](/blog/keyword-research-in-2025-beyond-traditional-seo/) [3]."
+      "answer": "Joe's site treats keyword research as still useful but incomplete on its own. Keywords show how people phrase demand, so keyword research still matters, but they become a problem when they replace intent, evidence, and useful structure [4]. Modern keyword research looks past exact-match terms to user intent and conversational questions, and it includes grouping terms by intent, researching across platforms, and analyzing competitors [5]. For deeper detail, see [keyword research beyond traditional SEO](/blog/keyword-research-in-2025-beyond-traditional-seo/) [3]."
     }
   ],
   "semantic": {
