@@ -1,9 +1,9 @@
 {
-  "ranAt": "2027-01-01T21:40:16.022Z",
-  "commit": "350d9b4",
+  "ranAt": "2027-01-02T15:13:47.913Z",
+  "commit": "9379c9b",
   "retrieval": {
     "questions": 60,
-    "passages": 1098,
+    "passages": 1105,
     "first": 47,
     "top3": 53,
     "reachedModel": 58,
@@ -30,12 +30,12 @@
       {
         "id": "citesExpected",
         "label": "Cites a page that holds the answer",
-        "passed": 54
+        "passed": 52
       },
       {
         "id": "linksAllowed",
         "label": "Uses only links found in the sources",
-        "passed": 58
+        "passed": 59
       },
       {
         "id": "short",
@@ -44,11 +44,11 @@
       }
     ],
     "offTopicReachedModel": 4,
-    "offTopicDeclined": 3,
-    "avgTokensIn": 2421,
-    "avgTokensOut": 326,
-    "ranAt": "2027-01-01T21:40:16.022Z",
-    "commit": "350d9b4"
+    "offTopicDeclined": 2,
+    "avgTokensIn": 2423,
+    "avgTokensOut": 345,
+    "ranAt": "2027-01-02T15:13:47.913Z",
+    "commit": "9379c9b"
   },
   "questions": [
     {
@@ -194,9 +194,9 @@
       "rank": 0,
       "pass": false,
       "failed": [
-        "Uses only links found in the sources"
+        "Cites a page that holds the answer"
       ],
-      "answer": "An AEO program from Joe covers five areas:\n\n- **Visibility baseline:** picking the questions your buyers ask and checking which brands each AI assistant cites today [4].\n- **Content structure:** rebuilding pages around direct, self-contained answers and question-based headings [4].\n- **Entities and schema:** consistent organization, person, service, and medical schema, plus off-site signals that tell AI systems who you are [4].\n- **Technical access:** AI crawler rules, server-rendered content, llms.txt, and page speed [4].\n- **Reporting:** citation share across assistants, tracked monthly alongside your SEO numbers [4].\n\nJoe works as a consultant, not an agency, and treats AEO, GEO, and AI S"
+      "answer": "Joe's AEO program covers five areas, according to [the AEO service page](/services/answer-engine-optimization/):\n\n- **Visibility baseline:** choosing the questions your buyers ask and checking which brands each AI assistant cites today [4].\n- **Content structure:** rebuilding pages around direct answers and question-based headings [4].\n- **Entities and schema:** consistent organization, person, service and medical schema, plus off-site signals [4].\n- **Technical access:** AI"
     },
     {
       "q": "What tools are used for answer engine optimization?",
@@ -253,7 +253,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe Unhammer is based in Colorado. His contact page says he is based in Denver and works with teams anywhere in the US [7]. His Parker page says he works with businesses in Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US, and describes him as based in Colorado's south metro [6]. Both pages place him in Colorado, so the exact base appears to vary by page."
+      "answer": "Joe is based in Colorado. The contact page lists Denver as his base and says he works with teams anywhere in the US [7]. His other pages describe him as based in Colorado's south metro, serving Parker, Castle Rock, Lone Tree, Highlands Ranch and Centennial, as well as teams across the US [6]. He also describes serving Colorado businesses in the Denver metro area [8]."
     },
     {
       "q": "What AI tools has Joe built?",
@@ -262,7 +262,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe has built **LandmAIn**, an AI-powered land intelligence platform for data center and energy site selection [4]. He has also built agentic AI tools, including chat functions, automations, plugins, browser extensions and Claude skills [4]. For a digital agency, he built research, content QA and reporting tools [5]. His AI agent work includes a map agent that passed all 65 test questions across three trials each [5]."
+      "answer": "Joe has built LandmAIn, an AI-powered land intelligence platform for data center and energy site selection, and he has also built a Colorado-focused tool for the same purpose [3][4]. He builds agentic AI tools such as chat functions, automations, plugins, browser extensions and Claude skills [4]. For a digital agency, he has built agentic research, QA and reporting tools [5]. He also builds custom AI agents, automations and custom AI software for clients [2]."
     },
     {
       "q": "What is LandmAIn?",
@@ -301,7 +301,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Yes. Joe builds mostly with Claude and the Model Context Protocol (MCP) [7], and his resume lists MCP among the agentic AI tools he builds [8]. He has built one MCP server for marketers, Launch Relay, which runs inside Claude and uses sample data [3][4]. To discuss a project, use the contact page at /contact/."
+      "answer": "Yes. Joe builds mostly with Claude and the Model Context Protocol (MCP) [7]. He built Launch Relay, an MCP server that marketers use from inside Claude, though it runs on invented sample data [3][4]. His resume lists Claude skills and MCP among his core skills [8]. To discuss a project, see the contact page at /contact/."
     },
     {
       "q": "What does an AI agent project involve?",
@@ -318,11 +318,8 @@
     {
       "q": "Do you offer AI strategy consulting?",
       "rank": 1,
-      "pass": false,
-      "failed": [
-        "Uses only links found in the sources"
-      ],
-      "answer": "Yes. Joe offers AI consulting that looks at how your team works today, finds the tasks where AI saves real time or improves quality, and turns that into a plan covering tools, what to build, rules, and how to measure results [2]. He also builds LLM applications, agents and data tools when a project calls for it, and many projects start as a strategy engagement [7]. For pricing or to discuss your situation, see [the contact page](/contact/)."
+      "pass": true,
+      "failed": []
     },
     {
       "q": "Can you help with a site migration?",
@@ -337,7 +334,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "To start a project with Joe, use the contact page at [get in touch](/contact/). Several pages on this site point there for help with setup, scoping or a full AEO diagnosis [3][6][8]. The site also lists a free [AI visibility checker](/ai-visibility-checker/) if you want a quick first read before reaching out [5]."
+      "answer": "You can reach Joe through the contact page at /contact/ [the contact page](/contact/). Several of the site's articles point to that same page for project help, including the pages on AEO pricing and connecting Claude to Search Console [2][3]. If you want a quick first read before reaching out, the site offers a free [AI visibility checker](/ai-visibility-checker/) [5]. Joe's [AEO audit](/audit/) also checks a single page for crawler access, answer structure, schema and trust signals [8]."
     },
     {
       "q": "Does Joe work with companies in Denver?",
@@ -366,8 +363,12 @@
     {
       "q": "seo how long",
       "rank": 0,
-      "pass": true,
-      "failed": []
+      "pass": false,
+      "failed": [
+        "Cites a page that holds the answer",
+        "Uses only links found in the sources"
+      ],
+      "answer": "Joe's site says SEO is a long-term investment, and timelines depend on your starting point, competition, and goals. Technical fixes and quick wins can show impact within weeks, meaningful organic traffic growth typically appears between three and six months, and substantial, compounding results are often visible at six to twelve months [3]. Visibility in AI search can shift faster [3]. For more, see the [FAQ](/faq/) or the [contact page](/contact/)."
     },
     {
       "q": "aeo vs geo",
@@ -424,7 +425,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "This site doesn't list Joe's rates. To ask about working with him, use the [contact page](/contact/). For general context only, published 2026 rate cards put independent AI consultants at $150 to $350 an hour [1]. AEO pricing depends mostly on scope, such as site size and the workstreams included [3], so Joe suggests fixing the scope first and then comparing providers on the same brief [5]."
+      "answer": "This site doesn't list Joe's own rates. For context, published 2026 rate cards put independent AI consultants at $150 to $350 an hour [1], and for AEO work, scope drives most of the price [3]. For a quote on your project, use the [contact page](/contact/)."
     },
     {
       "q": "keyword research",
@@ -433,7 +434,7 @@
       "failed": [
         "Cites a page that holds the answer"
       ],
-      "answer": "Joe's site treats keyword research as still useful but incomplete on its own. Keywords show how people phrase demand, so keyword research still matters, but they become a problem when they replace intent, evidence, and useful structure [4]. Modern keyword research looks past exact-match terms to user intent and conversational questions, and it includes grouping terms by intent, researching across platforms, and analyzing competitors [5]. For deeper detail, see [keyword research beyond traditional SEO](/blog/keyword-research-in-2025-beyond-traditional-seo/) [3]."
+      "answer": "Joe's site treats keyword research as still useful but incomplete on its own. Keywords show how people phrase demand, though they become a problem when they replace intent, evidence, and useful structure [4]. Modern keyword research looks past exact-match terms to search intent and conversational questions, and keyword tools can help group terms by intent [5]. Joe also suggests using search volume patterns, SERP features, and related keyword clusters to analyze intent at scale [3]. For a deeper look, see [keyword research beyond traditional SEO](/blog/keyword-research-in-2025-beyond-traditional-seo/) [3]."
     }
   ],
   "semantic": {
