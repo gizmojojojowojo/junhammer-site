@@ -128,7 +128,7 @@ body.inTower #topR,body.inTower #bottom,body.inTower #itemName{display:none}
 
 <div class="modal" id="startModal"><div class="card" style="max-width:620px">
   <h1>🏡 Block Town &amp; the Scary Tower 👻</h1>
-  <p>Build your dream house and a whole neighborhood, block by block, with tons of furniture. When you feel brave, climb the <b>Scary Tower</b> at the edge of town, but don't let the ghost catch you! Beat the tower to unlock secret treasure furniture.</p>
+  <p>Build your dream house and a whole neighborhood, block by block, with tons of furniture. When you feel brave, climb the <b>Scary Tower</b> at the edge of town. The ghost on the stairs is faster than you, so hide in the glowing cubbies! Reach the top to unlock secret treasure furniture.</p>
   <label class="lbl">Hair</label><div class="swatches" id="swHair"></div>
   <label class="lbl">Shirt</label><div class="swatches" id="swShirt"></div>
   <label class="lbl">Pants or skirt</label><div class="swatches" id="swPants"></div>
@@ -143,6 +143,7 @@ body.inTower #topR,body.inTower #bottom,body.inTower #itemName{display:none}
   <table class="help">
     <tr><td>↑ ↓ or W S</td><td>Walk forward and back</td></tr>
     <tr><td>← → </td><td>Turn the camera (A and D walk sideways)</td></tr>
+    <tr><td>Shift</td><td>Hold to run (in fly mode: go down)</td></tr>
     <tr><td>Space</td><td>Jump (in fly mode: go up)</td></tr>
     <tr><td>F</td><td>Fly on or off. Shift goes down.</td></tr>
     <tr><td>Click</td><td>Place the block or furniture from your hotbar</td></tr>
@@ -154,7 +155,7 @@ body.inTower #topR,body.inTower #bottom,body.inTower #itemName{display:none}
     <tr><td>P</td><td>Copy the block or furniture you're pointing at</td></tr>
     <tr><td>Cmd+Z</td><td>Undo</td></tr>
     <tr><td>Click doors, lamps, TVs, pianos, beds…</td><td>They do things! Beds switch day and night.</td></tr>
-    <tr><td>Scary Tower</td><td>Climb all 8 floors. Touch the glowing blue pads to save your spot. Green slime and spinning bars send you back. Stay ahead of the ghost!</td></tr>
+    <tr><td>Scary Tower</td><td>Walk up the long staircase, 18 levels high. A ghost walks up and down the stairs, and it's faster than you! When it comes, run into a cubby with a glowing heart above it and wait for it to go by. If it catches you, you start again at the beginning of your level, never from the very bottom.</td></tr>
   </table>
   <p style="font-size:13px;color:#8a6aa3">Your town saves by itself on this computer.</p>
   <button class="btn on" id="helpClose">Got it!</button>
@@ -163,6 +164,8 @@ body.inTower #topR,body.inTower #bottom,body.inTower #itemName{display:none}
 <div class="modal hidden" id="menuModal"><div class="card" style="max-width:520px">
   <h2>☰ Menu</h2>
   <div class="row"><button class="btn" id="mLook">👗 Change my look</button><button class="btn" id="mHelp">❓ How to play</button><button class="btn" id="mSave">💾 Save now</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="mFancy">✨ Fancy graphics: ON</button><button class="btn" id="mTowerReset">🔄 Start the Scary Tower over from Level 1</button></div>
+  <p style="font-size:13px;color:#8a6aa3">Fancy graphics adds sunshine shadows and glowing lights. Turn it off if the game feels slow.</p>
   <p style="font-size:13px;color:#8a6aa3" id="mBest"></p>
   <hr style="border:0;border-top:2px solid #f3e8fb;margin:14px 0">
   <button class="btn" id="mReset" style="background:#ffe1e1">🌱 Start a brand new town (erases this one)</button>
@@ -176,12 +179,13 @@ body.inTower #topR,body.inTower #bottom,body.inTower #itemName{display:none}
   <div class="row" style="justify-content:center"><button class="btn big on" id="wHome">🏡 Go home</button><button class="btn big" id="wAgain">👻 Climb again</button></div>
 </div></div>
 <script src="three.min.js"></script>
+<script src="js/CopyShader.js"></script><script src="js/LuminosityHighPassShader.js"></script><script src="js/EffectComposer.js"></script><script src="js/RenderPass.js"></script><script src="js/ShaderPass.js"></script><script src="js/UnrealBloomPass.js"></script>
 <script>
 (function(){
 'use strict';
 // ================= BLOCKS & TEXTURES =================
 // Every block texture is painted pixel by pixel into one 512x512 picture (the "atlas").
-const TS = 16, AT = 32, ATLAS_PX = TS * AT;
+const TS = 16, AT = 16, CELL = 32, ATLAS_PX = CELL * AT;   // each 16px tile sits in a 32px cell with a wrapped border, so distant blocks can be smoothed without colors bleeding
 const atlasCanvas = document.createElement('canvas'); atlasCanvas.width = atlasCanvas.height = ATLAS_PX;
 const actx = atlasCanvas.getContext('2d');
 let tileCount = 0;
@@ -191,9 +195,14 @@ function hexRGB(h){ return [(h >> 16) & 255, (h >> 8) & 255, h & 255]; }
 function shade(h, f){ const c = hexRGB(h); return 'rgb(' + c.map(v=>Math.max(0, Math.min(255, Math.round(v*f)))).join(',') + ')'; }
 // paint a tile: fn(px, rnd) where px(x, y, colorHexOrCss, brightness)
 function tile(name, fn){
-  const i = tileCount++, ox = (i % AT) * TS, oy = Math.floor(i / AT) * TS, rnd = mulberry(i*977 + 13);
-  const px = (x, y, col, f=1, a=1) => { actx.globalAlpha = a; actx.fillStyle = typeof col === 'number' ? shade(col, f) : col; actx.fillRect(ox + x, oy + y, 1, 1); actx.globalAlpha = 1; };
-  fn(px, rnd); TILE[name] = i; return i;
+  const i = tileCount++, ox = (i % AT) * CELL, oy = Math.floor(i / AT) * CELL, rnd = mulberry(i*977 + 13);
+  const tc = document.createElement('canvas'); tc.width = tc.height = TS; const tctx = tc.getContext('2d');
+  const px = (x, y, col, f=1, a=1) => { tctx.globalAlpha = a; tctx.fillStyle = typeof col === 'number' ? shade(col, f) : col; tctx.fillRect(x, y, 1, 1); tctx.globalAlpha = 1; };
+  fn(px, rnd);
+  actx.save(); actx.beginPath(); actx.rect(ox, oy, CELL, CELL); actx.clip();
+  for (let dy=-1; dy<=1; dy++) for (let dx=-1; dx<=1; dx++) actx.drawImage(tc, ox + 8 + dx*TS, oy + 8 + dy*TS);
+  actx.restore();
+  TILE[name] = i; return i;
 }
 const noise = (base, amt=0.12) => (px, r) => { for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, y, base, 1 - amt + r()*amt*2); };
 const solidT = (base, amt=0.06) => noise(base, amt);
@@ -207,8 +216,8 @@ const FLOWER = ['.#.#.','##o##','.#.#.','..g..','..g..'];
 function stamp(px, art, x0, y0, col, colMap){ art.forEach((row, y)=>[...row].forEach((ch, x)=>{ if (ch === '#') px(x0 + x, y0 + y, col); else if (colMap && colMap[ch]) px(x0 + x, y0 + y, colMap[ch]); })); }
 
 // ---- paint all tiles ----
-tile('grassTop', noise(0x5fbf3f, 0.14));
-tile('grassSide', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const g = y < 3 + ((x*7 + 3) % 3 === 0 ? 1 : 0); px(x, y, g ? 0x5fbf3f : 0x8a5a36, 0.85 + r()*0.25); } });
+tile('grassTop', noise(0x5aad3e, 0.16));
+tile('grassSide', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const g = y < 3 + ((x*7 + 3) % 3 === 0 ? 1 : 0); px(x, y, g ? 0x5aad3e : 0x8a5a36, 0.85 + r()*0.25); } });
 tile('dirt', noise(0x8a5a36, 0.16));
 tile('stone', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, y, 0x8c8c8c, r() < 0.1 ? 0.75 : 0.9 + r()*0.15); });
 tile('cobble', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const e = ((x + (y>>2)*3) % 5 === 0) || y % 5 === 0; px(x, y, 0x7d7d7d, e ? 0.6 : 0.85 + r()*0.25); } });
@@ -226,7 +235,7 @@ tile('sidewalk', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, 
 tile('roadLine', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const line = x >= 7 && x <= 8 && y > 2 && y < 13; px(x, y, line ? 0xffd84d : 0x4a4a52, 0.9 + r()*0.12); } });
 const COLORS = [['White',0xf7f7f7],['Pink',0xffb3d9],['Hot Pink',0xff4fb0],['Red',0xe23b3b],['Orange',0xff9a3c],['Yellow',0xffe14d],['Lime',0x8be04e],['Mint',0x8ff0c8],['Sky',0x8fd3ff],['Blue',0x3c78e2],['Lavender',0xc9b3ff],['Purple',0x8a4fd6],['Black',0x2a2a30],['Gray',0x9a9aa3],['Brown',0x8b5a2b]];
 COLORS.forEach(([n, c])=>tile('col' + n, (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, y, c, 0.94 + r()*0.08 - ((x + y) % 7 === 0 ? 0.04 : 0)); }));
-tile('wpHearts', pattern(0xffd6ea, 0xff5fa8, ()=>false)); { const i = TILE.wpHearts, ox = (i % AT)*TS, oy = Math.floor(i/AT)*TS; actx.fillStyle = '#ff5fa8'; [[1,1],[9,8]].forEach(([x,y])=>HEART.forEach((row,j)=>[...row].forEach((ch,k)=>{ if (ch === '#') actx.fillRect(ox + x + k, oy + y + j, 1, 1); }))); }
+tile('wpHearts', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, y, 0xffd6ea, 0.96 + r()*0.06); stamp(px, HEART, 1, 1, 0xff5fa8); stamp(px, HEART, 9, 8, 0xff5fa8); });
 tile('wpStars', (px)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, y, 0x2b2f6b); stamp(px, STAR, 1, 1, 0xffe14d); stamp(px, STAR, 9, 9, 0xffe14d); px(12, 3, 0xffffff); px(4, 12, 0xffffff); });
 tile('wpStripes', pattern(0xfff0f7, 0xff9fcf, (x)=>x % 4 < 2));
 tile('wpDots', pattern(0xc9b3ff, 0xffffff, (x, y)=>((x % 6 === 1 || x % 6 === 2) && (y % 6 === 1 || y % 6 === 2)) || ((x % 6 === 4 || x % 6 === 5) && (y % 6 === 4 || y % 6 === 5))));
@@ -249,6 +258,9 @@ tile('towerBrick', bricks(0x3d3450, 0x241e30));
 tile('towerStone', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, y, 0x4a3f5c, r() < 0.12 ? 0.65 : 0.85 + r()*0.2); });
 tile('torch', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const d = Math.hypot(x - 7.5, y - 8); px(x, y, d < 3 ? 0xfff27a : d < 5.5 ? 0xff9a3c : 0x3d3450, d < 5.5 ? 1 : 0.8 + r()*0.2); } });
 tile('towerPlat', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const e = x === 0 || y === 0 || x === 15 || y === 15; px(x, y, e ? 0x5a3d8a : 0x9d7fd0, e ? 1 : 0.92 + r()*0.14); } });
+tile('towerGlass', (px)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const edge = x === 0 || y === 0 || x === 15 || y === 15; px(x, y, edge ? 0x5a3d8a : 0xb48cff, 1, edge ? 0.95 : 0.3); } });
+tile('cubbyFloor', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const e = x === 0 || y === 0 || x === 15 || y === 15, d = Math.hypot(x - 7.5, y - 7.5); px(x, y, e ? 0x2e8b57 : d < 4 ? 0xb8ffd0 : 0x6bffa0, e ? 1 : 0.9 + r()*0.1); } });
+tile('cubbyLamp', (px)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const e = x < 2 || y < 2 || x > 13 || y > 13; const heart = ['.##.##.','#######','#######','.#####.','..###..','...#...']; const hx = x - 4, hy = y - 5; const inH = hx >= 0 && hy >= 0 && hx < 7 && hy < 6 && heart[hy][hx] === '#'; px(x, y, e ? 0x3d3450 : inH ? 0xffffff : 0xd18cff); } });
 tile('slime', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x, y, 0x5dff6a, r() < 0.12 ? 1.25 : 0.75 + r()*0.25); });
 tile('bounce', (px)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const ar = (y >= 3 && y <= 7 && Math.abs(x - 7.5) <= y - 2.5) || (y > 7 && y < 13 && x >= 6 && x <= 9); px(x, y, ar ? 0xffffff : 0xff7a2f); } });
 tile('truss', (px)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++){ const bar = x < 2 || x > 13 || y % 5 === 0 || y % 5 === 1; px(x, y, 0x9aa0b0, bar ? 1 : 1, bar ? 1 : 0); } });
@@ -262,7 +274,7 @@ tile('chocolate', (px, r)=>{ for (let y=0;y<16;y++) for (let x=0;x<16;x++) px(x,
 tile('bookshelf', (px, r)=>{ const C = [0xe23b3b,0x3c78e2,0x8be04e,0xff9a3c,0xc9b3ff,0xff4fb0]; for (let y=0;y<16;y++) for (let x=0;x<16;x++){ if (y % 8 === 0 || y % 8 === 7 || x === 0 || x === 15) px(x, y, 0xc4934f, 0.9); else px(x, y, C[(x + (y >> 3)*3) % 6], 0.85 + ((x * 13) % 3)*0.08); } });
 
 const atlasTex = new THREE.CanvasTexture(atlasCanvas);
-atlasTex.magFilter = THREE.NearestFilter; atlasTex.minFilter = THREE.NearestFilter; atlasTex.generateMipmaps = false;
+atlasTex.magFilter = THREE.NearestFilter; atlasTex.minFilter = THREE.LinearMipmapLinearFilter; atlasTex.generateMipmaps = true; atlasTex.encoding = THREE.sRGBEncoding;
 
 // ---- block definitions ----
 // flags: s = solid, t = see-through (glass/water), c = cutout (ladder bars), g = glows, k = kills (slime), b = bounces,
@@ -332,6 +344,9 @@ block('towerBrick','Tower Brick','Hidden','towerBrick','suh');
 block('towerStone','Tower Stone','Hidden','towerStone','suh');
 block('torch','Torch','Hidden','torch','sguh');
 block('towerPlat','Magic Platform','Hidden','towerPlat','sguh');
+block('towerGlass','Spooky Glass','Hidden','towerGlass','stuh');
+block('cubbyFloor','Hiding Spot','Hidden','cubbyFloor','sguh');
+block('cubbyLamp','Hiding Lamp','Hidden','cubbyLamp','sguh');
 block('slime','Slime','Hidden','slime','sgkuh');
 block('bounce','Bounce Pad','Hidden','bounce','sbuh');
 block('truss','Truss','Hidden','truss','cluh');
@@ -344,7 +359,7 @@ function blockIcon(id, size=64){
   const b = BLOCKS[id], c = document.createElement('canvas'); c.width = c.height = size;
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
   const s = size*0.42, cx = size/2, cy = size*0.5;
-  const tileAt = t => [(t % AT)*TS, Math.floor(t/AT)*TS];
+  const tileAt = t => [(t % AT)*CELL + 8, Math.floor(t/AT)*CELL + 8];
   const face = (t, m, dim) => { const [sx, sy] = tileAt(t); g.save(); g.setTransform(m[0], m[1], m[2], m[3], m[4], m[5]); g.drawImage(atlasCanvas, sx, sy, TS, TS, 0, 0, 1, 1); g.fillStyle = 'rgba(0,0,0,' + dim + ')'; g.fillRect(0, 0, 1, 1); g.restore(); };
   face(b.top, [s, s*0.5, -s, s*0.5, cx, cy - s], 0);
   face(b.side, [s, s*0.5, 0, s, cx - s, cy - s*0.5], 0.18);
@@ -572,8 +587,8 @@ F('batPlush','Bat Plush','Treasure',[ S(0.22,0.25,0.2,0,0.15,0,C.purple), K(0.06
 // ---------- turning the lists of shapes into meshes ----------
 const UNIT = {b:new THREE.BoxGeometry(1,1,1), c:new THREE.CylinderGeometry(0.5,0.5,1,14), s:new THREE.SphereGeometry(0.5,14,10), k:new THREE.ConeGeometry(0.5,1,14), t:new THREE.TorusGeometry(0.4,0.1,8,20)};
 const UNIT_HALF_RING = new THREE.TorusGeometry(0.4,0.1,8,20,Math.PI);
-const matFurn = new THREE.MeshLambertMaterial({vertexColors:true});
-const matFurnGlow = new THREE.MeshBasicMaterial({vertexColors:true});
+const matFurn = new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.62, metalness:0.0});
+const matFurnGlow = new THREE.MeshBasicMaterial({vertexColors:true, toneMapped:false});
 const matGhost = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.45, depthWrite:false});
 const furnGeoCache = {};
 function mergeParts(list){
@@ -587,7 +602,7 @@ function mergeParts(list){
     q.setFromEuler(e);
     m.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(sx || 0.001, sy || 0.001, sz || 0.001));
     g.applyMatrix4(m);
-    cc.setHex(color);
+    cc.setHex(color).convertSRGBToLinear();
     const P = g.attributes.position.array, N = g.attributes.normal.array;
     for (let i=0;i<P.length;i++){ pos.push(P[i]); nor.push(N[i]); }
     for (let i=0;i<P.length/3;i++) col.push(cc.r, cc.g, cc.b);
@@ -633,7 +648,7 @@ function makeFurnObject(def, ghost){
 }
 function setFurnOn(obj, on){ obj.traverse(o=>{ const k = o.userData.part; if (k === 'n' || k === 'an') o.visible = on; if (k === 'f' || k === 'af') o.visible = !on; }); }
 // ================= WORLD =================
-const WX = 160, WY = 96, WZ = 128, CS = 16;
+const WX = 160, WY = 320, WZ = 128, CS = 16;
 const GROUND = 6;                      // you stand at y = 6 on the grass
 const vox = new Uint8Array(WX*WY*WZ);
 let baseVox = null;                    // the freshly generated world, to save only your changes
@@ -768,10 +783,12 @@ function generateWorld(){
 const NCX = WX/CS, NCY = WY/CS, NCZ = WZ/CS;
 const chunks = new Map(), dirty = new Set();
 const worldGroup = new THREE.Group();
-const matOpaque = new THREE.MeshBasicMaterial({map:atlasTex, vertexColors:true});
-const matCut = new THREE.MeshBasicMaterial({map:atlasTex, vertexColors:true, alphaTest:0.5, side:THREE.DoubleSide});
-const matTrans = new THREE.MeshBasicMaterial({map:atlasTex, vertexColors:true, transparent:true, depthWrite:false, side:THREE.DoubleSide});
-const matGlow = new THREE.MeshBasicMaterial({map:atlasTex, vertexColors:true});
+// Phong = lit per pixel, so sunlight, shadows and lamp light all look smooth on the big block faces
+const matOpaque = new THREE.MeshPhongMaterial({map:atlasTex, vertexColors:true, shininess:0, specular:0x000000});
+const matCut = new THREE.MeshPhongMaterial({map:atlasTex, vertexColors:true, shininess:0, specular:0x000000, alphaTest:0.5, side:THREE.DoubleSide});
+const matTrans = new THREE.MeshPhongMaterial({map:atlasTex, vertexColors:true, shininess:60, specular:0x666666, transparent:true, depthWrite:false, side:THREE.DoubleSide});
+const matGlow = new THREE.MeshBasicMaterial({map:atlasTex, vertexColors:true, toneMapped:false});
+const matCutDepth = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, map:atlasTex, alphaTest:0.5});
 const FACES = [
   {n:[1,0,0],  c:[[1,0,1],[1,0,0],[1,1,0],[1,1,1]], s:0.8},
   {n:[-1,0,0], c:[[0,0,0],[0,0,1],[0,1,1],[0,1,0]], s:0.8},
@@ -780,13 +797,13 @@ const FACES = [
   {n:[0,0,1],  c:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]], s:0.7},
   {n:[0,0,-1], c:[[1,0,0],[0,0,0],[0,1,0],[1,1,0]], s:0.7}
 ];
-const AO_LEVEL = [0.5, 0.68, 0.84, 1];
+const AO_LEVEL = [0.42, 0.6, 0.8, 1];
 const opaqueAt = (x, y, z) => { const t = getB(x, y, z); return t !== 0 && BLOCKS[t].s && !BLOCKS[t].t; };
 function buildChunk(cx, cy, cz){
   const key = cx + ',' + cy + ',' + cz;
   const old = chunks.get(key);
   if (old) old.forEach(m=>{ worldGroup.remove(m); m.geometry.dispose(); });
-  const bufs = {o:{p:[],u:[],c:[],i:[]}, g:{p:[],u:[],c:[],i:[]}, t:{p:[],u:[],c:[],i:[]}, k:{p:[],u:[],c:[],i:[]}};
+  const bufs = {o:{p:[],u:[],c:[],i:[],n:[]}, g:{p:[],u:[],c:[],i:[],n:[]}, t:{p:[],u:[],c:[],i:[],n:[]}, k:{p:[],u:[],c:[],i:[],n:[]}};
   const e = 0.5/ATLAS_PX;
   for (let y=cy*CS; y<cy*CS+CS; y++) for (let z=cz*CS; z<cz*CS+CS; z++) for (let x=cx*CS; x<cx*CS+CS; x++){
     const t = vox[vi(x, y, z)]; if (!t) continue;
@@ -798,10 +815,11 @@ function buildChunk(cx, cy, cz){
       if (n !== 0){ const NB = BLOCKS[n]; if (NB.s && !NB.t) continue; if (n === t) continue; if (B.t && NB.t) continue; }
       if (ny >= WY && false) continue;
       const tileI = f === 2 ? B.top : f === 3 ? B.bottom : B.side;
-      const u0 = (tileI % AT)/AT + e, u1 = (tileI % AT + 1)/AT - e, v1 = 1 - Math.floor(tileI/AT)/AT - e, v0 = 1 - (Math.floor(tileI/AT) + 1)/AT + e;
+      const cx0 = (tileI % AT)*CELL + 8, cy0 = Math.floor(tileI/AT)*CELL + 8;
+      const u0 = cx0/ATLAS_PX, u1 = (cx0 + TS)/ATLAS_PX, v1 = 1 - cy0/ATLAS_PX, v0 = 1 - (cy0 + TS)/ATLAS_PX;
       const buf = bufs[pass], base = buf.p.length/3, ao = [];
       F.c.forEach((c, ci)=>{
-        buf.p.push(x + c[0], y + c[1], z + c[2]);
+        buf.p.push(x + c[0], y + c[1], z + c[2]); buf.n.push(F.n[0], F.n[1], F.n[2]);
         buf.u.push(ci === 0 || ci === 3 ? u0 : u1, ci < 2 ? v0 : v1);
         let lvl = 3;
         if (pass === 'o' || pass === 'k'){
@@ -812,7 +830,7 @@ function buildChunk(cx, cy, cz){
           lvl = (s1 && s2) ? 0 : 3 - (s1 + s2 + cc);
         }
         ao.push(lvl);
-        const b = pass === 'g' ? 0.9 + F.s*0.1 : F.s * AO_LEVEL[lvl];
+        const b = pass === 'g' ? 0.85 + F.s*0.15 : AO_LEVEL[lvl];
         buf.c.push(b, b, b);
       });
       if (ao[0] + ao[2] < ao[1] + ao[3]) buf.i.push(base+1, base+2, base+3, base+1, base+3, base);
@@ -826,9 +844,12 @@ function buildChunk(cx, cy, cz){
     g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(b.u, 2));
     g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3));
     g.setIndex(b.i); g.computeBoundingSphere();
     const m = new THREE.Mesh(g, mat); m.matrixAutoUpdate = false;
     if (k === 't') m.renderOrder = 2;
+    m.castShadow = (k === 'o' || k === 'k'); m.receiveShadow = (k !== 'g');
+    if (k === 'k') m.customDepthMaterial = matCutDepth;
     worldGroup.add(m); meshes.push(m);
   });
   chunks.set(key, meshes);
@@ -851,225 +872,263 @@ function setBlock(x, y, z, t){
 function rebuildDirty(max){ let n = 0; for (const k of dirty){ dirty.delete(k); const [a,b,c] = k.split(',').map(Number); buildChunk(a, b, c); if (++n >= max) break; } }
 function buildAllChunks(){ for (let cy=0; cy<NCY; cy++) for (let cz=0; cz<NCZ; cz++) for (let cx=0; cx<NCX; cx++) buildChunk(cx, cy, cz); dirty.clear(); }
 // ================= THE SCARY TOWER =================
-const TW = {x0:133, x1:155, z0:53, z1:75, cx:144, cz:64, levels:8};
-const slabY = j => 5 + 10*j;                        // floor j's block height (you stand one higher)
-const CORNERS = [[136,56],[152,56],[152,72],[136,72]];
-const LEVEL_NAMES = ['Spooky Stairs','Stepping Stones','Slime Pit','Vanishing Path','Moving Platforms','Bounce & Spin','Truss Climb','Final Fright'];
-const towerDyn = [];                                // moving, vanishing and spinning things
-const towerChecks = [];                             // checkpoint spots: {x, y, z, level}
-const TOP = {x:144.5, y:slabY(8)+1, z:64.5};
-function sideInfo(j, seg){
-  const sc = (3*j) % 4, a = CORNERS[(sc + seg) % 4], b = CORNERS[(sc + seg + 1) % 4];
-  const dx = Math.sign(b[0] - a[0]), dz = Math.sign(b[1] - a[1]);
-  let nx = -dz, nz = dx;                                         // a sideways direction...
-  if ((a[0] + nx*3 - TW.cx)**2 + (a[1] + nz*3 - TW.cz)**2 > (a[0] - TW.cx)**2 + (a[1] - TW.cz)**2){ nx = -nx; nz = -nz; } // ...pointing into the tower
-  return {a, dx, dz, nx, nz};
+// One long staircase spirals up inside the walls. Each trip around is a level (18 levels, about 300 blocks tall).
+// A ghost walks up and down the stairs of your level. It's faster than you, so you hide in the glowing cubbies.
+const TW = {x0:132, x1:156, z0:52, z1:76, cx:144.5, cz:64.5};
+const LAP = 64, LEVELS = 18, BASE_Y = 6, LEVEL_RISE = 16;
+const TOP_Y = BASE_Y + LEVEL_RISE*LEVELS;               // where you stand at the very top
+const PC = [[136.5,56.5],[152.5,56.5],[152.5,72.5],[136.5,72.5]];   // middle of the 4 corner landings
+const towerCubbies = [];
+const TOP = {x:144.5, y:TOP_Y, z:64.5};
+const LEVEL_NAMES = ['The Creaky Stairs','Cobweb Climb','The Whispering Steps','Bat Alley','Moonlight Landing','The Long Dark','Rattling Chains','The Cold Spot',
+  'Shadow Stairs','Pumpkin Patch Passage','The Howling Hall','Spider Steps','Midnight Climb','The Foggy Floors','Ghost Lights','Almost There','The Last Shiver','Treasure Tower Top'];
+function stepOff(f){ if (f < 1.5) return 0; if (f >= 14.5) return 4; const i = Math.min(12, Math.floor(f - 1.5)); return Math.floor((i + 1)/3); }
+function lapOffset(s){ s = ((s % LAP) + LAP) % LAP; const seg = Math.floor(s/16), f = s - seg*16; return seg*4 + stepOff(f); }
+function pathXZ(s){ s = ((s % LAP) + LAP) % LAP; const seg = Math.floor(s/16), f = s - seg*16, a = PC[seg], b = PC[(seg + 1) % 4]; return {x:a[0] + (b[0] - a[0])*f/16, z:a[1] + (b[1] - a[1])*f/16, dx:Math.sign(b[0] - a[0]), dz:Math.sign(b[1] - a[1])}; }
+function pathWorld(sg){ const k = Math.floor(sg/LAP), s = sg - k*LAP, p = pathXZ(s); return {x:p.x, y:BASE_Y + LEVEL_RISE*k + lapOffset(s), z:p.z, dx:p.dx, dz:p.dz}; }
+function projectS(x, z){
+  let best = null;
+  for (let seg=0; seg<4; seg++){
+    const a = PC[seg], b = PC[(seg + 1) % 4], vx = b[0] - a[0], vz = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, ((x - a[0])*vx + (z - a[1])*vz)/256));
+    const d = Math.hypot(x - a[0] - vx*t, z - a[1] - vz*t);
+    if (!best || d < best.d) best = {d, s:seg*16 + t*16};
+  }
+  return best;
 }
-function pathCell(j, t){ const seg = Math.min(2, Math.floor(t/16)), s = sideInfo(j, seg), f = t - seg*16; return {x:s.a[0] + s.dx*f, z:s.a[1] + s.dz*f, nx:s.nx, nz:s.nz, dx:s.dx, dz:s.dz}; }
-function towerPlat(j, t, len, wid, y, type){
-  const cells = [];
-  for (let i=0;i<len;i++){ const c = pathCell(j, t + i); for (let w=0; w<wid; w++) cells.push([c.x + c.nx*w, c.z + c.nz*w]); }
-  cells.forEach(([x, z])=>setRaw(x, y, z, type || BID.towerPlat));
-  return cells;
+function towerSG(x, y, z){ const pr = projectS(x, z); let s = pr.s; if (s >= LAP) s -= LAP; const k = Math.max(0, Math.min(LEVELS, Math.round((y - BASE_Y - lapOffset(s))/LEVEL_RISE))); return {sg:k*LAP + s, k, d:pr.d}; }
+// which lane cell is this, and how high is its step (within one level)?
+function laneOff(x, z){
+  const inX = (a, b) => x >= a && x <= b, inZ = (a, b) => z >= a && z <= b;
+  if (inX(135,137) && inZ(55,57)) return 0;
+  if (inX(151,153) && inZ(55,57)) return 4;
+  if (inX(151,153) && inZ(71,73)) return 8;
+  if (inX(135,137) && inZ(71,73)) return 12;
+  if (inX(138,150) && inZ(55,57)) return Math.floor((x - 138 + 1)/3);
+  if (inX(151,153) && inZ(58,70)) return 4 + Math.floor((z - 58 + 1)/3);
+  if (inX(138,150) && inZ(71,73)) return 8 + Math.floor((150 - x + 1)/3);
+  if (inX(135,137) && inZ(58,70)) return 12 + Math.floor((70 - z + 1)/3);
+  return null;
 }
-function towerDynBox(j, t, len, wid, y){
-  const cells = []; for (let i=0;i<len;i++){ const c = pathCell(j, t + i); for (let w=0; w<wid; w++) cells.push([c.x + c.nx*w, c.z + c.nz*w]); }
-  const xs = cells.map(c=>c[0]), zs = cells.map(c=>c[1]);
-  return {x0:Math.min(...xs), x1:Math.max(...xs) + 1, y0:y, y1:y + 1, z0:Math.min(...zs), z1:Math.max(...zs) + 1};
+// railing ring around the open middle: the height of the stairs beside it
+function railOffs(x, z){
+  const out = [];
+  if (z === 58 && x >= 138 && x <= 150) out.push(Math.floor((x - 138 + 1)/3));
+  if (x === 150 && z >= 58 && z <= 70) out.push(4 + Math.floor((z - 58 + 1)/3));
+  if (z === 70 && x >= 138 && x <= 150) out.push(8 + Math.floor((150 - x + 1)/3));
+  if (x === 138 && z >= 58 && z <= 70) out.push(12 + Math.floor((70 - z + 1)/3));
+  return out;
 }
 function buildTowerVoxels(){
-  towerDyn.length = 0; towerChecks.length = 0;
-  const {x0, x1, z0, z1} = TW, topWall = slabY(8) + 3;
-  // walls, floors and the hollow inside
+  towerCubbies.length = 0;
+  const {x0, x1, z0, z1} = TW, topWall = TOP_Y + 6;
+  const rnd = mulberry(1313);
+  // thick outer walls (3 blocks, so cubbies can be dug into them) and a hollow inside
   for (let y=5; y<=topWall; y++) for (let z=z0; z<=z1; z++) for (let x=x0; x<=x1; x++){
-    const wall = x === x0 || x === x1 || z === z0 || z === z1;
-    if (wall) setRaw(x, y, z, BID.towerBrick); else setRaw(x, y, z, y === 5 ? BID.towerStone : 0);
+    const wall = x <= x0 + 2 || x >= x1 - 2 || z <= z0 + 2 || z >= z1 - 2;
+    setRaw(x, y, z, wall ? BID.towerBrick : (y === 5 ? BID.towerStone : 0));
   }
-  for (let z=z0; z<=z1; z+=2){ setRaw(x0, topWall+1, z, BID.towerBrick); setRaw(x1, topWall+1, z, BID.towerBrick); }
-  for (let x=x0; x<=x1; x+=2){ setRaw(x, topWall+1, z0, BID.towerBrick); setRaw(x, topWall+1, z1, BID.towerBrick); }
-  // the front door
-  for (let y=6; y<=8; y++) for (let z=63; z<=65; z++) setRaw(x0, y, z, 0);
-  setRaw(x0, 9, 62, BID.torch); setRaw(x0, 9, 66, BID.torch);
-  for (let x=126; x<x0; x++) for (let z=62; z<=66; z++) setRaw(x, 5, z, BID.towerStone);
-  // torches all the way up, inside and out
-  for (let j=0; j<9; j++){ const y = slabY(j) + 5; if (y > topWall) continue;
-    for (let i=x0+3; i<x1; i+=6){ setRaw(i, y, z0, BID.torch); setRaw(i, y, z1, BID.torch); }
-    for (let i=z0+3; i<z1; i+=6){ setRaw(x0, y, i, BID.torch); setRaw(x1, y, i, BID.torch); } }
-  for (let j=1; j<=8; j++){ const S = slabY(j); for (let z=z0+1; z<z1; z++) for (let x=x0+1; x<x1; x++) setRaw(x, S, z, BID.towerStone); }
-  towerChecks.push({x:135.5, y:6, z:64.5, level:0});
-  for (let j=0; j<8; j++) buildLevel(j);
-  // the top: the treasure
-  const S8 = slabY(8);
-  for (let dz=-1; dz<=1; dz++) for (let dx=-1; dx<=1; dx++) setRaw(144 + dx, S8, 64 + dz, BID.gold);
-  genAdd('chest', 144, S8 + 1, 64, 0); genAdd('trophy', 143, S8 + 1, 63, 0); genAdd('crown', 145, S8 + 1, 63, 0);
-}
-function buildLevel(j){
-  const S0 = slabY(j), S1 = slabY(j + 1), h0 = S0 + 1;           // you start standing at h0
-  const top = S1 - 2;                                              // highest place you can stand under the next floor
-  const end = pathCell(j, 48);                                     // the corner with the climbing truss
-  // hole + truss up to the next floor
-  for (let y=S1-2; y<=S1; y++) setRaw(end.x, y, end.z, BID.truss);
-  // checkpoint pad on the next floor, next to the hole
-  const nxt = sideInfo(j + 1, 0);
-  const cpx = end.x + nxt.dx*2, cpz = end.z + nxt.dz*2;
-  if (j < 7){ setRaw(cpx, S1, cpz, BID.checkpoint); towerChecks.push({x:cpx + 0.5, y:S1 + 1, z:cpz + 0.5, level:j + 1}); }
-  else towerChecks.push({x:cpx + 0.5, y:S1 + 1, z:cpz + 0.5, level:8});
-  const final = () => { towerPlat(j, 45, 3, 1, top - 1); };       // last ledge next to the truss
-  const rise = (k, n, from=h0, to=top) => Math.round(from + (to - from) * (k + 1)/n) - 1;
-  const type = j;
-  if (type === 0){                                                    // Spooky Stairs
-    for (let k=0;k<14;k++) towerPlat(j, 3 + k*3, 2, 2, rise(k, 14));
-    final();
-  } else if (type === 1){                                             // Stepping Stones
-    for (let k=0;k<14;k++) towerPlat(j, 3 + k*3, 1, 1, rise(k, 14));
-    final();
-  } else if (type === 2){                                             // Slime Pit
-    const st = pathCell(j, 0);
-    for (let z=TW.z0+1; z<TW.z1; z++) for (let x=TW.x0+1; x<TW.x1; x++){ if (Math.abs(x - st.x) <= 2 && Math.abs(z - st.z) <= 2) continue; if (getB(x, S0, z) === BID.towerStone) setRaw(x, S0, z, BID.slime); }
-    for (let k=0;k<14;k++) towerPlat(j, 3 + k*3, k % 3 === 2 ? 2 : 1, 1, rise(k, 14));
-    final();
-  } else if (type === 3){                                             // Vanishing Path
-    towerPlat(j, 3, 2, 2, h0 - 1 + 0);
-    for (let k=0;k<13;k++){ const y = rise(k, 13, h0, top); towerDyn.push({kind:'vanish', box:towerDynBox(j, 6 + k*3, 2, 1, y), wait:0.7, back:2.5}); }
-    final();
-  } else if (type === 4){                                             // Moving Platforms
-    const A = [[3,h0],[15,h0+2],[30,h0+4],[44,h0+6]];
-    A.forEach(([t, s])=>towerPlat(j, t, 2, 2, s - 1));
-    final();
-    for (let i=0;i<3;i++){
-      const [ta, sa] = A[i], [tb] = A[i+1];
-      const b0 = towerDynBox(j, ta + 2, 2, 2, sa), b1 = towerDynBox(j, tb - 2, 2, 2, sa);
-      towerDyn.push({kind:'move', a:b0, b:b1, period:4.5 + i*0.4, phase:i*1.3});
+  for (let z=z0; z<=z1; z+=2){ setRaw(x0, topWall + 1, z, BID.towerBrick); setRaw(x1, topWall + 1, z, BID.towerBrick); }
+  for (let x=x0; x<=x1; x+=2){ setRaw(x, topWall + 1, z0, BID.towerBrick); setRaw(x, topWall + 1, z1, BID.towerBrick); }
+  // spooky windows on the outside
+  for (let y=14; y<topWall - 8; y+=9) for (let i=4; i<22; i+=6){ setRaw(x0, y, z0 + i, BID.towerGlass); setRaw(x1, y + 4, z0 + i, BID.towerGlass); setRaw(x0 + i, y + 2, z0, BID.towerGlass); setRaw(x0 + i, y + 6, z1, BID.towerGlass); }
+  // front door on the west side, opening onto the first landing
+  for (let y=6; y<=8; y++) for (let z=55; z<=57; z++) for (let x=x0; x<=x0 + 2; x++) setRaw(x, y, z, 0);
+  setRaw(x0, 9, 54, BID.torch); setRaw(x0, 9, 58, BID.torch);
+  for (let x=126; x<x0; x++) for (let z=55; z<=66; z++) setRaw(x, 5, z, BID.towerStone);
+  // the staircase, railings and torches, level by level
+  for (let k=0; k<LEVELS; k++){
+    const H = BASE_Y + LEVEL_RISE*k;
+    for (let z=55; z<=73; z++) for (let x=135; x<=153; x++){
+      const off = laneOff(x, z); if (off === null) continue;
+      const h = H + off;
+      setRaw(x, h - 1, z, BID.towerStone); if (h - 2 > 5) setRaw(x, h - 2, z, BID.towerBrick);
     }
-  } else if (type === 5){                                             // Bounce & Spin
-    towerPlat(j, 3, 3, 2, h0 - 1);
-    towerPlat(j, 7, 1, 1, h0 - 1, BID.bounce);
-    towerPlat(j, 9, 4, 2, h0 + 2);
-    for (let k=0;k<4;k++) towerPlat(j, 14 + k*3, 2, 2, h0 + 2);
-    const sp = pathCell(j, 20); towerDyn.push({kind:'spin', x:sp.x + 0.5 + sp.nx*0.5, y:h0 + 3.6, z:sp.z + 0.5 + sp.nz*0.5, len:2.6, speed:1.6});
-    towerPlat(j, 26, 1, 1, h0 + 2, BID.bounce);
-    towerPlat(j, 28, 4, 2, h0 + 5);
-    for (let k=0;k<4;k++) towerPlat(j, 33 + k*3, 1, 1, h0 + 5 + (k > 1 ? 1 : 0));
-    final();
-  } else if (type === 6){                                             // Truss Climb
-    towerPlat(j, 3, 5, 1, h0 - 1);
-    const t1 = pathCell(j, 8); for (let y=h0; y<h0+3; y++) setRaw(t1.x, y, t1.z, BID.truss);
-    towerPlat(j, 9, 5, 1, h0 + 2);
-    towerPlat(j, 16, 1, 1, h0 + 2);
-    const t2 = pathCell(j, 19); for (let y=h0+3; y<h0+6; y++) setRaw(t2.x, y, t2.z, BID.truss);
-    towerPlat(j, 18, 1, 1, h0 + 2);
-    towerPlat(j, 20, 5, 1, h0 + 5);
-    for (let k=0;k<6;k++) towerPlat(j, 27 + k*3, 1, 1, h0 + 5 + (k >= 3 ? 1 : 0));
-    final();
-  } else {                                                            // Final Fright
-    const st = pathCell(j, 0);
-    for (let z=TW.z0+1; z<TW.z1; z++) for (let x=TW.x0+1; x<TW.x1; x++){ if (Math.abs(x - st.x) <= 2 && Math.abs(z - st.z) <= 2) continue; if (getB(x, S0, z) === BID.towerStone) setRaw(x, S0, z, BID.slime); }
-    towerPlat(j, 3, 2, 1, h0);
-    for (let k=0;k<4;k++) towerDyn.push({kind:'vanish', box:towerDynBox(j, 6 + k*3, 1, 1, h0 + 1 + Math.floor(k/2)), wait:0.5, back:2.2});
-    towerPlat(j, 18, 2, 2, h0 + 2);
-    const sp = pathCell(j, 23); towerPlat(j, 21, 6, 1, h0 + 2);
-    towerDyn.push({kind:'spin', x:sp.x + 0.5, y:h0 + 3.6, z:sp.z + 0.5, len:2.4, speed:2.0});
-    towerPlat(j, 29, 2, 2, h0 + 3);
-    towerDyn.push({kind:'move', a:towerDynBox(j, 31, 2, 1, h0 + 4), b:towerDynBox(j, 37, 2, 1, h0 + 4), period:4, phase:0});
-    towerPlat(j, 40, 2, 1, h0 + 5);
-    towerPlat(j, 43, 1, 1, h0 + 6);
-    final();
+    for (let z=58; z<=70; z++) for (let x=138; x<=150; x++) railOffs(x, z).forEach(off=>{
+      const h = H + off; setRaw(x, h - 1, z, BID.towerBrick); setRaw(x, h, z, BID.towerBrick); setRaw(x, h + 1, z, BID.towerGlass);
+    });
+    [1, 7].forEach(i=>{
+      setRaw(138 + i, H + Math.floor((i + 1)/3) + 3, 54, BID.torch);
+      setRaw(154, H + 4 + Math.floor((i + 1)/3) + 3, 58 + i, BID.torch);
+      setRaw(150 - i, H + 8 + Math.floor((i + 1)/3) + 3, 74, BID.torch);
+      setRaw(134, H + 12 + Math.floor((i + 1)/3) + 3, 70 - i, BID.torch);
+    });
+    buildCubbies(k, H, rnd);
   }
+  // the top: a floor over the middle, the treasure and a view
+  for (let z=55; z<=73; z++) for (let x=135; x<=153; x++){
+    if (x <= 137 && z >= 58 && z <= 65) continue;                  // keep head room over the last steps
+    setRaw(x, TOP_Y - 1, z, BID.towerStone);
+    for (let y=TOP_Y; y<TOP_Y + 3; y++) if (getB(x, y, z) === BID.towerGlass || getB(x, y, z) === BID.towerBrick) setRaw(x, y, z, 0);
+  }
+  for (let dz=-1; dz<=1; dz++) for (let dx=-1; dx<=1; dx++) setRaw(144 + dx, TOP_Y - 1, 64 + dz, BID.gold);
+  [[140,60],[148,60],[140,68],[148,68]].forEach(([x,z])=>{ setRaw(x, TOP_Y, z, BID.crystal); });
+  genAdd('chest', 144, TOP_Y, 64, 0); genAdd('trophy', 143, TOP_Y, 63, 0); genAdd('crown', 145, TOP_Y, 63, 0);
+  genAdd('pumpkinFurn', 142, TOP_Y, 66, 0); genAdd('pumpkinFurn', 146, TOP_Y, 66, 0); genAdd('ghostPlush', 144, TOP_Y, 66, 0);
 }
-
-// ---- dynamic objects ----
-const towerGroup = new THREE.Group();
-const matVanish = new THREE.MeshLambertMaterial({color:0xb06cff, transparent:true, opacity:1, emissive:0x3a1060});
-const matMove = new THREE.MeshLambertMaterial({color:0x5fd0ff, emissive:0x0a3050});
-const matSpin = new THREE.MeshLambertMaterial({color:0xff4d6d, emissive:0x601020});
-function initTowerDynamics(){
-  while (towerGroup.children.length) towerGroup.remove(towerGroup.children[0]);
-  towerDyn.forEach(d=>{
-    if (d.kind === 'vanish'){
-      const b = d.box; d.mesh = new THREE.Mesh(new THREE.BoxGeometry(b.x1-b.x0, 1, b.z1-b.z0), matVanish.clone());
-      d.mesh.position.set((b.x0+b.x1)/2, b.y0 + 0.5, (b.z0+b.z1)/2); d.state = 'solid'; d.t = 0;
-    } else if (d.kind === 'move'){
-      d.mesh = new THREE.Mesh(new THREE.BoxGeometry(d.a.x1-d.a.x0, 0.5, d.a.z1-d.a.z0), matMove);
-      d.box = {...d.a, y1:d.a.y0 + 1}; d.box.y0 = d.a.y0 + 0.5; d.dx = 0; d.dz = 0;
-    } else if (d.kind === 'spin'){
-      d.mesh = new THREE.Group();
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(d.len*2, 0.3, 0.3), matSpin); d.mesh.add(bar);
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 2.4, 10), new THREE.MeshLambertMaterial({color:0x3d3450})); hub.position.y = -1.0; d.mesh.add(hub);
-      d.mesh.position.set(d.x, d.y, d.z); d.angle = 0;
+// cubbies: little hiding holes dug into the outer wall, only at some spots
+function buildCubbies(k, H, rnd){
+  const slots = [];
+  slots.push({s:0, x0:135, x1:137, z0:53, z1:55, off:0});
+  slots.push({s:16, x0:152, x1:154, z0:53, z1:55, off:4});
+  slots.push({s:32, x0:152, x1:154, z0:74, z1:76, off:8});
+  slots.push({s:48, x0:135, x1:137, z0:74, z1:76, off:12});
+  [0, 3, 6, 9].forEach(i=>{
+    const st = Math.floor((i + 1)/3);
+    slots.push({s:i + 2.5,      x0:138 + i, x1:140 + i, z0:53, z1:55, off:st});
+    slots.push({s:16 + i + 2.5, x0:154, x1:156, z0:58 + i, z1:60 + i, off:4 + st});
+    slots.push({s:32 + i + 2.5, x0:149 - i, x1:151 - i, z0:74, z1:76, off:8 + st});
+    slots.push({s:48 + i + 2.5, x0:133, x1:135, z0:69 - i, z1:71 - i, off:12 + st});
+  });
+  slots.sort((a, b)=>a.s - b.s);
+  const chosen = [slots[0]];
+  let last = 0;
+  while (last < LAP - 22){
+    const opts = slots.filter(o=>o.s - last >= 11 && o.s - last <= 22);
+    if (!opts.length) break;
+    const pick = opts[Math.floor(rnd()*opts.length)]; chosen.push(pick); last = pick.s;
+  }
+  chosen.forEach(c=>{
+    const h = H + c.off;
+    for (let z=c.z0; z<c.z1; z++) for (let x=c.x0; x<c.x1; x++){
+      setRaw(x, h - 1, z, BID.cubbyFloor);
+      for (let y=h; y<h + 3; y++) setRaw(x, y, z, 0);
     }
-    towerGroup.add(d.mesh);
+    // glowing heart lamps above the opening, on the inside face of the wall
+    if (c.z0 === 53){ setRaw(c.x0, h + 3, 54, BID.cubbyLamp); setRaw(c.x0 + 1, h + 3, 54, BID.cubbyLamp); }
+    else if (c.z0 === 74){ setRaw(c.x0, h + 3, 74, BID.cubbyLamp); setRaw(c.x0 + 1, h + 3, 74, BID.cubbyLamp); }
+    else if (c.x0 === 154){ setRaw(154, h + 3, c.z0, BID.cubbyLamp); setRaw(154, h + 3, c.z0 + 1, BID.cubbyLamp); }
+    else { setRaw(134, h + 3, c.z0, BID.cubbyLamp); setRaw(134, h + 3, c.z0 + 1, BID.cubbyLamp); }
+    towerCubbies.push({x0:c.x0, x1:c.x1, z0:c.z0, z1:c.z1, y:h, sg:k*LAP + c.s, level:k});
   });
 }
-function resetTowerDyn(){ towerDyn.forEach(d=>{ if (d.kind === 'vanish'){ d.state = 'solid'; d.t = 0; d.mesh.visible = true; d.mesh.material.opacity = 1; } }); }
-function updateTowerDyn(dt, time){
-  towerDyn.forEach(d=>{
-    if (d.kind === 'vanish'){
-      if (d.state === 'fading'){ d.t += dt; d.mesh.material.opacity = Math.max(0.15, 1 - d.t/d.wait); if (d.t >= d.wait){ d.state = 'gone'; d.t = 0; d.mesh.visible = false; } }
-      else if (d.state === 'gone'){ d.t += dt; if (d.t >= d.back){ d.state = 'solid'; d.mesh.visible = true; d.mesh.material.opacity = 1; } }
-    } else if (d.kind === 'move'){
-      const f = 0.5 - 0.5*Math.cos((time + d.phase)/d.period*Math.PI*2);
-      const nx0 = d.a.x0 + (d.b.x0 - d.a.x0)*f, nz0 = d.a.z0 + (d.b.z0 - d.a.z0)*f;
-      d.dx = nx0 - d.box.x0; d.dz = nz0 - d.box.z0;
-      const w = d.a.x1 - d.a.x0, dep = d.a.z1 - d.a.z0;
-      d.box.x0 = nx0; d.box.x1 = nx0 + w; d.box.z0 = nz0; d.box.z1 = nz0 + dep;
-      d.mesh.position.set(nx0 + w/2, d.box.y0 + 0.25, nz0 + dep/2);
-    } else if (d.kind === 'spin'){
-      d.angle += dt*d.speed; d.mesh.rotation.y = d.angle;
-    }
-  });
-}
-function towerBoxes(){ const out = []; towerDyn.forEach(d=>{ if (d.kind === 'vanish' && d.state !== 'gone') out.push({...d.box, ref:d}); else if (d.kind === 'move') out.push({...d.box, ref:d}); }); return out; }
-function spinnerHit(p){
-  for (const d of towerDyn){ if (d.kind !== 'spin') continue;
-    if (p.y > d.y + 0.2 || p.y + 1.7 < d.y - 0.2) continue;
-    const ex = Math.cos(d.angle), ez = -Math.sin(d.angle), rx = p.x - d.x, rz = p.z - d.z;
-    const along = Math.max(-d.len, Math.min(d.len, rx*ex + rz*ez));
-    if (Math.hypot(rx - ex*along, rz - ez*along) < 0.45) return true; }
-  return false;
+function inCubby(px, py, pz, hw){
+  for (const c of towerCubbies){
+    if (Math.abs(c.y - py) > 0.6) continue;
+    if (px - hw >= c.x0 - 0.05 && px + hw <= c.x1 + 0.05 && pz - hw >= c.z0 - 0.05 && pz + hw <= c.z1 + 0.05) return c;
+  }
+  return null;
 }
 const inTowerZone = (x, z) => x >= TW.x0 && x <= TW.x1 + 1 && z >= TW.z0 && z <= TW.z1 + 1;
 
 // ---- the ghost ----
 function makeGhost(){
   const g = new THREE.Group();
-  const body = new THREE.MeshLambertMaterial({color:0x5b2a86, emissive:0x2a0a45, transparent:true, opacity:0.92});
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.75, 18, 14), body); head.position.y = 1.2; g.add(head);
-  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.95, 1.0, 18, 1, true), body); skirt.position.y = 0.55; g.add(skirt);
-  for (let i=0;i<7;i++){ const t = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.45, 8), body); const a = i/7*Math.PI*2; t.position.set(Math.cos(a)*0.8, 0.0, Math.sin(a)*0.8); t.rotation.x = Math.PI; g.add(t); }
-  const eyeM = new THREE.MeshBasicMaterial({color:0xffe94d}), pupM = new THREE.MeshBasicMaterial({color:0x1a0626});
-  [-0.28, 0.28].forEach(x=>{ const e = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), eyeM); e.position.set(x, 1.35, 0.62); e.scale.z = 0.5; g.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), pupM); p.position.set(x, 1.32, 0.72); g.add(p); });
+  const body = new THREE.MeshPhongMaterial({color:new THREE.Color(0x6b35a0).convertSRGBToLinear(), emissive:new THREE.Color(0x2a0a45).convertSRGBToLinear(), shininess:30, transparent:true, opacity:0.93});
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.75, 24, 18), body); head.position.y = 1.2; g.add(head);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.95, 1.0, 24, 1, true), body); skirt.position.y = 0.55; g.add(skirt);
+  for (let i=0;i<8;i++){ const t = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.45, 8), body); const a = i/8*Math.PI*2; t.position.set(Math.cos(a)*0.82, 0.0, Math.sin(a)*0.82); t.rotation.x = Math.PI; g.add(t); }
+  const eyeM = new THREE.MeshBasicMaterial({color:0xfff27a, toneMapped:false}), pupM = new THREE.MeshBasicMaterial({color:0x1a0626});
+  [-0.28, 0.28].forEach(x=>{ const e = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), eyeM); e.position.set(x, 1.35, 0.62); e.scale.z = 0.5; g.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), pupM); p.position.set(x, 1.32, 0.72); g.add(p); });
   const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.1), pupM); mouth.position.set(0, 0.95, 0.68); g.add(mouth);
   for (let i=0;i<4;i++){ const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.1, 4), new THREE.MeshBasicMaterial({color:0xffffff})); tooth.position.set(-0.18 + i*0.12, 1.0, 0.72); tooth.rotation.x = Math.PI; g.add(tooth); }
-  const glow = new THREE.PointLight(0xb06cff, 1.2, 8); glow.position.y = 1; g.add(glow);
+  const glow = new THREE.PointLight(0xb06cff, 2.2, 9, 2); glow.position.y = 1; g.add(glow);
+  g.traverse(o=>{ if (o.isMesh) o.castShadow = true; });
   g.visible = false;
   return g;
 }
 // ================= GAME =================
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-renderer.setSize(innerWidth, innerHeight);
-$('game').appendChild(renderer.domElement);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, 0.08, 400);
-scene.fog = new THREE.Fog(0x8fd3ff, 60, 170);
-const hemi = new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.8); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(0.5, 1, 0.3); scene.add(sun);
-const furnGroup = new THREE.Group();
-scene.add(worldGroup, towerGroup, furnGroup);
-addEventListener('resize', ()=>{ renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); });
+const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
 
 // ---------- settings & state ----------
 const SW = {hair:[0xffd34d,0x8b5a2b,0x2a2a30,0xe2703a,0xff7ac6,0xc9b3ff,0x8fd3ff,0xffffff],
   shirt:[0xff7ac6,0xc9b3ff,0x8ff0c8,0x8fd3ff,0xffe14d,0xffffff,0xe23b3b,0x8a4fd6],
   pants:[0xff4fb0,0x3c78e2,0xc9b3ff,0x2a2a30,0x8ff0c8,0xffffff,0xffe14d,0x8b5a2b],
   skin:[0xffe0c4,0xf5cba7,0xe0ac80,0xc68642,0x8d5524,0x5c3a21]};
-const state = {look:{hair:0xffd34d, shirt:0xff7ac6, pants:0xff4fb0, skin:0xf5cba7}, ghost:1, unlocked:false, best:null, night:false,
+const state = {look:{hair:0xffd34d, shirt:0xff7ac6, pants:0xff4fb0, skin:0xf5cba7}, ghost:1, unlocked:false, best:null, night:false, towerLevel:0, fancy:true,
   hotbar:[{k:'b',id:'pinkbrick'},{k:'b',id:'oak'},{k:'b',id:'glass'},{k:'b',id:'roofPurple'},{k:'b',id:'wpHearts'},{k:'f',id:'bedPrincess'},{k:'f',id:'sofaPink'},{k:'f',id:'door'},{k:'f',id:'lampFloor'}],
   sel:0, mode:'build', fly:false, rot:0, manualRot:false};
+const SAVE_KEY = 'blocktown-save-v1';
+function loadSave(){ try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch(e){ return null; } }
+const saved0 = loadSave();
+if (saved0 && saved0.fancy === false) state.fancy = false;
 const furn = [];
 const undoStack = [];
+
+// ---------- renderer: sRGB color, filmic tone mapping, soft shadows ----------
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(state.fancy ? 1.5 : 1, window.devicePixelRatio || 1));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.88;
+renderer.shadowMap.enabled = state.fancy;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+$('game').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, 0.08, 800);
+scene.fog = new THREE.Fog(0xbfe3ff, 70, 240);
+
+// ---------- lights ----------
+const SUN_DIR = new THREE.Vector3(0.42, 0.8, 0.43).normalize();
+const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x5a4a3a, 0.5); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1d8, 1.25);
+sun.castShadow = state.fancy;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-48, right:48, top:48, bottom:-48, near:1, far:700});
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.045;
+scene.add(sun, sun.target);
+const lampLights = [];
+for (let i=0;i<8;i++){ const l = new THREE.PointLight(0xffb45a, 0, 11, 2); scene.add(l); lampLights.push(l); }
+
+// ---------- sky: gradient, sun, moon, stars and drifting clouds ----------
+const skyU = {top:{value:new THREE.Color()}, horizon:{value:new THREE.Color()}, bottom:{value:new THREE.Color()}, sunDir:{value:SUN_DIR.clone()}, night:{value:0}, spooky:{value:0}, time:{value:0}, linOut:{value:0}};
+const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.ShaderMaterial({
+  uniforms:skyU, side:THREE.BackSide, depthWrite:false, fog:false,
+  vertexShader:'varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }',
+  fragmentShader:`uniform vec3 top, horizon, bottom, sunDir; uniform float night, spooky, time, linOut; varying vec3 vDir;
+    float hash(vec3 p){ p = fract(p*0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x + p.y + p.z)); }
+    float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f);
+      float a = hash(vec3(i, 1.0)), b = hash(vec3(i + vec2(1.0, 0.0), 1.0)), c = hash(vec3(i + vec2(0.0, 1.0), 1.0)), d = hash(vec3(i + vec2(1.0, 1.0), 1.0));
+      return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
+    float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a*noise(p); p *= 2.03; a *= 0.5; } return v; }
+    void main(){
+      vec3 d = normalize(vDir); float h = d.y;
+      vec3 col = h > 0.0 ? mix(horizon, top, pow(h, 0.5)) : mix(horizon, bottom, min(1.0, -h*4.0));
+      float sd = max(dot(d, sunDir), 0.0);
+      vec3 sunCol = mix(vec3(1.0, 0.93, 0.75), vec3(0.85, 0.9, 1.0), night);
+      col += sunCol*(smoothstep(0.9986, 0.9993, sd)*1.4 + pow(sd, 24.0)*0.22*(1.0 - 0.5*night) + pow(sd, 4.0)*0.07*(1.0 - night));
+      if (h > 0.0){ vec3 sp = floor(d*260.0); float st = step(0.9965, hash(sp)); col += vec3(st)*night*(0.55 + 0.45*sin(time*3.0 + hash(sp + 7.0)*20.0))*smoothstep(0.0, 0.25, h); }
+      if (h > 0.01){ vec2 uv = d.xz/(h + 0.12)*1.3 + vec2(time*0.01, time*0.004);
+        float c = smoothstep(0.5, 0.8, fbm(uv));
+        vec3 cc = mix(vec3(1.0), vec3(0.32, 0.34, 0.5), night); cc = mix(cc, vec3(0.42, 0.28, 0.55), spooky);
+        col = mix(col, cc, c*smoothstep(0.01, 0.25, h)*0.85); }
+      if (linOut > 0.5) col = pow(col, vec3(2.2));
+      gl_FragColor = vec4(col, 1.0);
+    }`
+}));
+sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
+
+// ---------- bloom and a gentle finishing pass (glowing lamps, torches and ghost eyes) ----------
+let composer = null, bloomPass = null;
+const FinalShader = {uniforms:{tDiffuse:{value:null}, vignette:{value:0.35}},
+  vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
+  fragmentShader:`uniform sampler2D tDiffuse; uniform float vignette; varying vec2 vUv;
+    vec3 toSRGB(vec3 c){ c = max(c, 0.0); return mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
+    void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(l), c, 1.0);
+      c = toSRGB(c); vec2 d = vUv - 0.5; c *= 1.0 - dot(d, d)*vignette*1.5; gl_FragColor = vec4(c, 1.0); }`};
+function setupComposer(){
+  if (!state.fancy || !THREE.EffectComposer || !THREE.UnrealBloomPass) return;
+  try {
+    const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+    const hf = renderer.capabilities.isWebGL2 && renderer.extensions.get('EXT_color_buffer_float');
+    const opts = {type:hf ? THREE.HalfFloatType : THREE.UnsignedByteType, format:THREE.RGBAFormat};
+    const rt = (renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget) ? new THREE.WebGLMultisampleRenderTarget(size.x, size.y, opts) : new THREE.WebGLRenderTarget(size.x, size.y, opts);
+    composer = new THREE.EffectComposer(renderer, rt);
+    composer.addPass(new THREE.RenderPass(scene, camera));
+    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.45, 0.86);
+    composer.addPass(bloomPass);
+    composer.addPass(new THREE.ShaderPass(FinalShader));
+    composer.setSize(innerWidth, innerHeight);
+    skyU.linOut.value = 1;
+  } catch(e){ console.warn('fancy effects off', e); composer = null; skyU.linOut.value = 0; }
+}
+setupComposer();
+const furnGroup = new THREE.Group();
+scene.add(worldGroup, furnGroup);
+addEventListener('resize', ()=>{ renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); if (composer) composer.setSize(innerWidth, innerHeight); });
 
 // ---------- sounds ----------
 let AC = null;
@@ -1080,7 +1139,8 @@ const sfx = {
   jump:()=>tone(300, 0.15, 'sine', 0.08, 300), boing:()=>tone(200, 0.35, 'sine', 0.15, 600), click:()=>tone(800, 0.05, 'square', 0.05),
   chime:()=>[660,880,1320].forEach((f,i)=>tone(f, 0.25, 'sine', 0.1, 0, i*0.08)), boo:()=>{ tone(110, 0.8, 'sawtooth', 0.2, -60); tone(160, 0.6, 'square', 0.1, -100, 0.05); },
   win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f, 0.3, 'triangle', 0.14, 0, i*0.13)), note:()=>tone([523,587,659,784,880,1047][Math.floor(Math.random()*6)], 0.5, 'triangle', 0.15),
-  tune:()=>[784,659,523,659,784,784,784].forEach((f,i)=>tone(f, 0.25, 'sine', 0.1, 0, i*0.22)), door:()=>tone(240, 0.15, 'triangle', 0.08, -60)
+  tune:()=>[784,659,523,659,784,784,784].forEach((f,i)=>tone(f, 0.25, 'sine', 0.1, 0, i*0.22)), door:()=>tone(240, 0.15, 'triangle', 0.08, -60),
+  beat:()=>{ tone(70, 0.12, 'sine', 0.3); tone(58, 0.14, 'sine', 0.24, 0, 0.17); }, hide:()=>tone(440, 0.2, 'sine', 0.06, -200)
 };
 
 // ---------- avatar ----------
@@ -1091,10 +1151,10 @@ function faceTexture(skin){
   g.fillStyle = '#fff'; g.beginPath(); g.arc(22, 27, 2, 0, Math.PI*2); g.arc(46, 27, 2, 0, Math.PI*2); g.fill();
   g.fillStyle = 'rgba(255,120,170,.5)'; g.beginPath(); g.ellipse(12, 42, 5, 3, 0, 0, Math.PI*2); g.ellipse(52, 42, 5, 3, 0, 0, Math.PI*2); g.fill();
   g.strokeStyle = '#2a1a2e'; g.lineWidth = 3; g.beginPath(); g.arc(32, 40, 8, 0.2, Math.PI - 0.2); g.stroke();
-  const t = new THREE.CanvasTexture(c); return t;
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
 }
 function makeAvatar(look){
-  const g = new THREE.Group(), M = c => new THREE.MeshLambertMaterial({color:c});
+  const g = new THREE.Group(), M = c => new THREE.MeshStandardMaterial({color:lin(c), roughness:0.7});
   const skin = M(look.skin), shirt = M(look.shirt), pants = M(look.pants), hair = M(look.hair), shoe = M(0xffffff);
   const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
   const mk = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); g.add(p); return p; };
@@ -1102,10 +1162,10 @@ function makeAvatar(look){
   [legL, legR].forEach(l=>{ const m = box(0.2, 0.62, 0.24, pants); m.position.y = -0.31; l.add(m); const s = box(0.22, 0.12, 0.28, shoe); s.position.set(0, -0.66, 0.02); l.add(s); });
   const torso = box(0.5, 0.58, 0.28, shirt); torso.position.y = 1.01; g.add(torso);
   const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.4, 0.32, 16), pants); skirt.position.y = 0.66; g.add(skirt);
-  const heartM = new THREE.MeshLambertMaterial({color:0xffffff}); const h1 = box(0.1, 0.1, 0.02, heartM); h1.position.set(0, 1.08, 0.15); h1.rotation.z = Math.PI/4; g.add(h1);
+  const h1 = box(0.1, 0.1, 0.02, M(0xffffff)); h1.position.set(0, 1.08, 0.15); h1.rotation.z = Math.PI/4; g.add(h1);
   const armL = mk(-0.34, 1.26), armR = mk(0.34, 1.26);
   [armL, armR].forEach(a=>{ const m = box(0.17, 0.56, 0.2, shirt); m.position.y = -0.24; a.add(m); const h = box(0.15, 0.12, 0.17, skin); h.position.y = -0.56; a.add(h); });
-  const headMats = [skin, skin, skin, skin, new THREE.MeshLambertMaterial({map:faceTexture(look.skin)}), skin];
+  const headMats = [skin, skin, skin, skin, new THREE.MeshStandardMaterial({map:faceTexture(look.skin), roughness:0.7}), skin];
   const head = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.44, 0.42), headMats); head.position.y = 1.53; g.add(head);
   const top = box(0.48, 0.12, 0.46, hair); top.position.set(0, 1.76, -0.01); g.add(top);
   const back = box(0.48, 0.7, 0.12, hair); back.position.set(0, 1.42, -0.24); g.add(back);
@@ -1113,6 +1173,7 @@ function makeAvatar(look){
   const sideR = sideL.clone(); sideR.position.x = 0.24; g.add(sideR);
   const bangs = box(0.46, 0.1, 0.06, hair); bangs.position.set(0, 1.71, 0.2); g.add(bangs);
   const bowM = M(0xff4fb0); [-0.1, 0.1].forEach(x=>{ const b = box(0.13, 0.12, 0.06, bowM); b.position.set(0.14 + x, 1.84, 0.02); b.rotation.z = x > 0 ? -0.4 : 0.4; g.add(b); });
+  g.traverse(o=>{ if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
   g.userData = {legL, legR, armL, armR};
   return g;
 }
@@ -1121,48 +1182,52 @@ function rebuildAvatar(){ scene.remove(avatar); avatar = makeAvatar(state.look);
 const ghost = makeGhost(); scene.add(ghost);
 
 // ---------- player physics ----------
-const P = {x:SPAWN.x, y:SPAWN.y, z:SPAWN.z, vx:0, vy:0, vz:0, onGround:false, face:SPAWN.yaw, ground:null};
+const P = {x:SPAWN.x, y:SPAWN.y, z:SPAWN.z, vx:0, vy:0, vz:0, onGround:false, grounded:false, face:SPAWN.yaw, stepVis:0};
 const HW = 0.3, PH = 1.75;
-let camYaw = SPAWN.yaw, camPitch = 0.38, camDist = 7;
+let camYaw = SPAWN.yaw, camPitch = 0.38, camDist = 7, camY = SPAWN.y + 1.55;
 const keys = {};
 const solidCell = (x, y, z) => { const t = getB(x, y, z); return t !== 0 && BLOCKS[t].s; };
 function overlapsCells(px, py, pz, test){
   for (let y=Math.floor(py); y<=Math.floor(py + PH - 0.001); y++) for (let z=Math.floor(pz - HW); z<=Math.floor(pz + HW - 0.0001); z++) for (let x=Math.floor(px - HW); x<=Math.floor(px + HW - 0.0001); x++) if (test(x, y, z)) return {x, y, z};
   return null;
 }
-function boxHit(px, py, pz, boxes){ for (const b of boxes) if (px + HW > b.x0 && px - HW < b.x1 && pz + HW > b.z0 && pz - HW < b.z1 && py + PH > b.y0 && py < b.y1) return b; return null; }
-function moveAxis(axis, d, boxes){
+// walk up one-block steps by yourself (stairs!)
+function tryStepUp(){
+  if (state.fly || !P.grounded) return false;
+  const ny = Math.floor(P.y + 0.001) + 1; if (ny - P.y > 1.05) return false;
+  const old = P.y; P.y = ny;
+  if (!overlapsCells(P.x, P.y, P.z, solidCell)){ P.stepVis -= (ny - old); return true; }
+  P.y = old; return false;
+}
+function moveAxis(axis, d){
   if (!d) return;
   const steps = Math.ceil(Math.abs(d)/0.3), s = d/steps;
   for (let i=0;i<steps;i++){
     P[axis] += s;
-    const c = overlapsCells(P.x, P.y, P.z, solidCell), b = boxHit(P.x, P.y, P.z, boxes);
-    if (!c && !b) continue;
+    const c = overlapsCells(P.x, P.y, P.z, solidCell);
+    if (!c) continue;
     if (axis === 'y'){
-      if (s < 0){ P.y = Math.max(c ? c.y + 1 : -1e9, b ? b.y1 : -1e9); P.onGround = true; P.ground = b || null; }
-      else { P.y = Math.min(c ? c.y - PH : 1e9, b ? b.y0 - PH : 1e9) - 0.001; }
+      if (s < 0){ P.y = c.y + 1; P.onGround = true; } else P.y = c.y - PH - 0.001;
       P.vy = 0; return;
     }
-    const k = axis;
-    if (s > 0) P[k] = Math.min(c ? c[k] - HW : 1e9, b ? b[k + '0'] - HW : 1e9) - 0.001;
-    else P[k] = Math.max(c ? c[k] + 1 + HW : -1e9, b ? b[k + '1'] + HW : -1e9) + 0.001;
-    P['v' + k] = 0; return;
+    if (tryStepUp()) continue;
+    if (s > 0) P[axis] = c[axis] - HW - 0.001; else P[axis] = c[axis] + 1 + HW + 0.001;
+    P['v' + axis] = 0; return;
   }
 }
 const inSpookyZone = x => x >= 126;
 function updatePlayer(dt){
   const inTower = inTowerZone(P.x, P.z);
   if (inTower && state.fly){ state.fly = false; setFlyBtn(); toast('No flying in the Scary Tower! 👻'); }
-  // walking direction from the camera
   if (keys.ArrowLeft) camYaw += dt*2.4;
   if (keys.ArrowRight) camYaw -= dt*2.4;
   const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), st = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
   const fx = Math.sin(camYaw), fz = Math.cos(camYaw), rx = -fz, rz = fx;
   let mx = fx*f + rx*st, mz = fz*f + rz*st; const ml = Math.hypot(mx, mz);
-  const speed = state.fly ? 11 : 5.6;
+  const running = !state.fly && (keys.ShiftLeft || keys.ShiftRight);
+  const speed = state.fly ? 11 : running ? 8.4 : 5.6;
   if (ml > 0){ mx /= ml; mz /= ml; P.face = Math.atan2(mx, mz); }
   P.vx = mx*speed; P.vz = mz*speed;
-  const boxes = (P.x > TW.x0 - 2) ? towerBoxes() : [];
   const climb = overlapsCells(P.x, P.y, P.z, (x,y,z)=>{ const t = getB(x,y,z); return t && BLOCKS[t].l; });
   const water = overlapsCells(P.x, P.y + 0.3, P.z, (x,y,z)=>getB(x,y,z) === BID.water);
   if (state.fly){
@@ -1175,53 +1240,76 @@ function updatePlayer(dt){
     P.vy -= 28*dt; if (P.vy < -40) P.vy = -40;
     if (keys.Space && P.onGround){ P.vy = 9.2; sfx.jump(); }
   }
-  // ride moving platforms
-  if (P.onGround && P.ground && P.ground.ref && P.ground.ref.kind === 'move'){ moveAxis('x', P.ground.ref.dx, boxes); moveAxis('z', P.ground.ref.dz, boxes); }
-  const wasGround = P.onGround; P.onGround = false; P.ground = null;
-  moveAxis('x', P.vx*dt, boxes); moveAxis('z', P.vz*dt, boxes); moveAxis('y', P.vy*dt, boxes);
+  P.grounded = P.onGround;
+  P.onGround = false;
+  moveAxis('x', P.vx*dt); moveAxis('z', P.vz*dt); moveAxis('y', P.vy*dt);
   P.x = clamp(P.x, 0.4, WX - 0.4); P.z = clamp(P.z, 0.4, WZ - 0.4);
   if (P.y > WY + 20) P.y = WY + 20;
   if (P.y < -5){ respawnSomewhere(); return; }
-  // what are we standing on?
-  if (P.onGround){
-    if (P.ground && P.ground.ref && P.ground.ref.kind === 'vanish' && P.ground.ref.state === 'solid'){ P.ground.ref.state = 'fading'; P.ground.ref.t = 0; }
-    const under = getB(P.x, P.y - 0.05, P.z), under2 = [[HW-0.05,0],[-HW+0.05,0],[0,HW-0.05],[0,-HW+0.05]].map(([a,b])=>getB(P.x + a, P.y - 0.05, P.z + b));
-    const all = [under, ...under2];
-    if (all.includes(BID.slime)){ touchedDanger('slime'); return; }
-    if (all.includes(BID.bounce)){ P.vy = 15.5; P.onGround = false; sfx.boing(); }
-    if (under === BID.checkpoint) touchCheckpoint();
-  }
+  P.stepVis *= Math.exp(-dt*14);
   // trampolines
   for (const r of furn){ if (!r.def.bounce || Math.abs(r.y - P.y) > 1) continue; if (Math.abs(P.x - r.x - 0.5) < 0.85 && Math.abs(P.z - r.z - 0.5) < 0.85 && P.y < r.y + 0.75 && P.vy <= 0.5){ P.y = r.y + 0.55; P.vy = 14; sfx.boing(); } }
-  if (towerRun.active && spinnerHit(P)) touchedDanger('spin');
   // animate the avatar
-  const ud = avatar.userData, moving = ml > 0 && (P.onGround || wasGround), t = performance.now()/1000;
-  const sw = moving ? Math.sin(t*10)*0.7 : 0;
+  const ud = avatar.userData, moving = ml > 0 && (P.onGround || P.grounded), t = performance.now()/1000;
+  const sw = moving ? Math.sin(t*(running ? 15 : 10))*(running ? 0.95 : 0.7) : 0;
   ud.legL.rotation.x = sw; ud.legR.rotation.x = -sw; ud.armL.rotation.x = -sw; ud.armR.rotation.x = sw;
-  if (!P.onGround && !climb && !state.fly){ ud.armL.rotation.x = ud.armR.rotation.x = -2.6; }
+  if (!P.onGround && !P.grounded && !climb && !state.fly){ ud.armL.rotation.x = ud.armR.rotation.x = -2.6; }
   if (climb && !P.onGround){ const c = Math.sin(t*8)*0.5; ud.armL.rotation.x = -2.8 + c; ud.armR.rotation.x = -2.8 - c; }
-  avatar.position.set(P.x, P.y, P.z);
+  avatar.position.set(P.x, P.y + P.stepVis, P.z);
   let dy = P.face - avatar.rotation.y; while (dy > Math.PI) dy -= Math.PI*2; while (dy < -Math.PI) dy += Math.PI*2;
   avatar.rotation.y += dy*Math.min(1, dt*12);
 }
-function respawnSomewhere(){ if (towerRun.active) respawnCheckpoint(); else teleport(SPAWN.x, SPAWN.y, SPAWN.z, SPAWN.yaw); }
-function teleport(x, y, z, yaw){ P.x = x; P.y = y; P.z = z; P.vx = P.vy = P.vz = 0; if (yaw !== undefined){ camYaw = yaw; P.face = yaw; avatar.rotation.y = yaw; } }
+function respawnSomewhere(){ if (towerRun.active) respawnLevel(); else teleport(SPAWN.x, SPAWN.y, SPAWN.z, SPAWN.yaw); }
+function teleport(x, y, z, yaw){ P.x = x; P.y = y; P.z = z; P.vx = P.vy = P.vz = 0; P.stepVis = 0; camY = y + 1.55; if (yaw !== undefined){ camYaw = yaw; P.face = yaw; avatar.rotation.y = yaw; } }
 
 // ---------- camera ----------
-function updateCamera(){
-  const tx = P.x, ty = P.y + 1.55, tz = P.z;
+function updateCamera(dt){
+  camY += (P.y + P.stepVis + 1.55 - camY)*Math.min(1, dt*14);
+  const tx = P.x, ty = camY, tz = P.z;
   const first = camDist < 0.8;
   avatar.visible = !first;
   if (first){
-    camera.position.set(tx, P.y + 1.6, tz);
-    camera.lookAt(tx + Math.sin(camYaw)*Math.cos(camPitch), P.y + 1.6 - Math.sin(camPitch), tz + Math.cos(camYaw)*Math.cos(camPitch));
-    return;
+    camera.position.set(tx, ty + 0.05, tz);
+    camera.lookAt(tx + Math.sin(camYaw)*Math.cos(camPitch), ty + 0.05 - Math.sin(camPitch), tz + Math.cos(camYaw)*Math.cos(camPitch));
+  } else {
+    const dx = -Math.sin(camYaw)*Math.cos(camPitch), dy = Math.sin(camPitch), dz = -Math.cos(camYaw)*Math.cos(camPitch);
+    let d = camDist;
+    for (let s=0.3; s<=camDist; s+=0.15){ if (solidCell(tx + dx*s, ty + dy*s, tz + dz*s)){ d = Math.max(0.4, s - 0.3); break; } }
+    camera.position.set(tx + dx*d, ty + dy*d, tz + dz*d);
+    camera.lookAt(tx, ty, tz);
   }
-  const dx = -Math.sin(camYaw)*Math.cos(camPitch), dy = Math.sin(camPitch), dz = -Math.cos(camYaw)*Math.cos(camPitch);
-  let d = camDist;
-  for (let s=0.3; s<=camDist; s+=0.15){ if (solidCell(tx + dx*s, ty + dy*s, tz + dz*s)){ d = Math.max(0.4, s - 0.3); break; } }
-  camera.position.set(tx + dx*d, ty + dy*d, tz + dz*d);
-  camera.lookAt(tx, ty, tz);
+  sky.position.copy(camera.position);
+  // the sun's shadow box follows you, snapped to its pixel grid so shadows don't shimmer
+  const snap = 96/2048, px = Math.round(P.x/snap)*snap, py = Math.round(P.y/snap)*snap, pz = Math.round(P.z/snap)*snap;
+  sun.target.position.set(px, py, pz); sun.position.set(px + SUN_DIR.x*300, py + SUN_DIR.y*300, pz + SUN_DIR.z*300);
+}
+
+// ---------- lamp lights: the nearest glowing things light up the world around them ----------
+const GLOW_COLOR = {torch:0xff8a2a, lamp:0xffd98a, starLamp:0xffa8e0, cubbyLamp:0xc77dff, cubbyFloor:0x59ff9a, crystal:0x7ff5ff, pumpkin:0xff8a1f};
+let lampScanT = 0, lampSources = [];
+function scanLamps(){
+  const out = [], bx = Math.floor(P.x), by = Math.floor(P.y), bz = Math.floor(P.z);
+  for (let y=by - 8; y<=by + 12; y++) for (let z=bz - 18; z<=bz + 18; z++) for (let x=bx - 18; x<=bx + 18; x++){
+    const t = getB(x, y, z); if (!t || !BLOCKS[t].g) continue;
+    const col = GLOW_COLOR[BLOCKS[t].key]; if (!col) continue;
+    out.push({x:x + 0.5, y:y + 0.5, z:z + 0.5, c:col, i:BLOCKS[t].key === 'cubbyFloor' ? 0.6 : 1.4, fl:BLOCKS[t].key === 'torch'});
+  }
+  furn.forEach(r=>{ if (r.def.use === 'lamp' && r.on){ const d = (r.x + 0.5 - P.x)**2 + (r.z + 0.5 - P.z)**2; if (d < 900) out.push({x:r.x + 0.5, y:r.y + (r.id === 'streetlamp' ? 2.6 : r.id === 'lampFloor' ? 1.4 : 0.6), z:r.z + 0.5, c:0xffd08a, i:r.id === 'streetlamp' ? 1.5 : 1.0}); } });
+  out.forEach(o=>o.d = (o.x - P.x)**2 + (o.y - P.y - 1)**2 + (o.z - P.z)**2);
+  out.sort((a, b)=>a.d - b.d);
+  const pick = [];
+  for (const o of out){ if (pick.length >= lampLights.length) break; if (pick.some(p=>(p.x - o.x)**2 + (p.y - o.y)**2 + (p.z - o.z)**2 < 9)) continue; pick.push(o); }
+  lampSources = pick;
+}
+function updateLamps(dt, dark){
+  lampScanT -= dt; if (lampScanT <= 0){ scanLamps(); lampScanT = 0.4; }
+  const t = performance.now()/1000;
+  lampLights.forEach((l, i)=>{
+    const s = lampSources[i];
+    if (!s){ l.intensity = 0; return; }
+    l.position.set(s.x, s.y, s.z); l.color.setHex(s.c);
+    l.intensity = 1.7*s.i*(0.1 + 0.9*dark)*(s.fl ? 0.85 + 0.15*Math.sin(t*13 + i*2.1) + 0.05*Math.sin(t*31 + i) : 1);
+  });
 }
 
 // ---------- furniture in the world ----------
@@ -1232,16 +1320,18 @@ function placeFurnRecord(rec){
   obj.rotation.y = (rec.r || 0)*Math.PI/2;
   if (rec.on === undefined) rec.on = rec.def.on !== false;
   setFurnOn(obj, rec.on);
+  obj.traverse(o=>{ if (o.isMesh && o.material === matFurn){ o.castShadow = true; o.receiveShadow = true; } });
   obj.userData.rec = rec; rec.obj = obj;
   furnGroup.add(obj); furn.push(rec);
+  lampScanT = 0;
   return rec;
 }
-function removeFurnRecord(rec){ furnGroup.remove(rec.obj); const i = furn.indexOf(rec); if (i >= 0) furn.splice(i, 1); }
+function removeFurnRecord(rec){ furnGroup.remove(rec.obj); const i = furn.indexOf(rec); if (i >= 0) furn.splice(i, 1); lampScanT = 0; }
 function furnPlain(r){ return {id:r.id, x:r.x, y:r.y, z:r.z, r:r.r || 0, oy:r.oy || 0, on:r.on}; }
 function useFurn(rec){
   const u = rec.def.use, id = rec.id;
   if (u === 'door'){ rec.open = !rec.open; sfx.door(); }
-  else if (u === 'lamp' || u === 'tv'){ rec.on = !rec.on; setFurnOn(rec.obj, rec.on); sfx.click(); }
+  else if (u === 'lamp' || u === 'tv'){ rec.on = !rec.on; setFurnOn(rec.obj, rec.on); sfx.click(); lampScanT = 0; }
   else if (u === 'piano') sfx.note();
   else if (u === 'music') sfx.tune();
   else if (/^bed|bunkbed|crib/.test(id)){ setNight(!state.night); toast(state.night ? '🌙 Good night! Sweet dreams!' : '☀️ Good morning!'); }
@@ -1267,11 +1357,11 @@ function voxelRay(o, d, max){
   }
   return null;
 }
-const hl = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.01, 1.01, 1.01)), new THREE.LineBasicMaterial({color:0xffffff}));
+const hl = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.01, 1.01, 1.01)), new THREE.LineBasicMaterial({color:0xffffff, toneMapped:false}));
 hl.visible = false; scene.add(hl);
 const ghostBlock = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.35, depthWrite:false}));
 ghostBlock.visible = false; scene.add(ghostBlock);
-const furnBox = new THREE.BoxHelper(new THREE.Object3D(), 0xffffff); furnBox.visible = false; scene.add(furnBox);
+const furnBox = new THREE.BoxHelper(new THREE.Object3D(), 0xffffff); furnBox.material.toneMapped = false; furnBox.visible = false; scene.add(furnBox);
 const ghostFurnCache = {}; let ghostFurn = null;
 let aim = null;
 function currentItem(){ return state.hotbar[state.sel]; }
@@ -1345,6 +1435,7 @@ function doAction(breaking){
       const b = BLOCKS[aim.b];
       if (b.u || inSpookyZone(aim.x)) return toast(inSpookyZone(aim.x) ? 'The spooky zone can\'t be changed 👻' : 'That block can\'t be broken');
       undoStack.push({t:'block', x:aim.x, y:aim.y, z:aim.z, before:aim.b, after:0}); setBlock(aim.x, aim.y, aim.z, 0); sfx.brk();
+      if (b.g) lampScanT = 0;
     }
     trimUndo(); return;
   }
@@ -1354,6 +1445,7 @@ function doAction(breaking){
   if (it.k === 'b'){
     const id = BID[it.id], before = getB(p.x, p.y, p.z);
     setBlock(p.x, p.y, p.z, id); undoStack.push({t:'block', x:p.x, y:p.y, z:p.z, before, after:id});
+    if (BLOCKS[id].g) lampScanT = 0;
   } else {
     const rec = placeFurnRecord({id:it.id, x:p.x, y:p.y, z:p.z, r:p.r, oy:p.oy});
     undoStack.push({t:'fadd', rec});
@@ -1366,7 +1458,7 @@ function undo(){
   if (u.t === 'block') setBlock(u.x, u.y, u.z, u.before);
   else if (u.t === 'fadd') removeFurnRecord(u.rec);
   else if (u.t === 'fdel') placeFurnRecord({...u.rec});
-  sfx.click();
+  lampScanT = 0; sfx.click();
 }
 function pickAimed(){
   computeAim(); if (!aim) return;
@@ -1411,14 +1503,15 @@ addEventListener('blur', ()=>{ for (const k in keys) keys[k] = false; });
 
 // ---------- HUD ----------
 let toastT = 0;
-function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('show'), 2600); }
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('show'), 3000); }
 const iconCache = {};
 let thumbR = null, thumbScene = null, thumbCam = null;
 function furnIcon(id){
   if (iconCache['f:' + id]) return iconCache['f:' + id];
   if (!thumbR){
     thumbR = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); thumbR.setSize(96, 96); thumbR.setPixelRatio(1);
-    thumbScene = new THREE.Scene(); thumbScene.add(new THREE.HemisphereLight(0xffffff, 0x99aabb, 0.9)); const dl = new THREE.DirectionalLight(0xffffff, 0.5); dl.position.set(1, 2, 1.5); thumbScene.add(dl);
+    thumbR.outputEncoding = THREE.sRGBEncoding; thumbR.toneMapping = THREE.ACESFilmicToneMapping;
+    thumbScene = new THREE.Scene(); thumbScene.add(new THREE.HemisphereLight(0xffffff, 0x99aabb, 1.0)); const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(1, 2, 1.5); thumbScene.add(dl);
     thumbCam = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
   }
   const def = FID[id], obj = makeFurnObject(def); setFurnOn(obj, def.on !== false); thumbScene.add(obj);
@@ -1444,12 +1537,18 @@ $('bFly').onclick = toggleFly;
 $('bUndo').onclick = undo;
 $('bDay').onclick = ()=>setNight(!state.night);
 $('bHome').onclick = ()=>{ if (towerRun.active) endRun(); teleport(SPAWN.x, SPAWN.y, SPAWN.z, SPAWN.yaw); };
-$('bTower').onclick = ()=>{ if (towerRun.active) return; teleport(127.5, GROUND, 64.5, Math.PI/2); state.fly = false; setFlyBtn(); toast('👻 Walk through the door to start climbing!'); };
-$('bMenu').onclick = ()=>{ $('mBest').textContent = state.best ? '🏆 Your best Scary Tower time: ' + fmtTime(state.best) : 'You haven\'t beaten the Scary Tower yet.'; $('menuModal').classList.remove('hidden'); };
+$('bTower').onclick = ()=>{ if (towerRun.active) return; teleport(127.5, GROUND, 56.5, Math.PI/2); state.fly = false; setFlyBtn(); toast('👻 Walk through the door to start climbing!'); };
+$('bMenu').onclick = ()=>{
+  $('mBest').textContent = (state.best ? '🏆 Your best Scary Tower time: ' + fmtTime(state.best) + '. ' : 'You haven\'t reached the top of the Scary Tower yet. ') + (state.towerLevel > 0 ? 'Your saved spot: Level ' + (state.towerLevel + 1) + ' of ' + LEVELS + '.' : '');
+  $('mFancy').textContent = state.fancy ? '✨ Fancy graphics: ON' : '✨ Fancy graphics: OFF';
+  $('menuModal').classList.remove('hidden');
+};
 $('menuClose').onclick = ()=>$('menuModal').classList.add('hidden');
 $('mHelp').onclick = ()=>{ $('menuModal').classList.add('hidden'); $('helpModal').classList.remove('hidden'); };
 $('mSave').onclick = ()=>{ save(); toast('💾 Saved!'); };
 $('mLook').onclick = ()=>{ $('menuModal').classList.add('hidden'); $('startModal').classList.remove('hidden'); };
+$('mFancy').onclick = ()=>{ state.fancy = !state.fancy; save(); location.reload(); };
+$('mTowerReset').onclick = ()=>{ state.towerLevel = 0; if (towerRun.active) endRun(); save(); toast('🔄 The Scary Tower will start from Level 1 next time'); $('menuModal').classList.add('hidden'); };
 let resetArmed = false;
 $('mReset').onclick = ()=>{ if (!resetArmed){ resetArmed = true; $('mReset').textContent = '⚠️ Click again to erase your town forever'; return; } try { localStorage.removeItem(SAVE_KEY); } catch(e){} location.reload(); };
 $('helpClose').onclick = ()=>$('helpModal').classList.add('hidden');
@@ -1467,122 +1566,145 @@ function renderCatalog(){
   const items = [];
   BLOCKS.forEach(b=>{ if (b && !b.h && b.cat === catTab) items.push({k:'b', id:b.key, lock:b.r && !state.unlocked}); });
   FURN.forEach(d=>{ if (!d.hidden && d.cat === catTab) items.push({k:'f', id:d.id, lock:d.reward && !state.unlocked}); });
-  $('catGrid').innerHTML = (catTab === 'Treasure' && !state.unlocked ? '<div class="catHint" style="grid-column:1/-1">🔒 Beat the Scary Tower to unlock these treasures!</div>' : '') +
+  $('catGrid').innerHTML = (catTab === 'Treasure' && !state.unlocked ? '<div class="catHint" style="grid-column:1/-1">🔒 Reach the top of the Scary Tower to unlock these treasures!</div>' : '') +
     items.map(it=>'<div class="item' + (it.lock ? ' locked' : '') + '" data-k="' + it.k + '" data-id="' + it.id + '"><img src="' + itemIcon(it) + '">' + itemName(it) + (it.k === 'f' && FID[it.id].size ? '<br><span style="color:#b39bc8">' + FID[it.id].size + '</span>' : '') + '</div>').join('');
 }
 $('catTabs').addEventListener('click', e=>{ const b = e.target.closest('button'); if (b){ catTab = b.dataset.c; renderCatalog(); } });
 $('catGrid').addEventListener('click', e=>{ const el = e.target.closest('.item'); if (!el || el.classList.contains('locked')) return; state.hotbar[state.sel] = {k:el.dataset.k, id:el.dataset.id}; renderHotbar(); $('catModal').classList.add('hidden'); setMode('build'); showItemName(); sfx.click(); });
 
-// ---------- day, night and the spooky sky ----------
+// ---------- day, night, the spooky zone and inside the tower ----------
 function setNight(n){ state.night = n; $('bDay').textContent = n ? '☀️ Day' : '🌙 Night'; }
-const skyDay = new THREE.Color(0x8fd3ff), skyNight = new THREE.Color(0x141a3a), skySpooky = new THREE.Color(0x2a1640), skyTmp = new THREE.Color();
-let nightF = 0;
-function updateSky(dt){
-  nightF += ((state.night ? 1 : 0) - nightF)*Math.min(1, dt*2);
-  const spooky = clamp((P.x - 112)/14, 0, 1);
-  skyTmp.copy(skyDay).lerp(skyNight, nightF).lerp(skySpooky, spooky*0.85);
-  scene.background = skyTmp; scene.fog.color.copy(skyTmp);
-  scene.fog.near = 60 - spooky*40; scene.fog.far = 170 - spooky*95;
-  const lit = 1 - nightF*0.62 - spooky*0.35*(1 - nightF);
-  matOpaque.color.setScalar(lit); matCut.color.setScalar(lit); matTrans.color.setScalar(lit);
-  hemi.intensity = 0.8*lit; sun.intensity = 0.55*lit;
-  hemi.color.setHex(spooky > 0.5 ? 0xd8c0ff : 0xffffff);
+const SKY = {dayTop:new THREE.Color(0x3d8fe0), dayHor:new THREE.Color(0xc4e6ff), nightTop:new THREE.Color(0x050920), nightHor:new THREE.Color(0x1d2b57),
+  spTop:new THREE.Color(0x12061d), spHor:new THREE.Color(0x4a2a66), ground:new THREE.Color(0x6f8f5a)};
+let nightF = 0, spookyF = 0, insideF = 0;
+const tmpTop = new THREE.Color(), tmpHor = new THREE.Color();
+function updateSky(dt, time){
+  const k = Math.min(1, dt*2);
+  nightF += ((state.night ? 1 : 0) - nightF)*k;
+  spookyF += (clamp((P.x - 112)/14, 0, 1) - spookyF)*k;
+  insideF += ((inTowerZone(P.x, P.z) && P.y < TOP_Y - 2 ? 1 : 0) - insideF)*Math.min(1, dt*3);
+  tmpTop.copy(SKY.dayTop).lerp(SKY.nightTop, nightF).lerp(SKY.spTop, spookyF*0.8);
+  tmpHor.copy(SKY.dayHor).lerp(SKY.nightHor, nightF).lerp(SKY.spHor, spookyF*0.8);
+  skyU.top.value.copy(tmpTop); skyU.horizon.value.copy(tmpHor); skyU.bottom.value.copy(tmpHor).multiplyScalar(0.8);
+  skyU.night.value = Math.max(nightF, spookyF*0.6); skyU.spooky.value = spookyF; skyU.time.value = time;
+  const fogC = tmpHor.clone().lerp(new THREE.Color(0x1a0d26), insideF*0.8).convertSRGBToLinear();
+  scene.fog.color.copy(fogC); scene.background = fogC;
+  scene.fog.near = 70 - spookyF*45 - insideF*15; scene.fog.far = 240 - spookyF*130 - insideF*45;
+  sun.color.setHex(nightF > 0.5 ? 0x9fb4ff : 0xfff1d8);
+  sun.intensity = (1.05*(1 - nightF) + 0.14*nightF)*(1 - spookyF*0.45);
+  hemi.intensity = (0.5*(1 - nightF) + 0.07*nightF)*(1 - spookyF*0.35)*(1 - insideF*0.3);
+  hemi.color.setHex(spookyF > 0.5 ? 0xd2b8ff : 0xcfe6ff);
+  if (bloomPass) bloomPass.strength = 0.45 + 0.4*Math.max(nightF, insideF);
+  return Math.max(nightF, spookyF*0.7, insideF);
 }
 
-// ---------- the Scary Tower run ----------
-const towerRun = {active:false, level:0, check:towerChecks[0], time:0, trail:[], trailT:0, delay:0, booT:0};
-const GHOST_SPEED = [0, 2.3, 3.3, 4.3];
+// ---------- the Scary Tower climb ----------
+const GHOST_V = [0, 6.6, 7.6, 9.0];
+const towerRun = {active:false, level:0, startLevel:0, time:0, booT:0, hbT:0, hidden:false, mon:{sg:0, dir:-1, mode:'patrol', pause:0}};
 function fmtTime(s){ const m = Math.floor(s/60), r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); }
+function levelStart(k){ return pathWorld(k*LAP); }
+function teleportLevel(k){ const p = levelStart(k); teleport(p.x, p.y, p.z, Math.PI/2); }
+function resetMonster(){ const k = towerRun.level; towerRun.mon = {sg:k*LAP + LAP - 0.6, dir:-1, mode:'patrol', pause:4}; const p = pathWorld(towerRun.mon.sg); ghost.position.set(p.x, p.y + 0.35, p.z); ghost.visible = state.ghost > 0; }
 function startRun(){
-  Object.assign(towerRun, {active:true, level:0, check:towerChecks[0], time:0, trail:[], delay:6, booT:0});
-  resetTowerDyn(); placeGhostBelow(); $('towerHud').classList.remove('hidden'); document.body.classList.add('inTower'); $('where').textContent = '👻 Scary Tower';
-  toast('👻 Climb to the top! Level 1: ' + LEVEL_NAMES[0]); state.fly = false; setFlyBtn();
+  const k = clamp(state.towerLevel || 0, 0, LEVELS - 1);
+  Object.assign(towerRun, {active:true, level:k, startLevel:k, time:0, booT:0, hbT:0});
+  document.body.classList.add('inTower'); $('towerHud').classList.remove('hidden'); $('where').textContent = '👻 Scary Tower';
+  state.fly = false; setFlyBtn();
+  if (k > 0){ teleportLevel(k); toast('👻 Welcome back to Level ' + (k + 1) + '! Look for the glowing heart cubbies to hide.'); }
+  else toast('👻 Climb the stairs! When the ghost comes, hide in a cubby with a glowing heart.');
+  resetMonster();
 }
 function endRun(){ document.body.classList.remove('inTower'); towerRun.active = false; ghost.visible = false; $('towerHud').classList.add('hidden'); $('where').textContent = '🏡 Neighborhood'; }
-function placeGhostBelow(){ const c = towerRun.check; ghost.position.set(c.x, c.y - 5, c.z); towerRun.trail = []; towerRun.delay = 5; ghost.visible = state.ghost > 0; }
-function respawnCheckpoint(){ const c = towerRun.check; teleport(c.x, c.y, c.z); resetTowerDyn(); placeGhostBelow(); }
-function touchCheckpoint(){
-  if (!towerRun.active) return;
-  const c = towerChecks.reduce((best, k)=>Math.hypot(k.x - P.x, k.y - P.y, k.z - P.z) < Math.hypot(best.x - P.x, best.y - P.y, best.z - P.z) ? k : best);
-  if (c.level > towerRun.level){ towerRun.level = c.level; towerRun.check = c; sfx.chime(); toast('✨ Saved! Level ' + (c.level + 1) + ': ' + LEVEL_NAMES[c.level]); placeGhostBelow(); }
-}
-function touchedDanger(why){
-  if (!towerRun.active){ P.vy = 8; return; }
-  toast(why === 'slime' ? '🟢 Eww, slime! Back to your checkpoint' : '💫 Bonk! Back to your checkpoint'); sfx.brk(); respawnCheckpoint();
-}
+function respawnLevel(){ teleportLevel(towerRun.level); resetMonster(); }
 function updateTowerRun(dt){
-  const inside = P.x > TW.x0 + 0.5 && P.x < TW.x1 && P.z > TW.z0 && P.z < TW.z1;
+  const inside = P.x > TW.x0 + 2.5 && P.x < TW.x1 - 2 && P.z > TW.z0 + 2 && P.z < TW.z1 - 2;
   if (!towerRun.active && inside && P.y < 9) startRun();
   if (!towerRun.active) return;
-  if (towerRun.booT > 0){ towerRun.booT -= dt; if (towerRun.booT <= 0){ $('boo').classList.add('hidden'); respawnCheckpoint(); } return; }
+  if (towerRun.booT > 0){ towerRun.booT -= dt; if (towerRun.booT <= 0){ $('boo').classList.add('hidden'); respawnLevel(); } return; }
   towerRun.time += dt;
-  if (!inside && P.y < 9 && P.x < TW.x0){ endRun(); toast('You left the tower. Come back when you\'re brave! 👻'); return; }
-  // level shown = the floor you're on
-  const lvl = clamp(Math.floor((P.y - 6)/10), 0, 7);
-  $('tLevel').textContent = P.y >= TOP.y - 0.5 ? '🏆 The top! Grab the treasure!' : 'Level ' + (lvl + 1) + ' / 8 · ' + LEVEL_NAMES[lvl];
+  if (!inTowerZone(P.x, P.z) && P.y < 9){ endRun(); toast('You left the tower. Your level is saved! 👻'); return; }
+  const ps = towerSG(P.x, P.y, P.z), lvl = towerRun.level;
+  // reached the next level?
+  if (ps.k > lvl && ps.k < LEVELS && ps.d < 3 && P.y >= levelStart(ps.k).y - 0.5){
+    towerRun.level = ps.k; state.towerLevel = Math.max(state.towerLevel || 0, ps.k); save();
+    sfx.chime(); toast('✨ Level ' + (ps.k + 1) + ': ' + LEVEL_NAMES[ps.k] + '! If the ghost catches you, you start here.');
+    resetMonster();
+  }
+  if (P.y < levelStart(towerRun.level).y - 4){ respawnLevel(); return; }
+  const hidden = !!inCubby(P.x, P.y, P.z, HW);
+  if (hidden && !towerRun.hidden) sfx.hide();
+  towerRun.hidden = hidden;
+  $('tLevel').textContent = P.y >= TOP_Y - 0.5 ? '🏆 The top! Grab the treasure!' : 'Level ' + (towerRun.level + 1) + ' / ' + LEVELS + ' · ' + LEVEL_NAMES[towerRun.level];
   $('tTime').textContent = '⏱ ' + fmtTime(towerRun.time);
-  // the ghost follows your footsteps
-  const speed = GHOST_SPEED[state.ghost];
-  if (speed){
-    towerRun.trailT -= dt;
-    if (towerRun.trailT <= 0){ towerRun.trail.push({x:P.x, y:P.y + 0.6, z:P.z}); towerRun.trailT = 0.12; if (towerRun.trail.length > 600) towerRun.trail.shift(); }
-    if (towerRun.delay > 0){ towerRun.delay -= dt; $('tMonTxt').textContent = 'Wakes in ' + Math.ceil(towerRun.delay); }
+  const V = GHOST_V[state.ghost];
+  if (V){
+    const m = towerRun.mon, lo = towerRun.level*LAP, hi = lo + LAP;
+    const diff = ps.sg - m.sg, onStairs = ps.d < 3.2 && Math.abs(ps.k - towerRun.level) <= 1;
+    if (m.pause > 0) m.pause -= dt;
     else {
-      let budget = speed*dt;
-      while (budget > 0){
-        const tg = towerRun.trail[0] || {x:P.x, y:P.y + 0.6, z:P.z};
-        const dx = tg.x - ghost.position.x, dy = tg.y - ghost.position.y, dz = tg.z - ghost.position.z, d = Math.hypot(dx, dy, dz);
-        if (d <= budget){ ghost.position.set(tg.x, tg.y, tg.z); budget -= d; if (towerRun.trail.length) towerRun.trail.shift(); else break; }
-        else { ghost.position.x += dx/d*budget; ghost.position.y += dy/d*budget; ghost.position.z += dz/d*budget; budget = 0; }
-      }
-      $('tMonTxt').textContent = 'Coming!';
+      const sees = !hidden && onStairs && (Math.abs(diff) < 4 || (diff*m.dir > 0 && Math.abs(diff) < 16));
+      if (sees) m.mode = 'chase'; else if (m.mode === 'chase' && (hidden || Math.abs(diff) > 24 || !onStairs)) m.mode = 'patrol';
+      if (m.mode === 'chase') m.dir = Math.sign(diff) || m.dir;
+      m.sg += m.dir*V*(m.mode === 'chase' ? 1.18 : 1)*dt;
+      if (m.sg >= hi - 0.6){ m.sg = hi - 0.6; m.dir = -1; }
+      if (m.sg <= lo + 0.6){ m.sg = lo + 0.6; m.dir = 1; }
     }
-    ghost.lookAt(P.x, ghost.position.y, P.z);
+    const p = pathWorld(m.sg);
+    ghost.position.x += (p.x - ghost.position.x)*Math.min(1, dt*12);
+    ghost.position.y += (p.y + 0.35 - ghost.position.y)*Math.min(1, dt*10);
+    ghost.position.z += (p.z - ghost.position.z)*Math.min(1, dt*12);
+    ghost.rotation.y = Math.atan2(p.dx*m.dir, p.dz*m.dir);
     ghost.children[0].position.y = 1.2 + Math.sin(performance.now()/250)*0.08;
-    const dist = Math.hypot(ghost.position.x - P.x, ghost.position.y - (P.y + 0.6), ghost.position.z - P.z);
-    document.querySelector('#meter i').style.width = clamp(100 - dist*7, 0, 100) + '%';
-    if (dist < 1.1 && towerRun.delay <= 0){ towerRun.booT = 1.3; $('boo').classList.remove('hidden'); sfx.boo(); }
-  } else { $('tMonTxt').textContent = 'Sleeping 😴'; }
-  if (Math.hypot(P.x - TOP.x, P.y - TOP.y, P.z - TOP.z) < 1.8) winTower();
+    const dist = Math.hypot(ghost.position.x - P.x, ghost.position.y + 0.6 - (P.y + 0.9), ghost.position.z - P.z);
+    const pd = Math.abs(diff);
+    document.querySelector('#meter i').style.width = clamp(100 - pd*4, 0, 100) + '%';
+    $('tMonTxt').textContent = m.pause > 0 ? 'Waking up…' : hidden ? '🤫 Hidden! Wait for it to go by' : pd < 10 ? '😱 HIDE NOW!' : pd < 22 ? '👀 It\'s coming…' : '😌 Far away';
+    if (!hidden && pd < 24 && m.pause <= 0){ towerRun.hbT -= dt; if (towerRun.hbT <= 0){ sfx.beat(); towerRun.hbT = clamp(pd/16, 0.3, 1.1); } }
+    if (!hidden && dist < 1.4 && m.pause <= 0){ towerRun.booT = 1.3; $('boo').classList.remove('hidden'); sfx.boo(); }
+  } else { $('tMonTxt').textContent = 'Sleeping 😴'; document.querySelector('#meter i').style.width = '0%'; }
+  if (P.y >= TOP_Y - 0.6 && Math.hypot(P.x - TOP.x, P.z - TOP.z) < 2.4) winTower();
 }
 function winTower(){
-  const t = towerRun.time; endRun();
-  const first = !state.unlocked; state.unlocked = true;
-  const best = !state.best || t < state.best; if (best) state.best = t;
-  $('winText').textContent = 'You climbed all 8 floors in ' + fmtTime(t) + (best ? '. That\'s your best time ever! 🌟' : '. Your best is ' + fmtTime(state.best) + '.');
+  const t = towerRun.time, fromStart = towerRun.startLevel === 0; endRun();
+  const first = !state.unlocked; state.unlocked = true; state.towerLevel = 0;
+  const best = fromStart && (!state.best || t < state.best); if (best) state.best = t;
+  $('winText').textContent = fromStart ? 'You climbed all ' + LEVELS + ' levels in ' + fmtTime(t) + (best ? '. That\'s your best time ever! 🌟' : '. Your best is ' + fmtTime(state.best) + '.') : 'You made it to the top! 🌟';
   $('winModal').classList.remove('hidden'); sfx.win(); confetti(); save();
-  if (!first) document.querySelector('#winModal p:nth-of-type(2)').style.display = 'none';
+  document.querySelector('#winModal p:nth-of-type(2)').style.display = first ? '' : 'none';
 }
-$('bLeave').onclick = ()=>{ endRun(); teleport(127.5, GROUND, 64.5, -Math.PI/2); };
+$('bLeave').onclick = ()=>{ endRun(); teleport(127.5, GROUND, 56.5, -Math.PI/2); toast('Your tower level is saved. Come back any time!'); };
 $('wHome').onclick = ()=>{ $('winModal').classList.add('hidden'); teleport(SPAWN.x, SPAWN.y, SPAWN.z, SPAWN.yaw); };
-$('wAgain').onclick = ()=>{ $('winModal').classList.add('hidden'); teleport(127.5, GROUND, 64.5, Math.PI/2); };
+$('wAgain').onclick = ()=>{ $('winModal').classList.add('hidden'); teleport(127.5, GROUND, 56.5, Math.PI/2); };
 let confettiParts = [];
 function confetti(){ const c = $('confetti'); c.width = innerWidth; c.height = innerHeight; confettiParts = [...Array(160)].map(()=>({x:Math.random()*innerWidth, y:-20 - Math.random()*innerHeight*0.5, vx:(Math.random() - 0.5)*3, vy:2 + Math.random()*3, c:['#ff4fb0','#ffe14d','#8fd3ff','#8be04e','#c9b3ff'][Math.floor(Math.random()*5)], r:Math.random()*6})); }
 function drawConfetti(){ if (!confettiParts.length) return; const c = $('confetti'), g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); confettiParts.forEach(p=>{ p.x += p.vx; p.y += p.vy; p.r += 0.1; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-4, -2, 8, 4); g.restore(); }); confettiParts = confettiParts.filter(p=>p.y < c.height + 20); if (!confettiParts.length) g.clearRect(0, 0, c.width, c.height); }
 
 // ---------- save & load ----------
-const SAVE_KEY = 'blocktown-save-v1';
 function save(){
   try {
     const keysUsed = [], kIdx = {}, e = [];
     edits.forEach((t, i)=>{ const k = BLOCKS[t] ? BLOCKS[t].key : 'air'; if (kIdx[k] === undefined){ kIdx[k] = keysUsed.length; keysUsed.push(k); } e.push(i, kIdx[k]); });
-    localStorage.setItem(SAVE_KEY, JSON.stringify({v:1, ek:keysUsed, e, furn:furn.map(furnPlain), look:state.look, ghost:state.ghost, unlocked:state.unlocked, best:state.best, hotbar:state.hotbar, night:state.night, pos:{x:P.x, y:P.y, z:P.z, yaw:camYaw}}));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({v:2, ek:keysUsed, e, furn:furn.filter(r=>!inSpookyZone(r.x)).map(furnPlain), look:state.look, ghost:state.ghost, unlocked:state.unlocked, best:state.best, hotbar:state.hotbar, night:state.night, towerLevel:state.towerLevel, fancy:state.fancy, pos:{x:P.x, y:P.y, z:P.z, yaw:camYaw}}));
   } catch(err){ console.warn('save failed', err); }
 }
-function loadSave(){ try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch(e){ return null; } }
 function buildTown(saved){
   generateWorld();
   baseVox = vox.slice(); edits.clear();
   if (saved){
-    for (let i=0; i<saved.e.length; i+=2){ const k = saved.ek[saved.e[i+1]], t = k === 'air' ? 0 : BID[k]; if (t === undefined) continue; vox[saved.e[i]] = t; edits.set(saved.e[i], t); }
-    Object.assign(state, {look:saved.look || state.look, ghost:saved.ghost ?? 1, unlocked:!!saved.unlocked, best:saved.best || null, hotbar:saved.hotbar || state.hotbar});
+    // saves from the first version used a shorter world: convert their block positions
+    const oldWY = saved.v === 2 ? WY : 96, ok = i => { const x = i % WX, rest = Math.floor(i/WX), z = rest % WZ, y = Math.floor(rest/WZ); return {x, y, z}; };
+    for (let i=0; i<saved.e.length; i+=2){
+      const k = saved.ek[saved.e[i+1]], t = k === 'air' ? 0 : BID[k]; if (t === undefined) continue;
+      const c = ok(saved.e[i]); if (c.x >= 126 || c.y >= oldWY) continue;          // never change the spooky zone
+      const idx = vi(c.x, c.y, c.z); vox[idx] = t; if (baseVox[idx] !== t) edits.set(idx, t);
+    }
+    Object.assign(state, {look:saved.look || state.look, ghost:saved.ghost ?? 1, unlocked:!!saved.unlocked, best:saved.v === 2 ? (saved.best || null) : null, hotbar:saved.hotbar || state.hotbar, towerLevel:saved.towerLevel || 0});
     setNight(!!saved.night);
   }
   buildAllChunks();
-  (saved ? saved.furn : genFurn).forEach(r=>placeFurnRecord({...r}));
-  initTowerDynamics();
-  towerRun.check = towerChecks[0];
-  if (saved && saved.pos && !inTowerZone(saved.pos.x, saved.pos.z)) teleport(saved.pos.x, saved.pos.y, saved.pos.z, saved.pos.yaw);
+  const list = saved ? saved.furn.filter(r=>r.x < 126).concat(genFurn.filter(r=>r.x >= 126)) : genFurn;
+  list.forEach(r=>placeFurnRecord({...r}));
+  if (saved && saved.pos && !inTowerZone(saved.pos.x, saved.pos.z) && saved.pos.x < 126) teleport(saved.pos.x, saved.pos.y, saved.pos.z, saved.pos.yaw);
   rebuildAvatar(); renderHotbar();
 }
 setInterval(()=>{ if (started) save(); }, 30000);
@@ -1599,7 +1721,6 @@ function renderStart(){
   document.querySelectorAll('#ghostOpts .btn').forEach(b=>{ b.classList.toggle('on', +b.dataset.g === state.ghost); b.onclick = ()=>{ state.ghost = +b.dataset.g; renderStart(); }; });
 }
 let started = false;
-const saved0 = loadSave();
 if (saved0){ $('sPlay').textContent = '▶ Keep building my town'; $('sNew').classList.remove('hidden'); }
 $('sPlay').onclick = ()=>{ $('startModal').classList.add('hidden'); started = true; ac(); save(); if (!localStorage.getItem('blocktown-seen-help')){ try { localStorage.setItem('blocktown-seen-help', '1'); } catch(e){} $('helpModal').classList.remove('hidden'); } };
 $('sNew').onclick = ()=>{ if ($('sNew').dataset.armed){ try { localStorage.removeItem(SAVE_KEY); } catch(e){} location.reload(); } else { $('sNew').dataset.armed = '1'; $('sNew').textContent = '⚠️ Click again to erase your town'; } };
@@ -1624,13 +1745,13 @@ function loop(now){
   const dt = Math.min(0.05, (now - last)/1000); last = now; clock += dt;
   const paused = !started || document.querySelector('.modal:not(.hidden)');
   if (!paused){ updatePlayer(dt); updateTowerRun(dt); }
-  if (P.x > TW.x0 - 30) updateTowerDyn(dt, clock);
   animateFurniture(dt);
-  updateSky(dt);
-  updateCamera();
+  const dark = updateSky(dt, clock);
+  updateCamera(dt);
+  updateLamps(dt, dark);
   rebuildDirty(6);
   if (!paused){ computeAim(); updateAimVisuals(); } else { hl.visible = ghostBlock.visible = furnBox.visible = false; if (ghostFurn) ghostFurn.visible = false; }
-  renderer.render(scene, camera);
+  if (composer) composer.render(dt); else renderer.render(scene, camera);
   drawConfetti();
 }
 
@@ -1641,7 +1762,7 @@ setTimeout(()=>{
   $('loading').classList.add('hidden');
   requestAnimationFrame(loop);
 }, 30);
-window.__bt = {P, state, furn, getB, setBlock, doAction, towerRun, towerChecks, teleport, get aim(){ return aim; }, mouse, camera, keys, computeAim, undo, startRun, TOP, ghost, towerDyn, FURN, BLOCKS, furnIcon, setCam:(y,p,d)=>{ camYaw = y; camPitch = p; camDist = d; }, save, setNight};
+window.__bt = {P, state, furn, getB, setBlock, doAction, towerRun, teleport, get aim(){ return aim; }, mouse, camera, keys, computeAim, undo, startRun, TOP, ghost, FURN, BLOCKS, furnIcon, setCam:(y,p,d)=>{ camYaw = y; camPitch = p; camDist = d; }, save, setNight, towerSG, pathWorld, towerCubbies, inCubby, levelStart, teleportLevel, get composer(){ return composer; }};
 
 })();
 </script>
