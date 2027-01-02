@@ -91,6 +91,15 @@
   ],
   "tools": [
     {
+      "id": "launch-preflight",
+      "name": "Launch Preflight",
+      "text": "Put a whole campaign through airport security before it goes out. The email, landing page, ads and text message get checked against one brief. An X-ray view flags wrong discounts, mismatched dates, staging links, bad tracking tags and unapproved claims. Paste in your own campaign and fix problems in place.",
+      "href": "https://launch-preflight.junhammer.com",
+      "linkLabel": "Check a campaign",
+      "image": "/images/work/launch-preflight.webp",
+      "alt": "An email, a landing page and ads in gray trays on a conveyor belt. An orange scanner line has turned half of them into an X-ray, with numbered red and brown marks on the mistakes."
+    },
+    {
       "id": "aeo-audit",
       "name": "AEO Audit",
       "text": "Paste a page URL. An AI agent checks crawler access, answer structure, schema and trust signals. It scores how ready the page is to be cited by AI search and lists what to fix first.",
